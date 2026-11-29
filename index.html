@@ -385,7 +385,7 @@ function rAuthors(){
 $('#authors').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=D.authors[+b.dataset.a][0];setQ(a.split(' (')[0]);location.hash='nissaya'});
 /* ================= 일러두기 ================= */
 function rNotes(){
-  let o='<h2>라이선스</h2><p class="intro">개념정의 파일 등 이 프로젝트에서 새롭게 기여한 내용은 모두 <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko\" rel=\"noopener\">CC BY-NC-SA 4.0</a> 라이선스에 따라 제공됩니다. 원문 텍스트의 권리는 해당 저자와 출판사의 소유이며 각각의 라이선스에 따릅니다.</p><h2>공개 저장소</h2><p class="intro">이 사이트의 화면·자료 파일과, AI로 그대로 다시 만드는 매뉴얼(MANUAL.md)·라이선스 정리(LICENSE.md)를 GitHub 공개 저장소에 올려 두었습니다: <a href="https://github.com/dhammapiya3-lab/pali-glossary" rel="noopener">github.com/dhammapiya3-lab/pali-glossary</a></p><h2>닛사야 스캔본 쪽 보기·PDF 내려받기</h2><p class="intro">6차 결집본 원문 결과에 「닛사야 원문 보기」 단추가 있으면, 그 단락을 풀이한 닛사야 글(기계 판독 OCR본)을 바로 펼쳐 볼 수 있습니다(닛사야 글을 원문 단락과 글 대조로 자동으로 짝지은 것, 약 11만 조각). 원문 검색에서 6차 결집본 원문이나 닛사야 텍스트 결과 아래에 「닛사야 스캔본」 줄이 나오면, 그 원문 쪽을 풀이한 닛사야 인쇄본의 쪽으로 바로 갈 수 있습니다. 「PDF ○쪽 보기 ↗」의 쪽수는 PDF 파일 안의 쪽 순서(표지·머리말 포함)라 책에 인쇄된 쪽수와 다릅니다(책에 인쇄된 쪽수를 알 수 있는 책은 「인쇄 46쪽(PDF 57쪽)」처럼 둘 다 보입니다. 인쇄 쪽수는 책마다 여러 쪽의 위 번호를 기계로 읽어 「PDF 쪽 − 인쇄 쪽」 차이가 한결같은 것만 썼습니다). 이 링크는 그 닛사야 PDF에서 해당 쪽 부분만 받아 사진으로 새 창에 보여 줍니다(앞쪽·뒤쪽 넘기기 가능). 그 화면은 쪽의 글자를 기계로 읽어(OCR, Tesseract) 검색한 낱말을 노란 상자로 표시하고, 「✂ 구역 잡아 번역」으로 마우스로 끈 부분을 읽어 「AI로 번역」 또는 「문법 분석과 함께 AI로 번역」(Claude 새 대화로 요청 글을 보냄)을 할 수 있습니다. 기계로 읽은 글이라 빠지거나 틀린 글자가 있을 수 있습니다(보기 화면 주소: dhammapiya3-lab.github.io/pali-glossary/nsy-view.html, PDF 그리기 pdf.js). 「PDF 내려받기」는 그 닛사야 한 권을 통째로 받습니다. 쪽 대응은 Pn Daza(pndaza)의 닛사야 앱 자료(github.com/pndaza/pali_nissaya_new·attha_nissaya_new·tika_nissaya_new)의 「원문 쪽 → 닛사야 쪽」 표를 그대로 썼습니다. 닛사야 텍스트(OCR) 결과는 글을 6차 결집본 단락과 대조해 원문 쪽을 찾은 것이라, 약 61%의 조각에만 연결되고 가끔 앞뒤 한두 쪽 어긋날 수 있습니다. 스캔본과 PDF의 권리는 원래 출판·스캔 제공자에게 있으며, 이 사이트는 링크만 겁니다.</p><h2>삼장사전 원본 쪽 이미지</h2><p class="intro">원문 검색의 미얀마어 삼장사전 결과에서 「원본 쪽 보기」를 누르면 그 표제어가 실린 인쇄본 쪽을 보여 줍니다(claude.ai 화면에서는 바깥 이미지를 이 화면 안에 띄울 수 없어 그 쪽 사진을 새 창으로 엽니다. 앞뒤 쪽은 「원본 사이트 ↗」에서 넘겨 볼 수 있습니다. GitHub에 공개한 판을 다른 곳에 띄우면 화면 안에서 바로 보입니다). 쪽 이미지는 「Tipiṭaka Pāḷi-Myanmā Abhidhāna — digitised, IEBH / BTHAR」(<a href="https://github.com/bthar-mx/tipitaka-abhidhana" rel="noopener">github.com/bthar-mx/tipitaka-abhidhana</a>, <a href="https://abhidhana.buddha-dhamma.net/" rel="noopener">abhidhana.buddha-dhamma.net</a>)가 공개한 것을 그대로 불러옵니다. 스캔본은 Tipiṭaka Abidan 앱(Pn Daza)에서 왔고, 사전 본문과 스캔의 권리는 각 권리자에게 있습니다. 표제어와 쪽의 연결은 그 저장소의 색인과 대조해 만들었습니다(233,161항목 중 227,608항목). 14권 2책·25권 항목은 위 저장소의 기계 판독(OCR) 글이라 「교정 안 됨. 원문 확인 필요」를 붙였습니다.</p><h2>주석서 풀이 모아보기의 DPR 자료</h2><p class="intro">원문 검색의 「주석서 풀이 모아보기 (…ti)」에서 <b>DPR</b> 표시가 붙은 곳은 Digital Pāli Reader(DPR)의 주석서 용어 찾기(Aṭṭhakathā Term Finder, ATF)·복주석서 용어 찾기(Ṭīkā Term Finder) 목록(<a href="https://github.com/digitalpalireader/digitalpalireader" rel="noopener">github.com/digitalpalireader/digitalpalireader</a>의 attlist.js·tiklist.js, CC BY-NC-SA 4.0)에서 가져왔습니다. 목록에 실린 위치(표제 약 12만 개, 약 20만 곳)를 DPR 원문 단락으로 바꾼 뒤 이 사이트의 6차 결집본 원문 단락에 글자 대조로 연결했습니다(연결하지 못한 6곳은 뺌). 풀이 구절은 그 단락에서 표제가 나오는 곳부터 문장 끝까지 보입니다. <b>자체 추출</b> 표시는 DPR 목록에 없는 곳을 이 사이트가 「…ti」 규칙으로 뽑은 것입니다.</p>';
+  let o='<h2>라이선스</h2><p class="intro">개념정의 파일 등 이 프로젝트에서 새롭게 기여한 내용은 모두 <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ko\" rel=\"noopener\">CC BY-NC-SA 4.0</a> 라이선스에 따라 제공됩니다. 원문 텍스트의 권리는 해당 저자와 출판사의 소유이며 각각의 라이선스에 따릅니다.</p><h2>공개 저장소</h2><p class="intro">이 사이트의 화면·자료 파일과, AI로 그대로 다시 만드는 매뉴얼(MANUAL.md)·라이선스 정리(LICENSE.md)를 GitHub 공개 저장소에 올려 두었습니다: <a href="https://github.com/dhammapiya3-lab/pali-glossary" rel="noopener">github.com/dhammapiya3-lab/pali-glossary</a></p><h2>닛사야 스캔본 쪽 보기·PDF 내려받기</h2><p class="intro">6차 결집본 원문 결과에 「닛사야 원문 보기」 단추가 있으면, 그 대목을 풀이한 닛사야 글(기계 판독 OCR본) 가운데 검색한 낱말이 든 부분만 펼쳐 봅니다(낱말이 든 부분이 없으면 그 줄의 원문과 가장 많이 겹치는 부분). 닛사야 글은 원문 단락과 글 대조로 자동으로 짝지었고(약 11만 조각), 단락 짝이 없으면 같은 쪽의 글에서 찾습니다. 원문 검색에서 6차 결집본 원문이나 닛사야 텍스트 결과 아래에 「닛사야 스캔본」 줄이 나오면, 그 원문 쪽을 풀이한 닛사야 인쇄본의 쪽으로 바로 갈 수 있습니다. 「PDF ○쪽 보기 ↗」의 쪽수는 PDF 파일 안의 쪽 순서(표지·머리말 포함)라 책에 인쇄된 쪽수와 다릅니다(책에 인쇄된 쪽수를 알 수 있는 책은 「인쇄 46쪽(PDF 57쪽)」처럼 둘 다 보입니다. 인쇄 쪽수는 책마다 여러 쪽의 위 번호를 기계로 읽어 「PDF 쪽 − 인쇄 쪽」 차이가 한결같은 것만 썼습니다). 이 링크는 그 닛사야 PDF에서 해당 쪽 부분만 받아 사진으로 새 창에 보여 줍니다(앞쪽·뒤쪽 넘기기 가능). 그 화면은 쪽의 글자를 기계로 읽어(OCR, Tesseract) 검색한 낱말을 노란 상자로 표시하고, 「✂ 구역 잡아 번역」으로 마우스로 끈 부분을 읽어 「AI로 번역」 또는 「문법 분석과 함께 AI로 번역」(Claude 새 대화로 요청 글을 보냄)을 할 수 있습니다. 기계로 읽은 글이라 빠지거나 틀린 글자가 있을 수 있습니다(보기 화면 주소: dhammapiya3-lab.github.io/pali-glossary/nsy-view.html, PDF 그리기 pdf.js). 「PDF 내려받기」는 그 닛사야 한 권을 통째로 받습니다. 쪽 대응은 Pn Daza(pndaza)의 닛사야 앱 자료(github.com/pndaza/pali_nissaya_new·attha_nissaya_new·tika_nissaya_new)의 「원문 쪽 → 닛사야 쪽」 표를 그대로 썼습니다. 닛사야 텍스트(OCR) 결과는 글을 6차 결집본 단락과 대조해 원문 쪽을 찾은 것이라, 약 61%의 조각에만 연결되고 가끔 앞뒤 한두 쪽 어긋날 수 있습니다. 스캔본과 PDF의 권리는 원래 출판·스캔 제공자에게 있으며, 이 사이트는 링크만 겁니다.</p><h2>삼장사전 원본 쪽 이미지</h2><p class="intro">원문 검색의 미얀마어 삼장사전 결과에서 「원본 쪽 보기」를 누르면 그 표제어가 실린 인쇄본 쪽을 보여 줍니다(claude.ai 화면에서는 바깥 이미지를 이 화면 안에 띄울 수 없어 그 쪽 사진을 새 창으로 엽니다. 앞뒤 쪽은 「원본 사이트 ↗」에서 넘겨 볼 수 있습니다. GitHub에 공개한 판을 다른 곳에 띄우면 화면 안에서 바로 보입니다). 쪽 이미지는 「Tipiṭaka Pāḷi-Myanmā Abhidhāna — digitised, IEBH / BTHAR」(<a href="https://github.com/bthar-mx/tipitaka-abhidhana" rel="noopener">github.com/bthar-mx/tipitaka-abhidhana</a>, <a href="https://abhidhana.buddha-dhamma.net/" rel="noopener">abhidhana.buddha-dhamma.net</a>)가 공개한 것을 그대로 불러옵니다. 스캔본은 Tipiṭaka Abidan 앱(Pn Daza)에서 왔고, 사전 본문과 스캔의 권리는 각 권리자에게 있습니다. 표제어와 쪽의 연결은 그 저장소의 색인과 대조해 만들었습니다(233,161항목 중 227,608항목). 14권 2책·25권 항목은 위 저장소의 기계 판독(OCR) 글이라 「교정 안 됨. 원문 확인 필요」를 붙였습니다.</p><h2>주석서 풀이 모아보기의 DPR 자료</h2><p class="intro">원문 검색의 「주석서 풀이 모아보기 (…ti)」에서 <b>DPR</b> 표시가 붙은 곳은 Digital Pāli Reader(DPR)의 주석서 용어 찾기(Aṭṭhakathā Term Finder, ATF)·복주석서 용어 찾기(Ṭīkā Term Finder) 목록(<a href="https://github.com/digitalpalireader/digitalpalireader" rel="noopener">github.com/digitalpalireader/digitalpalireader</a>의 attlist.js·tiklist.js, CC BY-NC-SA 4.0)에서 가져왔습니다. 목록에 실린 위치(표제 약 12만 개, 약 20만 곳)를 DPR 원문 단락으로 바꾼 뒤 이 사이트의 6차 결집본 원문 단락에 글자 대조로 연결했습니다(연결하지 못한 6곳은 뺌). 풀이 구절은 그 단락에서 표제가 나오는 곳부터 문장 끝까지 보입니다. <b>자체 추출</b> 표시는 DPR 목록에 없는 곳을 이 사이트가 「…ti」 규칙으로 뽑은 것입니다.</p>';
   if(C.idx&&C.idx.intro)for(const x of [].concat(C.idx.intro))o+=`<h2>${esc(x.title)} — 일러두기</h2><div class="entry">${mdr(x.md)}</div>`;
   o+=D.notes.filter(Boolean).map((p,i)=>i===0?`<h2>${esc(p)}</h2>`:p.startsWith('■')?`<p class="hd">${esc(p.slice(1).trim())}</p>`:`<p class="${/[က-႟]/.test(p)?'my':''}">${esc(p)}</p>`).join('');
   $('#notes').innerHTML=o;
@@ -583,26 +583,46 @@ function nsyScans(c,u){
 }
 
 /* 원문 단락을 풀이한 닛사야 글(OCR본) 펼치기 — data/nsy/nsy-vri.txt (tools/nsy_scan_build.py 가 글 대조로 짝지음) */
+let NSPI=null;
+function nsyPI(){ // (원문 책·쪽) → 그 쪽의 닛사야 조각들: 단락 짝을 못 찾을 때 씀
+  if(NSPI)return NSPI;NSPI={};
+  (NSC.nsyu||[]).forEach((arr,k)=>arr.forEach((v,i)=>{if(v)(NSPI[v[0]+'|'+v[1]]||(NSPI[v[0]+'|'+v[1]]=[])).push([k,i])}));
+  return NSPI;
+}
+const romToks=t=>new Set(fold(t||'').split(/[^a-zÀ-ɏḀ-ỿ]+/).map(w=>w.replace(/[^a-z]/g,'')).filter(w=>w.length>=4));
 async function nsyText(btn){
-  const box=btn.closest('.hitc').querySelector('.nsytx');if(!box)return;
-  if(!box.hidden){box.hidden=true;btn.textContent=btn.textContent.replace('닫기','보기');return}
-  box.hidden=false;btn.textContent=btn.textContent.replace('보기','닫기');
+  const hit=btn.closest('.hitc'),box=hit.querySelector('.nsytx');if(!box)return;
+  if(!box.hidden){box.hidden=true;btn.textContent='닛사야 원문 보기';return}
+  box.hidden=false;btn.textContent='닛사야 원문 닫기';
   if(box.dataset.done)return;box.textContent='닛사야 글을 불러오는 중입니다…';
   try{
     const c=CORP.nsy;if(!await cReady(c))throw new Error('자료를 열지 못함');
-    const ps=NSC.RV[btn.dataset.nsyt]||[],U=[];
+    const key=btn.dataset.nsyt,ps=(key[0]==='R'?NSC.RV[key.slice(1)]:nsyPI()[key.slice(1)])||[],U=[];
     for(const [k,i] of ps){const S=await shard(c,k);if(S[i])U.push(S[i])}
-    U.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])||(+a[2]||0)-(+b[2]||0));
-    const words=qWords($('#q').value);
-    box.innerHTML=`<div class="k" style="margin-bottom:6px"><span class="warn">OCR · 위치 찾기용</span> 기계로 읽은 글이라 글자 오류가 있을 수 있고, 이 단락과 짝지은 것도 글 대조로 자동으로 한 것입니다. 이름표는 DB의 이름표로 저자명이 아닐 수 있습니다. 인용은 스캔본에서 확인하세요.</div>`
-      +U.map(u=>`<div class="nsyp"><div class="ref">${c.head(c,u).replace(/<b class="my">([^<]*)<\/b>/,(x,y)=>'<b class="my">'+esc(y)+'</b>')}</div><div class="tx my">${hlMy(u[3],words)}</div></div>`).join('')||'닛사야 글을 찾지 못했습니다.';
+    const words=qWords($('#q').value),rw=romWords(words);
+    // 이 결과 줄의 원문과 가장 많이 겹치는 조각을 닛사야 이름표마다 하나씩(최대 3) — 검색 낱말이 든 조각을 먼저
+    const ku=KH[+hit.dataset.h],T=romToks(ku&&ku.u[5]);
+    const has=u=>myPos(u[3],words)>=0||(u[4]&&rw.some(w=>fold(u[4]).includes(w)));
+    const score=u=>{let n=0;for(const w of romToks(u[4]))if(T.has(w))n++;return n};
+    const pick=L=>{const best={};for(const u of L){const n=score(u);if(!best[u[0]]||n>best[u[0]][0])best[u[0]]=[n,u]}return Object.values(best).sort((a,b)=>b[0]-a[0]).slice(0,3)};
+    let cand=U.filter(has),how='검색한 낱말이 든 부분(닛사야마다 하나)';
+    let top=pick(cand);
+    if(!top.length||top[0][0]===0){const t2=pick(U).filter(x=>x[0]>0);if(t2.length&&(!top.length||t2[0][0]>(top[0]?top[0][0]:0))){top=t2;how='이 줄의 원문과 가장 많이 겹치는 부분(닛사야마다 하나)'}}
+    let sel=top.map(x=>x[1]);
+    sel.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])||(+a[2]||0)-(+b[2]||0));
+    box.innerHTML=`<div class="k" style="margin-bottom:6px">${key[0]==='P'?'같은 쪽의 ':''}${how} · <span class="warn">OCR · 글자 오류가 있을 수 있음, 인용은 스캔본에서</span></div>`
+      +(sel.map((u,j)=>{const t=u[3],lg=t.length>400;return `<div class="nsyp"><div class="ref">${c.head(c,u)}</div><div class="tx my">${hlMy(lg?around(t,words,400):t,words)}</div>${lg?`<button type="button" class="nsytb" data-nsyfull="${j}">전체 보기</button><template>${hlMy(t,words)}</template>`:''}</div>`}).join('')||'이 대목에 해당하는 닛사야 글을 찾지 못했습니다.');
     box.dataset.done=1;
   }catch(e){box.textContent='닛사야 글을 불러오지 못했습니다. ('+e.message+')'}
 }
 function nsyLinks(c,u,words){
   const L=nsyScans(c,u);
-  const rk=c===CORP.vri&&NSC&&NSC.RV&&u[3]?`${u[0]}|${u[3]}`:'',rv=rk&&NSC.RV[rk];
-  const tb=rv&&rv.length?`<div class="nsyl"><button type="button" class="nsytb" data-nsyt="${rk}" title="이 단락을 풀이한 닛사야 글(기계 판독 OCR본)을 펼쳐 봅니다">닛사야 원문 보기 (${rv.length}조각)</button></div><div class="nsytx" hidden></div>`:'';
+  let tk='';
+  if(c===CORP.vri&&NSC&&NSC.RV){
+    if(u[3]&&NSC.RV[`${u[0]}|${u[3]}`])tk='R'+`${u[0]}|${u[3]}`;
+    else{const m=/^(\d+)\.(\d+)/.exec(u[1]||''),d=NSC.vri[u[0]],pb=m&&d?d[+m[1]]:null;if(pb!=null&&nsyPI()[`${pb}|${+m[2]}`])tk='P'+`${pb}|${+m[2]}`}
+  }
+  const tb=tk?`<div class="nsyl"><button type="button" class="nsytb" data-nsyt="${tk}" title="이 대목을 풀이한 닛사야 글(기계 판독 OCR본) 가운데 해당 부분만 펼쳐 봅니다">닛사야 원문 보기</button></div><div class="nsytx" hidden></div>`:'';
   if(!L.length)return tb;
   return tb+`<div class="nsyl"><span class="nsyh">닛사야 스캔본${c===CORP.nsy?' (이 원문 쪽)':''}:</span>`+L.map(({k,p,e})=>{
     const [repo,id,name,bytes]=NSC.nsy[k],au=NSC.A[k]||'',mb=Math.round(bytes/1048576);
@@ -942,6 +962,7 @@ $('#kres').addEventListener('click',async e=>{
     const pg=pgOf(c,u);if(!pg)return;box=document.createElement('div');box.className='scanbox';h.querySelector('.acts').after(box);box._c=c;scanShow(box,c,pg.b,pg.p);sb.textContent='원본 쪽 닫기';return}
   const sp=e.target.closest('[data-sp]');if(sp){const box=sp.closest('.scanbox');scanShow(box,box._c,box.dataset.b,+box.dataset.p+(+sp.dataset.sp));return}
   const nt=e.target.closest('[data-nsyt]');if(nt){nsyText(nt);return}
+  const nf=e.target.closest('[data-nsyfull]');if(nf){const p=nf.closest('.nsyp'),t=p.querySelector('template');p.querySelector('.tx').innerHTML=t.innerHTML;nf.remove();return}
   const sx=e.target.closest('[data-sx]');if(sx){const box=sx.closest('.scanbox');box.hidden=true;const b=box.closest('.hitc').querySelector('[data-scan]');if(b)b.textContent='원본 쪽 보기';return}
   const f=e.target.closest('[data-full]');if(f){const h=f.closest('.hitc');const tx=h.querySelector('.tx');tx.innerHTML=h.querySelector('template').innerHTML;tx.classList.remove('long');f.remove();return}
   const c=e.target.closest('[data-cite]');if(c){try{await navigator.clipboard.writeText(c.dataset.cite);c.textContent='복사됨'}catch{c.textContent=c.dataset.cite}}

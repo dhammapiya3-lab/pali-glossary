@@ -113,13 +113,13 @@ def bestn(bi,T):
     if not sc: return 0
     n=sc.most_common(1)[0][1]
     return n if n>=3 and n>=0.4*len(T) else 0
-# 닛사야 OCR 책 약호 → 6차 결집본 파일(앞부분). 약호 표준에 따라 손으로 정함. 단락은 글 대조로 다시 확인.
+# 닛사야 OCR 책 약호 → 6차 결집본 파일(앞부분). 약호 표준에 따라 손으로 정함. 자따까 주석서 닛사야는 게송(성전 s0513m·s0514m)도 담고 있어 함께 넣음(2026-11-29). 단락은 글 대조로 다시 확인.
 EXP={'A-i':'s0401m','A-ii':'s0402m1','A-iii':'s0402m2','A-iv':'s0402m3','A-v':'s0403m1','A-vi':'s0403m2','A-vii':'s0403m3',
  'A-viii':'s0404m1','A-ix':'s0404m2','A-x':'s0404m3','A-xi':'s0404m4','Abh-ṭ':'e0810n','Abhidh-av-nt':'abh06t abh08t','Abhidh-s-t':'abh07t',
  'Ap-a':'s0510a','Ap-i':'s0510m1','Ap-ii':'s0510m2','Ap-iii':'s0510m2','As':'abh01a','As-mt':'abh01t','Bv':'s0511m','Bv-a':'s0511a',
  'Cp':'s0512m s0512a','D-i':'s0101m','D-ii':'s0102m','D-iii':'s0103m','Dhatuk':'abh03m1','Dhatuk-a':'abh03a','Dhatuk-mt':'abh03t',
- 'Dhp':'s0502m','Dhp-a':'s0502a','Dhs':'abh01m','It':'s0504m','It-a':'s0504a','Ja-a-i':'s0513a1','Ja-a-ii':'s0513a2',
- 'Ja-a-iv':'s0513a3 s0513a4','Ja-a-v':'s0514a1','Ja-a-vi':'s0514a2','Ja-a-vi-b':'s0513a4 s0514a2','Ja-a-vii':'s0514a3','Ja-i':'s0513a1 s0513m',
+ 'Dhp':'s0502m','Dhp-a':'s0502a','Dhs':'abh01m','It':'s0504m','It-a':'s0504a','Ja-a-i':'s0513a1 s0513m','Ja-a-ii':'s0513a2 s0513m',
+ 'Ja-a-iv':'s0513a3 s0513a4 s0513m','Ja-a-v':'s0514a1 s0514m','Ja-a-vi':'s0514a2 s0514m','Ja-a-vi-b':'s0513a4 s0514a2 s0514m','Ja-a-vii':'s0514a3 s0514m','Ja-i':'s0513a1 s0513m',
  'Khp':'s0501m s0501a','Khuddas':'vin13t','Mūlasikk':'vin13t','Mūlasikk-t':'vin13t','Kkh':'vin04t','Kkh-nt':'vin09t','Kkh-pt':'vin09t vin04t',
  'Kv':'abh03m3','Kv-a':'abh03a','Kv-mt':'abh03t','M-i':'s0201m','M-ii':'s0202m','M-iii':'s0203m','Mil':'s0518m','Mp-i':'s0401a',
  'Mp-ii':'s0402a','Mp-iii':'s0402a','Mp-iv':'s0402a','Mp-v':'s0403a','Mp-vi':'s0403a','Mp-vii':'s0403a','Mp-viii':'s0404a','Mp-ix':'s0404a',
