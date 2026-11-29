@@ -31,9 +31,12 @@ tools/
   abd_fill_ocr.py     삼장사전 「원본을 보라」 안내문 항목을 bthar OCR 뜻 글로 채움
   nsy_scan_build.py   원문 단락·닛사야 OCR 조각 → 닛사야 스캔 PDF 쪽 대응표 data/nsy/nsy-scan.txt, 원문 단락 → 닛사야 글 조각 data/nsy/nsy-vri.txt(「닛사야 원문 보기」)
   nsy_print_pages.py  닛사야 PDF 쪽 → 책에 인쇄된 쪽수 차이표 data/nsy/nsy-print.json (쪽 위 번호를 OCR로 여러 쪽 읽어 일치하는 차이만)
-  ti_own_extract.py   자체 추출(…ti) 가운데 DPR·굵은 글씨에 없는 후보 뽑기 → ti_own_rulefilter.py 규칙 거르기 → AI 검토(data/ti-own/REVIEW_INSTR.md) → data/ti-own/own_reviewed.json
-  ti_gloss_build.py   DPR + 굵은 글씨 + 검토한 자체 추출 → glosses/ 통합 자료(python3 -I tools/ti_gloss_build.py data data/ti-own/own_reviewed.json glosses)
-  bold_build.py       6차 결집본 굵은 글씨 정의(CST Bold Definitions, DPD 규칙) → data/bold/ (python3 -I tools/bold_build.py <cst/romn 폴더> data)
+  ti_own_extract.py   자체 추출(…ti) 가운데 DPR·굵은 글씨에 없는 후보 뽑기 → ti_own_rulefilter.py 규칙 거르기 → AI 1차 검토(data/ti-own/REVIEW_INSTR.md) → data/ti-own/own_reviewed.json (1차 검토 기록, 이제는 엄격 검토로 대신함)
+  dpd_bold_parse.py   DPD 「CST Bold Definitions」 MDict 사전(.mdx) → 표제·출처·글·위치 JSON
+  dpd_bold_locate.py  위 JSON을 이 사이트 VRI 단락에 연결 → data/dpd-bold/dpd-bold.json.gz (python3 -I tools/dpd_bold_locate.py data dpd.json loc.json)
+  (엄격 검토)         우리 규칙으로 뽑은 굵은 글씨 가운데 DPD 사전에 없는 것 19,131곳과 앞서 검토한 「…ti」 꼴 1,448곳을 AI가 data/ti-own/STRICT_INSTR.md 기준으로 다시 판정 → 진짜 풀이만 data/ti-own/own-final.json (판정 기록: glosses/ti-own-review.tsv)
+  ti_gloss_build.py   DPR + DPD 굵은 글씨 + 자체 추출(own-final.json) → glosses/ 통합 자료와 사이트용 data/bold/·data/ti-own/own-*.txt (python3 -I tools/ti_gloss_build.py data glosses)
+  bold_build.py       6차 결집본 로마자 XML에서 DPD 규칙으로 굵은 글씨 정의를 직접 뽑기(엄격 검토 후보를 만들 때 씀; 사이트의 data/bold/는 이제 DPD 사전에서 만듦)
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서
 LICENSE.md            라이선스 정리
@@ -51,7 +54,7 @@ LICENSE.md            라이선스 정리
 | 탭 | 하는 일 |
 |---|---|
 | 개념정의 (#concepts) | 표제어를 빠알리 자모순으로 보이고, 표제어·출판사 번역어·본문으로 검색. 본문 안 표제어 링크, 다른 판본 표기 표시 |
-| 원문 검색 (#corpus) | VRI 원문·삼장사전·닛사야에서 낱말 앞부분 일치 검색. 「결과 보기」 버튼으로 전체/자료별로 나눠 보기. 「주석서 풀이 모아보기 (…ti)」: ① **DPR** — Digital Pāli Reader의 주석서·복주석서 용어 찾기 목록(`data/atf/`)에서 검색어로 시작하는 표제를 찾아, 연결해 둔 VRI 단락에서 표제가 나오는 곳부터 문장 끝까지 보임(함수 `atfEntries`·`atfSeg`; 표제 버튼으로 한 표제만 보기) ② **자체 추출** — DPR 목록에 없는 곳만, 주석서·복주석서에서 「낱말+ti(iti)」 꼴 풀이를 규칙으로 뽑음(함수 `tiFind`, 기계적 추출; 같은 단락·같은 표제는 DPR 쪽만 보임). 결과마다 전체 보기·출처 복사·AI로 번역하기·**문법 분석과 함께 AI로 번역**(원문을 드래그해 고른 부분에도 「문법 분석과 함께 AI로 번역」 단추; 빠알리: 낱말마다 기본형·품사·격·시제·연음·복합어 / 미얀마어: 조사·어미의 문법 기능, 닛사야는 빠알리 격과 미얀마어 표지의 대응 — 함수 `trGPrompt`) |
+| 원문 검색 (#corpus) | VRI 원문·삼장사전·닛사야에서 낱말 앞부분 일치 검색. 「결과 보기」 버튼으로 전체/자료별로 나눠 보기. 「주석서 풀이 모아보기 (…ti)」: ① **DPR** — Digital Pāli Reader의 주석서·복주석서 용어 찾기 목록(`data/atf/`)에서 검색어로 시작하는 표제를 찾아, 연결해 둔 VRI 단락에서 표제가 나오는 곳부터 문장 끝까지 보임(함수 `atfEntries`·`atfSeg`; 표제 버튼으로 한 표제만 보기) ② **CST 굵은 글씨** — DPD 「CST Bold Definitions」 사전 가운데 DPR 목록에 없는 곳(`data/bold/`, 함수 `boldEntries`) ③ **자체 추출** — 두 자료에 없는 풀이 가운데 AI가 엄격한 기준으로 진짜 풀이라고 본 것만(`data/ti-own/own-*.txt`; 같은 단락·같은 표제는 DPR → 굵은 글씨 → 자체 추출 순으로 하나만 보임). 결과마다 전체 보기·출처 복사·AI로 번역하기·**문법 분석과 함께 AI로 번역**(원문을 드래그해 고른 부분에도 「문법 분석과 함께 AI로 번역」 단추; 빠알리: 낱말마다 기본형·품사·격·시제·연음·복합어 / 미얀마어: 조사·어미의 문법 기능, 닛사야는 빠알리 격과 미얀마어 표지의 대응 — 함수 `trGPrompt`) |
 | AI에게 묻기 (#ask) | ① Claude에게 바로 묻기 ② 다른 AI용 자료 찾기·복사 ③ 자료 파일 내려받기. 질문 기록, 답 복사(질문과 답 / 답만) |
 | 근거자료 · 닛사야 목록 · 저자별 · 일러두기 | 자료 설명, 인용 원칙, 라이선스 |
 
