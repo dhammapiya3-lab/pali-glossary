@@ -806,6 +806,7 @@ async function atfEntries(words){
 }
 /* 6차 결집본 굵은 글씨 정의(CST Bold Definitions, DPD 방식) — data/bold/bold-<첫 글자>.txt = [[표제, [VRI 단락 전체 순번…]], …] (tools/bold_build.py) */
 const BLD={meta:undefined,F:{}};
+const tiK=x=>aFold(x).replace(/m$/,'n'); // 같은 단락·같은 표제 비교용(끝의 ṃ/n 연음 차이는 같게 봄)
 async function boldEntries(words){
   if(BLD.meta===undefined){try{BLD.meta=await (await fetch('data/bold/bold-meta.json')).json()}catch{BLD.meta=null}}
   if(!BLD.meta)return [];
@@ -859,14 +860,15 @@ async function tiMore(g,words){
     const q0=words.map(aFold).join(''),E=(await atfEntries(words)).sort((x,y)=>(aFold(y[0])===q0)-(aFold(x[0])===q0)||(y[1].length+y[2].length)-(x[1].length+x[2].length));if(g!==kGen)return;
     const all=[],keys=new Set(),TC=new Map();
     const cnt=(t,n)=>{const k=aFold(t),x=TC.get(k);if(x)x[1]+=n;else TC.set(k,[t,n])};
-    for(const e of E){for(const gid of e[1])all.push({t:e[0],gid,src:'dpr'});for(const gid of e[2])all.push({t:e[0],gid,src:'dpr'});for(const gid of [...e[1],...e[2]])keys.add(gid+'|'+aFold(e[0]));cnt(e[0],e[1].length+e[2].length)}
+    for(const e of E){for(const gid of e[1])all.push({t:e[0],gid,src:'dpr'});for(const gid of e[2])all.push({t:e[0],gid,src:'dpr'});for(const gid of [...e[1],...e[2]])keys.add(gid+'|'+tiK(e[0]));cnt(e[0],e[1].length+e[2].length)}
     // CST 굵은 글씨 정의: DPR에 같은 단락·같은 표제가 없는 곳만 더함
     const EB=(await boldEntries(words)).sort((x,y)=>(aFold(y[0])===q0)-(aFold(x[0])===q0)||y[1].length-x[1].length);if(g!==kGen)return;
-    for(const e of EB){let n=0;for(const gid of e[1]){const k=gid+'|'+aFold(e[0]);if(keys.has(k))continue;keys.add(k);all.push({t:e[0],gid,src:'bold'});n++}if(n)cnt(e[0],n)}
+    for(const e of EB){let n=0;const lem=/(?:nti|[āīū]ti|[’']ti)$/.test(e[0])?tiLemma(e[0]).map(tiK):[];
+      for(const gid of e[1]){const k=gid+'|'+tiK(e[0]);if(keys.has(k)||lem.some(l=>keys.has(gid+'|'+l)))continue;keys.add(k);for(const l of lem)keys.add(gid+'|'+l);all.push({t:e[0],gid,src:'bold'});n++}if(n)cnt(e[0],n)} // 표제가 「…ti」까지 굵은 글씨면 끝말을 뗀 꼴로도 막아 자체 추출과 겹치지 않게
     const s=await corpusSearch({...c,ok:(cc,u)=>TICAT.has(cc.B[u[0]].cat),S:c.S,F:c.F,I:c.I,P:c.P},words);if(g!==kGen)return;
     const TT=[...TC.values()].sort((a,b)=>(aFold(b[0])===q0)-(aFold(a[0])===q0)||b[1]-a[1]),RK=new Map(TT.map((x,i)=>[aFold(x[0]),i]));
     all.sort((a,b)=>RK.get(aFold(a.t))-RK.get(aFold(b.t))); // 표제별로 묶음(같은 표제 안에서는 DPR 다음 CST 굵은 글씨)
-    TSR={all,L:all,i:0,keys,terms:TT,allT:false,s,sdone:!s,nd:0,ns:0,filter:null,done:false};
+    TSR={all,L:all,i:0,keys,seen:new Set(),terms:TT,allT:false,s,sdone:!s,nd:0,ns:0,filter:null,done:false};
     tTerms();
   }
   if(TSR.done){kStatus();return}
@@ -874,7 +876,7 @@ async function tiMore(g,words){
   let got=0,html='';
   while(got<20&&TSR.i<TSR.L.length){
     const x=TSR.L[TSR.i++];const u=await vUnit(x.gid);if(g!==kGen)return;
-    if(!u)continue;html+=kGloss(u,atfSeg(CORP.vri.text(u),x.t),words,x.src);got++;TSR.nd++;
+    if(!u)continue;const sg=atfSeg(CORP.vri.text(u),x.t),sk=x.gid+'|'+aFold(sg.seg.slice(0,80));if(TSR.seen.has(sk))continue;TSR.seen.add(sk);html+=kGloss(u,sg,words,x.src);got++;TSR.nd++;
   }
   while(got<20&&!TSR.filter&&!TSR.sdone){
     const r=await TSR.s.next(40);if(g!==kGen)return;
@@ -882,7 +884,8 @@ async function tiMore(g,words){
     for(const u of r.hits){
       const pos=CORP.vri.P.get(u);if(!VOFF)await vUnit(0);const gid=pos?VOFF[pos[0]]+pos[1]:-1;
       for(const gl of tiFind(CORP.vri.text(u),words)){
-        if(tiLemma(gl.tok).some(l=>TSR.keys.has(gid+'|'+aFold(l))))continue;
+        if(TSR.keys.has(gid+'|'+tiK(gl.tok))||tiLemma(gl.tok).some(l=>TSR.keys.has(gid+'|'+tiK(l))))continue; // 글에 나온 꼴 그대로도 비교(Upādiyanti처럼 표제가 …nti 낱말인 경우)
+        const sk=gid+'|'+aFold(gl.seg.slice(0,80));if(TSR.seen.has(sk))continue;TSR.seen.add(sk); // 같은 단락·같은 자리의 풀이는 한 번만
         html+=kGloss(u,gl,words,'own');got++;TSR.ns++;
       }
     }
@@ -895,7 +898,7 @@ async function tiMore(g,words){
 $('#kres').addEventListener('click',e=>{
   if(e.target.closest('[data-tall]')&&TSR){TSR.allT=!TSR.allT;tTerms();return}
   const b=e.target.closest('[data-tt]');if(!b||!TSR)return;
-  const t=b.dataset.tt||null;TSR.filter=t;TSR.L=t?TSR.all.filter(x=>aFold(x.t)===aFold(t)):TSR.all;TSR.i=0;TSR.nd=0;TSR.done=false;
+  const t=b.dataset.tt||null;TSR.filter=t;TSR.seen=new Set();TSR.L=t?TSR.all.filter(x=>aFold(x.t)===aFold(t)):TSR.all;TSR.i=0;TSR.nd=0;TSR.done=false;
   if(!t){TSR.ns=0;TSR.s=null;TSR.sdone=true;
     corpusSearch({...CORP.vri,ok:(cc,u)=>TICAT.has(cc.B[u[0]].cat),S:CORP.vri.S,F:CORP.vri.F,I:CORP.vri.I,P:CORP.vri.P},qWords($('#q').value)).then(s=>{TSR.s=s;TSR.sdone=!s;run()});
   }
