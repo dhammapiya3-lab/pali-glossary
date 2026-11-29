@@ -28,6 +28,7 @@ tools/
   my2roman.py         미얀마 글자로 쓴 빠알리 → 로마자
   mkshards.py         문단 자료 → 검색용 조각 파일(data/vri 등)
   abd_pages.py        삼장사전 표제어 → 원본 쪽 이미지(권·PDF 쪽) 대응표 data/abd/abd-pages.txt
+  abd_fill_ocr.py     삼장사전 「원본을 보라」 안내문 항목을 bthar OCR 뜻 글로 채움
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서
 LICENSE.md            라이선스 정리
