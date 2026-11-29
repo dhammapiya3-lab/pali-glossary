@@ -33,8 +33,10 @@ tools/
   nsy_print_pages.py  닛사야 PDF 쪽 → 책에 인쇄된 쪽수 차이표 data/nsy/nsy-print.json (쪽 위 번호를 OCR로 여러 쪽 읽어 일치하는 차이만)
   ti_own_extract.py   자체 추출(…ti) 가운데 DPR·굵은 글씨에 없는 후보 뽑기 → ti_own_rulefilter.py 규칙 거르기 → AI 1차 검토(data/ti-own/REVIEW_INSTR.md) → data/ti-own/own_reviewed.json (1차 검토 기록, 이제는 엄격 검토로 대신함)
   dpd_bold_parse.py   DPD 「CST Bold Definitions」 MDict 사전(.mdx) → 표제·출처·글·위치 JSON
-  dpd_bold_locate.py  위 JSON을 이 사이트 VRI 단락에 연결 → data/dpd-bold/dpd-bold.json.gz (python3 -I tools/dpd_bold_locate.py data dpd.json loc.json)
+  dpd_bold_locate.py  위 JSON을 이 사이트 VRI 단락에 연결(DPD 위치 글의 책 이름으로 책을 먼저 정하고, 못 찾으면 문헌 약호별 표본으로 고른 책에서) → data/dpd-bold/dpd-bold.json.gz (python3 -I tools/dpd_bold_locate.py data dpd.json loc.json)
   (엄격 검토)         우리 규칙으로 뽑은 굵은 글씨 가운데 DPD 사전에 없는 것 19,131곳과 앞서 검토한 「…ti」 꼴 1,448곳을 AI가 data/ti-own/STRICT_INSTR.md 기준으로 다시 판정 → 진짜 풀이만 data/ti-own/own-final.json (판정 기록: glosses/ti-own-review.tsv)
+  dpd_bold_pack.py    dpd.json + loc.json → data/dpd-bold/dpd-bold.json.gz
+  ti_own_dedupe_dpd.py 자체 추출 목록에서 DPD와 같은 책·같은 자리인 줄 빼기 (python3 -I tools/ti_own_dedupe_dpd.py dpd.json loc.json data/ti-own/own-final.json 결과.json)
   ti_gloss_build.py   DPR + DPD 굵은 글씨 + 자체 추출(own-final.json) → glosses/ 통합 자료와 사이트용 data/bold/·data/ti-own/own-*.txt (python3 -I tools/ti_gloss_build.py data glosses)
   bold_build.py       6차 결집본 로마자 XML에서 DPD 규칙으로 굵은 글씨 정의를 직접 뽑기(엄격 검토 후보를 만들 때 씀; 사이트의 data/bold/는 이제 DPD 사전에서 만듦)
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
