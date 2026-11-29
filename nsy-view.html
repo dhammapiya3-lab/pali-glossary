@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>닛사야 스캔본 쪽 보기</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#2b2b2b;color:#eee}
+.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#5b1a22;font-size:15px;z-index:2}
+.bar b{margin-right:6px}.bar button,.bar a{font:inherit;font-size:14px;border:1px solid #d9b98c;background:#f4e3c3;color:#3a1a10;border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.bar button:disabled{opacity:.4;cursor:default}.bar input{width:64px;font:inherit;font-size:14px;padding:3px 4px}
+#msg{padding:24px;text-align:center}
+#pg{display:block;margin:12px auto;max-width:min(100%,1000px);height:auto;background:#fff;box-shadow:0 2px 12px #0008}
+.mut{color:#ccb;font-size:13px}
+</style></head><body>
+<div class="bar"><b id="t">닛사야 스캔본</b><button id="prev">◀ 앞쪽</button><span>PDF <input id="num" type="number" min="1"> 쪽 / <span id="tot">?</span></span><button id="go">가기</button><button id="next">뒤쪽 ▶</button><a id="dl" target="_blank" rel="noopener">PDF 내려받기</a><span class="mut">스캔·PDF: 각 닛사야 출판·스캔 제공자 (Pn Daza 닛사야 앱 자료)</span></div>
+<div id="msg">쪽을 불러오는 중입니다… (그 쪽 부분만 받아 옵니다)</div>
+<img id="pg" alt="닛사야 스캔본 쪽" hidden>
+<script type="module">
+import * as pdfjs from './vendor/pdfjs/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc='./vendor/pdfjs/pdf.worker.min.mjs';
+const Q=new URLSearchParams(location.search);
+const REPOS=['pali_nissaya_new','attha_nissaya_new','tika_nissaya_new'];
+const r=Q.get('r'),f=Q.get('f');let p=parseInt(Q.get('p')||'1',10)||1;
+const $=id=>document.getElementById(id);
+if(!REPOS.includes(r)||!/^\d{3,5}$/.test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
+const url=`https://raw.githubusercontent.com/pndaza/${r}/master/assets/books/pdf/${f}.pdf`;
+$('dl').href=url;if(Q.get('n'))$('t').textContent=Q.get('n');document.title=($('t').textContent)+' — 닛사야 스캔본';
+let doc,busy=false;
+async function show(n){
+  if(busy)return;busy=true;n=Math.max(1,Math.min(doc.numPages,n));p=n;$('num').value=n;
+  $('prev').disabled=n<=1;$('next').disabled=n>=doc.numPages;$('msg').hidden=false;$('msg').textContent=`${n}쪽을 불러오는 중입니다…`;
+  try{
+    const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),sc=Math.min(2.5,Math.max(1,1400/vp0.width)),vp=page.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    $('pg').src=c.toDataURL('image/jpeg',.85);$('pg').hidden=false;$('msg').hidden=true;
+    const u=new URL(location);u.searchParams.set('p',n);history.replaceState(null,'',u);
+  }catch(e){$('msg').textContent='쪽을 불러오지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')'}
+  busy=false;
+}
+$('prev').onclick=()=>show(p-1);$('next').onclick=()=>show(p+1);$('go').onclick=()=>show(parseInt($('num').value,10)||1);
+$('num').onkeydown=e=>{if(e.key==='Enter')show(parseInt($('num').value,10)||1)};
+document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(p-1);if(e.key==='ArrowRight')show(p+1)};
+try{doc=await pdfjs.getDocument({url,disableAutoFetch:true,disableStream:true,rangeChunkSize:262144}).promise;$('tot').textContent=doc.numPages;show(p)}
+catch(e){$('msg').textContent='PDF를 열지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')'}
+</script></body></html>
