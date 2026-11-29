@@ -29,7 +29,7 @@ tools/
   mkshards.py         문단 자료 → 검색용 조각 파일(data/vri 등)
   abd_pages.py        삼장사전 표제어 → 원본 쪽 이미지(권·PDF 쪽) 대응표 data/abd/abd-pages.txt
   abd_fill_ocr.py     삼장사전 「원본을 보라」 안내문 항목을 bthar OCR 뜻 글로 채움
-  nsy_scan_build.py   원문 단락·닛사야 OCR 조각 → 닛사야 스캔 PDF 쪽 대응표 data/nsy/nsy-scan.txt
+  nsy_scan_build.py   원문 단락·닛사야 OCR 조각 → 닛사야 스캔 PDF 쪽 대응표 data/nsy/nsy-scan.txt, 원문 단락 → 닛사야 글 조각 data/nsy/nsy-vri.txt(「닛사야 원문 보기」)
   nsy_print_pages.py  닛사야 PDF 쪽 → 책에 인쇄된 쪽수 차이표 data/nsy/nsy-print.json (쪽 위 번호를 OCR로 여러 쪽 읽어 일치하는 차이만)
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서

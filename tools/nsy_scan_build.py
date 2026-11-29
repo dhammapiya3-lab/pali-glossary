@@ -142,16 +142,19 @@ for (bi,para),_ in PT.items():
         m=re.match(r'(\d+)\.(\d+)',v[1] or '')
         if m: PG[(bi,para)]=(int(m.group(1)),int(m.group(2))); break
 nsyu=[];hit=0;tot=0;cache={}
-for s in NS:
+PARA={}  # (닛사야 조각 위치) → (VRI 책 번호, §) : 원문 검색 결과에 「닛사야 원문」을 보이는 데 씀
+for k_,s in enumerate(NS):
     arr=[]
-    for u in s:
+    for i_,u in enumerate(s):
         tot+=1; val=0; T=toks(u[4]) if len(u)>4 else set()
         if len(T)>=3:
-            r=[(bestn(bi,T),bi) for bi in abbr2b.get(u[1],[]) if bi in vri]
+            r=[(bestn(bi,T),bi) for bi in abbr2b.get(u[1],[])]
             r=[x for x in r if x[0]]
             if r:
-                bi=max(r)[1]; q=best(bi,T); g=PG.get((bi,q)) if q else None
-                if g and g[0] in vri[bi]: val=[vri[bi][g[0]],g[1]]
+                bi=max(r)[1]; q=best(bi,T)
+                if q: PARA[(k_,i_)]=(bi,q)
+                g=PG.get((bi,q)) if q else None
+                if g and bi in vri and g[0] in vri[bi]: val=[vri[bi][g[0]],g[1]]
         if val: hit+=1
         arr.append(val)
     nsyu.append(arr)
@@ -167,8 +170,13 @@ for ab,L in by.items():
     L.sort()
     for j,(pa,k,i,b,p) in enumerate(L):
         W=[x[4] for x in L[max(0,j-6):j+7] if x[3]==b and x[1:3]!=(k,i)]
-        if len(W)>=4 and abs(p-statistics.median(W))>10: nsyu[k][i]=0; drop+=1; hit-=1
+        if len(W)>=4 and abs(p-statistics.median(W))>10: nsyu[k][i]=0; drop+=1; hit-=1; PARA.pop((k,i),None)
 print('dropped outliers',drop)
+# 원문 단락 → 닛사야 조각 목록 data/nsy/nsy-vri.txt : {"책번호|§": [[조각 파일, 순번], …]}
+RV=collections.defaultdict(list)
+for (k_,i_),(bi,q) in sorted(PARA.items()): RV[f'{bi}|{q}'].append([k_,i_])
+open(D+'nsy/nsy-vri.txt','w').write(base64.b64encode(gzip.compress(json.dumps(RV,separators=(',',':')).encode(),9)).decode())
+print('nissaya pieces linked to VRI paragraphs',len(PARA),'paragraphs',len(RV))
 obj={'pb':pb,'vri':vri,'map':mapo,'nsy':NSY,'nsyu':nsyu}
 open(D+'nsy/nsy-scan.txt','w').write(base64.b64encode(gzip.compress(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode(),9)).decode())
 print('pali books',len(pb),'nissaya books',len(NSY),'vri books mapped',len(vri),'abbr mapped',len(abbr2b),'/',len(byab),'nsy units with page',hit,'/',tot)
