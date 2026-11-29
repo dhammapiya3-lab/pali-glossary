@@ -29,6 +29,7 @@ tools/
   mkshards.py         문단 자료 → 검색용 조각 파일(data/vri 등)
   abd_pages.py        삼장사전 표제어 → 원본 쪽 이미지(권·PDF 쪽) 대응표 data/abd/abd-pages.txt
   abd_fill_ocr.py     삼장사전 「원본을 보라」 안내문 항목을 bthar OCR 뜻 글로 채움
+  nsy_scan_build.py   원문 단락·닛사야 OCR 조각 → 닛사야 스캔 PDF 쪽 대응표 data/nsy/nsy-scan.txt
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서
 LICENSE.md            라이선스 정리
@@ -136,6 +137,7 @@ AI에게 **새로 짜게** 하고 싶을 때(같은 기능, 다른 코드)는 2�
 | 닛사야 | `epitaka_my_nissaya.db` | `nsy_parse.py` → `mkshards.py nsy nsy_units.jsonl data/nsy` |
 | 삼장사전 쪽 대응표 | GitHub `bthar-mx/tipitaka-abhidhana` (ocr/*/articles.jsonl, site/volumes.json) | `abd_pages.py <bthar 저장소> data` — 화면의 「원본 쪽 보기」가 `https://abhidhana-img.buddha-dhamma.net/<권>/<NNNN>.webp`를 불러옴 |
 | 주석서 풀이 목록(DPR) | GitHub `digitalpalireader/digitalpalireader` (attlist.js·tiklist.js·tipitaka/my) | `atf_build.py <DPR 저장소> data` (data/vri가 먼저 있어야 함) |
+| 닛사야 스캔 쪽 대응표 | GitHub `pndaza/pali_nissaya_new`·`attha_nissaya_new`·`tika_nissaya_new` (assets/database/*_nsy.db, assets/books/pdf 파일 크기) | 세 저장소를 한 폴더에 받고 `git ls-tree -r -l HEAD assets/books/pdf`로 sizes.txt(“저장소종류 파일이름 바이트”)를 만든 뒤 `nsy_scan_build.py <그 폴더> data` (data/vri·data/nsy가 먼저 있어야 함) |
 
 - 스크립트 안의 파일 경로(`/home/claude/...`)는 처음 만든 작업 환경의 경로입니다. 내 환경에 맞게 바꿔서 실행합니다.
 - `vri-books.json`, `vri-ranges.json`, `abd-vols.json`은 보조 목록입니다. 원문을 새로 만들지 않으면 그대로 둡니다.
