@@ -30,6 +30,7 @@ tools/
   abd_pages.py        삼장사전 표제어 → 원본 쪽 이미지(권·PDF 쪽) 대응표 data/abd/abd-pages.txt
   abd_fill_ocr.py     삼장사전 「원본을 보라」 안내문 항목을 bthar OCR 뜻 글로 채움
   nsy_scan_build.py   원문 단락·닛사야 OCR 조각 → 닛사야 스캔 PDF 쪽 대응표 data/nsy/nsy-scan.txt
+  nsy_print_pages.py  닛사야 PDF 쪽 → 책에 인쇄된 쪽수 차이표 data/nsy/nsy-print.json (쪽 위 번호를 OCR로 여러 쪽 읽어 일치하는 차이만)
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서
 LICENSE.md            라이선스 정리
@@ -139,6 +140,7 @@ AI에게 **새로 짜게** 하고 싶을 때(같은 기능, 다른 코드)는 2�
 | 주석서 풀이 목록(DPR) | GitHub `digitalpalireader/digitalpalireader` (attlist.js·tiklist.js·tipitaka/my) | `atf_build.py <DPR 저장소> data` (data/vri가 먼저 있어야 함) |
 | 닛사야 스캔 쪽 대응표 | GitHub `pndaza/pali_nissaya_new`·`attha_nissaya_new`·`tika_nissaya_new` (assets/database/*_nsy.db, assets/books/pdf 파일 크기) | 세 저장소를 한 폴더에 받고 `git ls-tree -r -l HEAD assets/books/pdf`로 sizes.txt(“저장소종류 파일이름 바이트”)를 만든 뒤 `nsy_scan_build.py <그 폴더> data` (data/vri·data/nsy가 먼저 있어야 함) |
 | 닛사야 쪽 보기 화면 | `nsy-view.html` + `vendor/pdfjs/`(npm pdfjs-dist 4.10.38의 build/pdf.min.mjs·pdf.worker.min.mjs) | GitHub Pages(gh-pages 갈래 = main과 같은 내용)로 공개: `https://dhammapiya3-lab.github.io/pali-glossary/nsy-view.html?r=<저장소>&f=<파일 id>&p=<쪽>&n=<이름>` — raw.githubusercontent.com의 PDF에서 그 쪽 부분만 받아(Range 요청) 그림으로 보임. `&q=낱말`이 있으면 Tesseract.js(vendor/tesseract, 미얀마어 모델 vendor/tessdata/mya.traineddata.gz)로 쪽을 읽어 낱말(미얀마 글자를 로마자로 바꿔 앞부분 비교)을 노란 상자로 표시. 「구역 잡아 번역」은 끈 부분을 읽어 번역/문법 분석 번역 요청 글을 만들고 `https://claude.ai/new?q=…`로 엶. claude.ai 아티팩트 안에서는 바깥 파일을 못 불러와 새 창으로 엶 |
+| 닛사야 인쇄 쪽수 표 | 세 pndaza 저장소의 assets/books/pdf 전부(약 2.6GB) + tessdata_fast mya | `TESSDATA_PREFIX=<mya.traineddata 폴더> nsy_print_pages.py <세 저장소 폴더> sizes.txt data` — 237권 중 137권에 차이가 정해짐(나머지는 PDF 쪽만 보임). 「구역 잡아 번역」은 OCR 없이 잡은 사진을 클립보드에 복사하고 Claude 새 대화를 열어, AI가 사진을 보고 필사·번역하게 함 |
 
 - 스크립트 안의 파일 경로(`/home/claude/...`)는 처음 만든 작업 환경의 경로입니다. 내 환경에 맞게 바꿔서 실행합니다.
 - `vri-books.json`, `vri-ranges.json`, `abd-vols.json`은 보조 목록입니다. 원문을 새로 만들지 않으면 그대로 둡니다.
