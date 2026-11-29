@@ -3,42 +3,222 @@
 <title>닛사야 스캔본 쪽 보기</title>
 <style>
 body{margin:0;font-family:system-ui,sans-serif;background:#2b2b2b;color:#eee}
-.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#5b1a22;font-size:15px;z-index:2}
-.bar b{margin-right:6px}.bar button,.bar a{font:inherit;font-size:14px;border:1px solid #d9b98c;background:#f4e3c3;color:#3a1a10;border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
-.bar button:disabled{opacity:.4;cursor:default}.bar input{width:64px;font:inherit;font-size:14px;padding:3px 4px}
-#msg{padding:24px;text-align:center}
-#pg{display:block;margin:12px auto;max-width:min(100%,1000px);height:auto;background:#fff;box-shadow:0 2px 12px #0008}
+.bar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 12px;background:#5b1a22;font-size:15px;z-index:5}
+.bar b{margin-right:4px}
+.bar button,.bar a,.pan button{font:inherit;font-size:14px;border:1px solid #d9b98c;background:#f4e3c3;color:#3a1a10;border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar input{font:inherit;font-size:14px;padding:3px 6px;border-radius:4px;border:1px solid #d9b98c}
+#num{width:64px}#q{width:170px}
+.bar button.on{background:#ffd75e;border-color:#ffd75e;font-weight:600}
 .mut{color:#ccb;font-size:13px}
+#msg{padding:10px 16px;text-align:center;font-size:14px;color:#ffe9a8}
+#wrap{position:relative;margin:12px auto;max-width:min(100%,1000px);line-height:0}
+#pg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 12px #0008;user-select:none;-webkit-user-drag:none}
+#ov{position:absolute;inset:0}
+#ov.cap{cursor:crosshair}
+.hit{position:absolute;background:rgba(255,215,0,.35);outline:3px solid #f2b705;border-radius:3px;pointer-events:none}
+.hit.near{background:rgba(255,160,60,.18);outline:2px dashed #ff8c1a}
+#sel{position:absolute;border:2px solid #1e88e5;background:rgba(30,136,229,.12);pointer-events:none}
+.pan{position:fixed;right:12px;bottom:12px;width:min(460px,calc(100% - 24px));max-height:80vh;overflow:auto;background:#fffaf0;color:#2a1a10;border-radius:10px;box-shadow:0 4px 24px #000a;padding:12px;z-index:9;font-size:14px;line-height:1.5}
+.pan h3{margin:0 0 6px;font-size:15px}
+.pan img{max-width:100%;border:1px solid #ddd;display:block;margin:6px 0;background:#fff}
+.pan textarea{width:100%;box-sizing:border-box;min-height:90px;font:15px/1.6 "Padauk","Myanmar Text","Noto Sans Myanmar",sans-serif}
+.pan .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pan .pri{background:#5b1a22;color:#fff;border-color:#5b1a22}
+.pan .note{color:#7a6050;font-size:12.5px}
 </style></head><body>
-<div class="bar"><b id="t">닛사야 스캔본</b><button id="prev">◀ 앞쪽</button><span>PDF <input id="num" type="number" min="1"> 쪽 / <span id="tot">?</span></span><button id="go">가기</button><button id="next">뒤쪽 ▶</button><a id="dl" target="_blank" rel="noopener">PDF 내려받기</a><span class="mut">스캔·PDF: 각 닛사야 출판·스캔 제공자 (Pn Daza 닛사야 앱 자료)</span></div>
+<div class="bar">
+  <b id="t">닛사야 스캔본</b>
+  <button id="prev">◀ 앞쪽</button><span>PDF <input id="num" type="number" min="1"> 쪽 / <span id="tot">?</span></span><button id="go">가기</button><button id="next">뒤쪽 ▶</button>
+  <span>|</span>
+  <input id="q" placeholder="찾을 낱말 (로마자·미얀마 글자)"><button id="find" title="이 쪽의 글자를 기계로 읽어(OCR) 낱말을 노란 상자로 표시합니다">쪽에서 찾기</button>
+  <button id="cap" title="쪽 위에서 마우스로 끌어 구역을 잡으면, 그 부분을 읽어 AI 번역으로 보낼 수 있습니다">✂ 구역 잡아 번역</button>
+  <a id="dl" target="_blank" rel="noopener">PDF 내려받기</a>
+  <span class="mut">스캔·PDF: 각 닛사야 출판·스캔 제공자(Pn Daza 닛사야 앱 자료) · 글자 읽기: Tesseract OCR</span>
+</div>
 <div id="msg">쪽을 불러오는 중입니다… (그 쪽 부분만 받아 옵니다)</div>
-<img id="pg" alt="닛사야 스캔본 쪽" hidden>
+<div id="wrap" hidden><img id="pg" alt="닛사야 스캔본 쪽" draggable="false"><div id="ov"></div></div>
+<div class="pan" id="pan" hidden></div>
+<script src="./vendor/tesseract/tesseract.min.js"></script>
 <script type="module">
 import * as pdfjs from './vendor/pdfjs/pdf.min.mjs';
 pdfjs.GlobalWorkerOptions.workerSrc='./vendor/pdfjs/pdf.worker.min.mjs';
+const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 const REPOS=['pali_nissaya_new','attha_nissaya_new','tika_nissaya_new'];
 const r=Q.get('r'),f=Q.get('f');let p=parseInt(Q.get('p')||'1',10)||1;
-const $=id=>document.getElementById(id);
 if(!REPOS.includes(r)||!/^\d{3,5}$/.test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
 const url=`https://raw.githubusercontent.com/pndaza/${r}/master/assets/books/pdf/${f}.pdf`;
-$('dl').href=url;if(Q.get('n'))$('t').textContent=Q.get('n');document.title=($('t').textContent)+' — 닛사야 스캔본';
-let doc,busy=false;
+const NAME=Q.get('n')||'닛사야';
+$('dl').href=url;$('t').textContent=NAME;document.title=NAME+' — 닛사야 스캔본';
+$('q').value=Q.get('q')||'';
+
+/* ---- 미얀마 글자 빠알리 → 로마자 (사이트 index.html 의 my2rom 과 같은 규칙) ---- */
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ​-‍]/g,'').normalize('NFC').toLowerCase();
+const MY_C={'က':'k','ခ':'kh','ဂ':'g','ဃ':'gh','င':'ṅ','စ':'c','ဆ':'ch','ဇ':'j','ဈ':'jh','ည':'ññ','ဉ':'ñ','ဋ':'ṭ','ဌ':'ṭh','ဍ':'ḍ','ဎ':'ḍh','ဏ':'ṇ','တ':'t','ထ':'th','ဒ':'d','ဓ':'dh','န':'n','ပ':'p','ဖ':'ph','ဗ':'b','ဘ':'bh','မ':'m','ယ':'y','ရ':'r','လ':'l','ဝ':'v','သ':'s','ဟ':'h','ဠ':'ḷ'};
+const MY_IND={'ဣ':'i','ဤ':'ī','ဥ':'u','ဦ':'ū','ဧ':'e','ဩ':'o','ဪ':'o'};
+const MY_V={'ါ':'ā','ာ':'ā','ိ':'i','ီ':'ī','ု':'u','ူ':'ū'};
+const MY_MED={'ျ':'y','ြ':'r','ွ':'v','ှ':'h'};
+function my2rom(s){
+  s=s.replace(/ဿ/g,'သ္သ').replace(/[​-‍]/g,'');
+  let o='',i=0;const n=s.length;
+  while(i<n){
+    const ch=s[i];
+    if(ch==='အ'){const a=s[i+1],b=s[i+2];
+      if(a==='ေ'&&(b==='ာ'||b==='ါ')){o+='o';i+=3;continue}
+      if(a==='ေ'){o+='e';i+=2;continue}
+      if(MY_V[a]){o+=MY_V[a];i+=2;continue}
+      o+='a';i++;continue}
+    if(MY_IND[ch]){o+=MY_IND[ch];i++;continue}
+    if(MY_C[ch]){let base=MY_C[ch];i++;
+      while(i<n&&MY_MED[s[i]]){base+=MY_MED[s[i]];i++}
+      if(s[i]==='္'||s[i]==='်'){o+=base;i++;continue}
+      let v='a';
+      if(s[i]==='ေ'){if(s[i+1]==='ာ'||s[i+1]==='ါ'){v='o';i+=2}else{v='e';i++}if(s[i]==='်')i++}
+      else if(MY_V[s[i]]){v=MY_V[s[i]];i++}
+      o+=base+v;
+      if(s[i]==='ံ'){o+='ṃ';i++}
+      continue}
+    if(ch==='ံ'){o+='ṃ';i++;continue}
+    i++;
+  }
+  return o;
+}
+const isMy=s=>/[က-႟]/.test(s);
+const key=s=>fold(isMy(s)?my2rom(s):s).replace(/[^a-z]/g,'');
+function lev(a,b){const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let prev=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[n]}
+
+/* ---- PDF 쪽 그리기 ---- */
+let doc,busy=false,CV=null,OCR=null,ocrPage=0;
 async function show(n){
   if(busy)return;busy=true;n=Math.max(1,Math.min(doc.numPages,n));p=n;$('num').value=n;
-  $('prev').disabled=n<=1;$('next').disabled=n>=doc.numPages;$('msg').hidden=false;$('msg').textContent=`${n}쪽을 불러오는 중입니다…`;
+  $('prev').disabled=n<=1;$('next').disabled=n>=doc.numPages;msg(`${n}쪽을 불러오는 중입니다…`);
+  clearHits();OCR=null;ocrPage=0;
   try{
-    const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),sc=Math.min(2.5,Math.max(1,1400/vp0.width)),vp=page.getViewport({scale:sc});
-    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
-    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-    $('pg').src=c.toDataURL('image/jpeg',.85);$('pg').hidden=false;$('msg').hidden=true;
+    const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),sc=Math.min(3,Math.max(1.5,1600/vp0.width)),vp=page.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+    await page.render({canvasContext:g,viewport:vp}).promise;CV=c;
+    $('pg').src=c.toDataURL('image/jpeg',.88);$('wrap').hidden=false;msg('');
     const u=new URL(location);u.searchParams.set('p',n);history.replaceState(null,'',u);
-  }catch(e){$('msg').textContent='쪽을 불러오지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')'}
-  busy=false;
+    busy=false;
+    if($('q').value.trim())find();
+  }catch(e){msg('쪽을 불러오지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')');busy=false}
 }
+function msg(t){$('msg').textContent=t;$('msg').hidden=!t}
+
+/* ---- 글자 읽기(OCR) ---- */
+let W=null;
+async function worker(){
+  if(!W)W=Tesseract.createWorker('mya',1,{workerPath:'./vendor/tesseract/worker.min.js',corePath:'./vendor/tesseract/core',langPath:'./vendor/tessdata',gzip:true});
+  return W;
+}
+async function readCanvas(c,label){
+  const w=await worker();
+  msg(label);
+  const {data}=await w.recognize(c);
+  return data;
+}
+
+/* ---- 쪽에서 낱말 찾기 ---- */
+function clearHits(){document.querySelectorAll('#ov .hit').forEach(x=>x.remove())}
+function box(b,near,title){
+  const d=document.createElement('div');d.className='hit'+(near?' near':'');
+  d.style.left=(b.x0/CV.width*100)+'%';d.style.top=(b.y0/CV.height*100)+'%';
+  d.style.width=((b.x1-b.x0)/CV.width*100)+'%';d.style.height=((b.y1-b.y0)/CV.height*100)+'%';d.title=title;$('ov').appendChild(d);return d;
+}
+async function find(){
+  const qs=$('q').value.split(/[\s,]+/).map(key).filter(x=>x.length>=3);
+  clearHits();if(!qs.length){msg('찾을 낱말을 3글자 이상 넣어 주세요.');return}
+  if(!CV)return;const n=p;
+  try{
+    if(!OCR||ocrPage!==n){OCR=await readCanvas(CV,'이 쪽의 글자를 읽는 중입니다… (처음 한 번은 읽기 도구를 받느라 20~40초 걸릴 수 있습니다)');ocrPage=n}
+    if(p!==n)return;
+    const words=(OCR.words||[]).map(w=>({w,k:key(w.text)})).filter(x=>x.k.length>=2);
+    let ex=words.filter(x=>qs.some(q=>x.k.startsWith(q)||(x.k.length>=5&&q.startsWith(x.k)&&q.length-x.k.length<=2)));
+    let first=null;
+    ex.forEach(x=>{const d=box(x.w.bbox,false,x.w.text);first=first||d});
+    let near=[];
+    if(!ex.length){
+      near=words.filter(x=>qs.some(q=>q.length>=5&&lev(x.k.slice(0,q.length),q)<=Math.max(1,Math.floor(q.length/6))));
+      near.forEach(x=>{const d=box(x.w.bbox,true,x.w.text+' (비슷한 낱말)');first=first||d});
+    }
+    msg(ex.length?`이 쪽에서 ${ex.length}곳을 찾아 노란 상자로 표시했습니다. 기계로 읽은 것이라 빠지거나 잘못 잡힌 곳이 있을 수 있습니다.`
+      :near.length?`똑같은 낱말은 못 찾았고, 비슷한 낱말 ${near.length}곳을 주황 점선으로 표시했습니다(글자 읽기 오류일 수 있음).`
+      :'이 쪽에서 낱말을 찾지 못했습니다. 앞뒤 쪽에 있거나, 글자 읽기(OCR)가 잘못 읽었을 수 있습니다.');
+    if(first)first.scrollIntoView({block:'center',behavior:'smooth'});
+  }catch(e){msg('글자를 읽지 못했습니다. ('+e.message+')')}
+}
+
+/* ---- 구역 잡아 번역 ---- */
+let capOn=false,drag=null;
+$('cap').onclick=()=>{capOn=!capOn;$('cap').classList.toggle('on',capOn);$('ov').classList.toggle('cap',capOn);if(capOn)msg('쪽 위에서 마우스(또는 손가락)로 번역할 부분을 끌어 네모를 그리세요.');else msg('')};
+const ov=$('ov');
+function pt(e){const r=ov.getBoundingClientRect();return {x:Math.max(0,Math.min(r.width,e.clientX-r.left)),y:Math.max(0,Math.min(r.height,e.clientY-r.top)),w:r.width,h:r.height}}
+ov.addEventListener('pointerdown',e=>{if(!capOn)return;e.preventDefault();ov.setPointerCapture(e.pointerId);const a=pt(e);drag={a,el:document.createElement('div')};drag.el.id='sel';ov.querySelector('#sel')?.remove();ov.appendChild(drag.el);upd(a)});
+ov.addEventListener('pointermove',e=>{if(drag)upd(pt(e))});
+ov.addEventListener('pointerup',e=>{if(!drag)return;const b=pt(e),a=drag.a;drag=null;
+  const x0=Math.min(a.x,b.x),y0=Math.min(a.y,b.y),x1=Math.max(a.x,b.x),y1=Math.max(a.y,b.y);
+  if(x1-x0<12||y1-y0<12){ov.querySelector('#sel')?.remove();return}
+  const s=CV.width/b.w;crop(Math.round(x0*s),Math.round(y0*s),Math.round((x1-x0)*s),Math.round((y1-y0)*s))});
+function upd(b){const a=drag.a,el=drag.el;el.style.left=Math.min(a.x,b.x)+'px';el.style.top=Math.min(a.y,b.y)+'px';el.style.width=Math.abs(b.x-a.x)+'px';el.style.height=Math.abs(b.y-a.y)+'px'}
+let CROP=null;
+async function crop(x,y,w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(CV,x,y,w,h,0,0,w,h);CROP=c;
+  const P=24,oc=document.createElement('canvas');oc.width=w+2*P;oc.height=h+2*P;const og=oc.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,oc.width,oc.height);og.drawImage(c,P,P); // 읽기용: 흰 여백
+  const pan=$('pan');pan.hidden=false;
+  pan.innerHTML=`<h3>잡은 구역 — ${esc(NAME)} PDF ${p}쪽</h3><img src="${c.toDataURL('image/png')}" alt="잡은 구역"><div class="note">글자를 읽는 중입니다…</div>`;
+  try{
+    const d=await readCanvas(oc,'잡은 구역의 글자를 읽는 중입니다…');msg('');
+    const text=(d.text||'').replace(/[ \t]+\n/g,'\n').trim();
+    pan.innerHTML=`<h3>잡은 구역 — ${esc(NAME)} PDF ${p}쪽</h3><img src="${c.toDataURL('image/png')}" alt="잡은 구역">
+<div class="note">기계로 읽은 글(OCR)입니다. 틀린 글자가 있으면 사진을 보고 고친 뒤 번역하세요.</div>
+<textarea id="ptx">${esc(text)}</textarea>
+<div class="row"><button class="pri" data-go="0">AI로 번역 ↗</button><button class="pri" data-go="1">문법 분석과 함께 AI로 번역 ↗</button></div>
+<div class="row"><button data-cp="0">번역 요청 글 복사</button><button data-cp="1">문법 분석 요청 글 복사</button><button data-img>사진 복사</button><button data-x>닫기</button></div>
+<div class="note">「AI로 번역 ↗」은 Claude 새 대화를 열고 요청 글을 넣습니다(요청 글은 클립보드에도 복사되니, 새 대화 칸이 비어 있으면 붙여넣기(Ctrl+V) 하세요). 「사진 복사」로 잡은 구역 사진을 복사해 함께 붙이면 AI가 사진도 볼 수 있습니다.</div>`;
+  }catch(e){pan.querySelector('.note').textContent='글자를 읽지 못했습니다. ('+e.message+') 「사진 복사」로 사진을 AI에 붙여 넣어 보세요.';}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function prompt(g){
+  const t=$('ptx').value.trim();
+  const head=`다음은 미얀마어 닛사야(빠알리 낱말 = 미얀마어 풀이의 짝) 스캔본의 일부를 기계로 읽은(OCR) 글이다. ${g?'문법 분석과 함께 ':''}한국어로 번역하라.
+출처: ${NAME} (닛사야 스캔본 PDF ${f}.pdf, ${p}쪽)
+규칙:
+- 원문에 충실하게 옮긴다(직역 위주). 문맥상 빠진 말을 보충할 때는 [ ] 안에 넣는다.
+- 중요한 빠알리 용어는 처음 나올 때 한국어 뒤 괄호에 빠알리를 적는다. 예: 마음챙김(sati)
+- 빠알리 고유명사·용어를 한글로 음역할 때 ṃ(ṁ)은 받침 ㅇ으로, 겹자음은 앞 자음을 받침으로 적는다(예: Tāvatiṃsa → 따와띵사, Aṭṭhasālinī → 앗타살리니).
+- 닛사야는 '빠알리 = 미얀마어 풀이' 짝마다 한 줄씩 「빠알리 — 풀이의 한국어」로 옮긴다.
+- OCR 오류로 보여 읽기 어려운 곳은 고치거나 짐작해 채우지 말고 "(판독 불확실)"로 표시한다. 사진이 함께 붙어 있으면 사진을 기준으로 읽는다.
+`;
+  const gram=`
+문법 분석(미얀마어) — 짝마다 다음 순서로 쓴다:
+1. 원문
+2. 낱말 분석 표: | 낱말 | 읽기(로마자) | 품사 | 문법 표지·기능 | 뜻 |
+   - 조사·어미(예: သည်, ကို, ၏, ၌, ဖြင့်, မှ, အား, ၍, လျှင်, သော, ပြီ 등)는 문법 기능(주격·대격·속격·처격·구격·탈격, 연결·관형·종결 어미 등)을 적는다.
+   - 빠알리에서 온 말은 빠알리 원어를 함께 적는다.
+   - 「빠알리 낱말 = 미얀마어 풀이」 짝마다, 빠알리 낱말의 격·수·시제 등과 그것을 옮긴 미얀마어 표지(예: ကို=대격, ၏=속격, ဖြင့်=구격, ၌=처격, သည်=주격)의 대응을 밝힌다.
+3. 문장 구조: 주어·서술어·목적어·수식 관계를 한두 줄로
+4. 번역
+길면 짝마다 1~4를 반복하되 표는 간결하게 한다. 마지막에 「전체 번역」을 한 번에 이어서 적는다.
+- 확실하지 않은 분석은 「(불확실)」로 표시하고 지어내지 않는다.
+`;
+  return head+(g?gram:'- 번역문만 쓴다. 꼭 필요한 짧은 주석만 맨 끝에 붙인다.\n')+'\n원문:\n'+t;
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+$('pan').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x!==undefined){$('pan').hidden=true;ov.querySelector('#sel')?.remove();return}
+  if(b.dataset.cp!==undefined){const ok=await copyText(prompt(b.dataset.cp==='1'));b.textContent=ok?'복사했습니다 ✓':'복사하지 못했습니다';return}
+  if(b.dataset.go!==undefined){const t=prompt(b.dataset.go==='1');await copyText(t);window.open('https://claude.ai/new?q='+encodeURIComponent(t),'_blank','noopener');return}
+  if(b.dataset.img!==undefined){try{const bl=await new Promise(r=>CROP.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);b.textContent='사진을 복사했습니다 ✓'}catch{b.textContent='이 브라우저에서는 사진 복사가 안 됩니다'}}
+});
+
 $('prev').onclick=()=>show(p-1);$('next').onclick=()=>show(p+1);$('go').onclick=()=>show(parseInt($('num').value,10)||1);
 $('num').onkeydown=e=>{if(e.key==='Enter')show(parseInt($('num').value,10)||1)};
-document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(p-1);if(e.key==='ArrowRight')show(p+1)};
+$('find').onclick=()=>{const u=new URL(location);u.searchParams.set('q',$('q').value.trim());history.replaceState(null,'',u);find()};
+$('q').onkeydown=e=>{if(e.key==='Enter')$('find').click()};
+document.onkeydown=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')show(p-1);if(e.key==='ArrowRight')show(p+1)};
 try{doc=await pdfjs.getDocument({url,disableAutoFetch:true,disableStream:true,rangeChunkSize:262144}).promise;$('tot').textContent=doc.numPages;show(p)}
-catch(e){$('msg').textContent='PDF를 열지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')'}
+catch(e){msg('PDF를 열지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')')}
 </script></body></html>
