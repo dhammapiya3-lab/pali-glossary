@@ -550,11 +550,11 @@ $('#askStop').addEventListener('click',()=>ctl&&ctl.abort());
 /* ================= 원문 자료(조각 파일) 검색 ================= */
 /* 「1.0023」 꼴의 권.쪽 → 「1권 23쪽」 (권 0 = 권을 나누지 않은 책) */
 const pgLab=(ed,x)=>{const m=/^(\d+)\.(\d+)$/.exec(x||'');if(!m)return x?`${ed} ${x}`:'';return `${ed} ${+m[1]?+m[1]+'권 ':''}${+m[2]}쪽`};
-const MV=u=>[pgLab('미얀마판',u[1]),pgLab('VRI판',u[2])].filter(Boolean).join(' · ');
+const MV=u=>[pgLab('미얀마 6차 결집판',u[1]),pgLab('VRI판',u[2])].filter(Boolean).join(' · ');
 const CORP={
   vri:{label:'6차 결집본 빠알리 원문',base:'data/vri/vri',books:'data/vri/vri-books.json',on:true,
     cite:(c,u)=>{const b=c.B[u[0]];return `${b.b} (${b.cat}), ${MV(u).replace(' · ',', ')}${u[3]?', §'+u[3]:''}`},
-    head:(c,u)=>{const b=c.B[u[0]];return `<b>${esc(b.b)}</b> · ${esc(b.cat)} · <span title="미얀마판 = 6차 결집 미얀마 인쇄본(M ${esc(u[1])}), VRI판 = 인도 VRI 인쇄본(V ${esc(u[2])})">${esc(MV(u))}</span>${u[3]?' · §'+esc(u[3]):''}${u[4]?' · '+esc(u[4]):''}`},
+    head:(c,u)=>{const b=c.B[u[0]];return `<b>${esc(b.b)}</b> · ${esc(b.cat)} · <span title="미얀마 6차 결집판 = 6차 결집 미얀마 인쇄본(M ${esc(u[1])}), VRI판 = 인도 VRI 인쇄본(V ${esc(u[2])})">${esc(MV(u))}</span>${u[3]?' · §'+esc(u[3]):''}${u[4]?' · '+esc(u[4]):''}`},
     text:u=>u[5],ok:(c,u)=>VCAT.has(c.B[u[0]].cat)},
   abd:{label:'미얀마어 삼장사전',base:'data/abd/abd',on:true,my:true,pages:'data/abd/abd-pages.txt',
     cite:(c,u)=>`삼장사전 「${u[0]}」(${u[1]})${u[3]?' — '+u[3]:''}`,
