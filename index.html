@@ -152,6 +152,7 @@ nav a b:empty{display:none}
 <section id="corpus" hidden>
 <div class="bar" id="csel"><span class="lab">찾을 자료</span></div>
 <div class="chips" id="vcat" style="margin:-6px 0 14px"><span class="lab">빠알리 원문 범위</span></div>
+<div class="chips" id="kview" hidden style="margin:0 0 12px"></div>
 <p class="prog" id="kprog">위 검색창에 낱말을 넣으면 고른 자료의 원문에서 찾습니다. 빠알리 낱말은 앞부분만 넣어도 활용형까지 찾습니다(sati → satiṃ, satiyā …).</p>
 <div id="kres"></div>
 <button class="cp more" id="kmore" hidden>더 찾기</button>
@@ -629,32 +630,106 @@ function kHit(c,u,words){
   const H=c.my?hlMy:hl;const hid=KH.push({c,u})-1;
   return `<div class="hitc" data-h="${hid}"><div class="ref">${c.my?c.head(c,u).replace(/<b class="my">([^<]*)<\/b>/,(x,y)=>'<b class="my">'+hlMy(y,words)+'</b>'):c.head(c,u)}</div><div class="tx${long?' long':''}${c.my?' my':''}">${H(long?around(s,words):s,words)}</div><div class="acts">${long?'<button data-full>전체 보기</button>':''}<button data-cite="${esc(c.cite(c,u))}">출처 복사</button><button data-tr>AI로 번역하기</button></div><div class="trbox" hidden></div>${long?`<template>${H(s,words)}</template>`:''}</div>`;
 }
-async function kRun(){
-  const g=++kGen;const words=qWords($('#q').value);
-  $('#kmore').hidden=true;
-  if(!words.length){$('#kres').innerHTML='';$('#kprog').textContent='위 검색창에 낱말을 넣으면 고른 자료의 원문에서 찾습니다. 빠알리 낱말은 앞부분만 넣어도 활용형까지 찾습니다(sati → satiṃ, satiyā …).';$('#c-corpus').textContent='';return}
-  $('#kprog').textContent='찾는 중…';$('#kres').innerHTML='';KH.length=0;
-  KSR=[];
-  for(const k of kSel()){const s=await corpusSearch(CORP[k],words);if(g!==kGen)return;if(s)KSR.push(s)}
-  rCsel();
-  if(!KSR.length){$('#kprog').textContent='고른 자료가 없습니다.';return}
-  await kMore(g,words,true);
+/* 결과 보기: 전체 / 자료별 / 주석서 풀이(…ti) 모아보기 */
+let KVIEW='all',TSR=null;
+const TIRE=/(?:^|[.;:!?–—)\]]\s+)(\p{Lu}[\p{L}\p{M}’'\-]*?(?:nti|[āīū]ti|[’']ti))(?=[\s,.;:!?–—]|$)/gu;
+// 「낱말 + iti」 꼴(…nti, …āti, …īti, …ūti, …’ti)에서 앞 낱말을 되살린다
+function tiLemma(tok){
+  if(/[’']ti$/.test(tok))return [tok.slice(0,-3)];
+  const b=tok.slice(0,-3),e=tok.slice(-3);
+  if(e==='nti')return [b+'ṃ'];
+  if(e==='āti')return [b+'a',b+'ā'];
+  if(e==='īti')return [b+'i',b+'ī'];
+  if(e==='ūti')return [b+'u',b+'ū'];
+  return [];
 }
-async function kMore(g,words,first){
-  let html='',got=0,left=false;
-  for(const s of KSR){
-    if(s.done)continue;
-    const r=await s.next(first?20:40);if(g!==kGen)return;
-    s.done=r.done;left=left||!r.done;got+=r.hits.length;
-    if(r.hits.length)html+=`<h3>${esc(s.c.label)}</h3>${s.c.warn?`<p class="warn">${esc(s.c.warn)}</p>`:''}`+r.hits.map(u=>kHit(s.c,u,words)).join('');
+function tiFind(t,words){
+  const res=words.filter(w=>!/[က-႟]/.test(w)).map(w=>new RegExp('^'+(varSrc(w)||reEsc(w)),'u'));
+  if(!res.length)return [];
+  const out=[];TIRE.lastIndex=0;let m;
+  while((m=TIRE.exec(t))){
+    const tok=m[1],lem=tiLemma(tok).map(fold);
+    if(!lem.some(l=>res.some(r=>r.test(l))))continue;
+    const a=m.index+m[0].indexOf(tok);let e=t.indexOf('. ',a+tok.length);if(e<0)e=t.length;else e+=1;
+    let seg=t.slice(a,Math.min(e,a+420));if(e>a+420)seg+='…';
+    out.push({tok,seg});
   }
-  $('#kres').insertAdjacentHTML('beforeend',html);
-  const n=$('#kres').querySelectorAll('.hitc').length;
-  $('#kprog').textContent=n?`${n}곳${left?' 이상':''} 찾음`+(left?' · 「더 찾기」로 이어서 찾습니다':''):'찾은 곳이 없습니다. 낱말을 짧게(앞부분만) 넣어 보세요.';
-  $('#c-corpus').textContent=n?(left?n+'+':n):'0';
+  return out;
+}
+const TICAT=new Set(['주석서','복주석서']);
+function kViewBar(){
+  const el=$('#kview');if(!KSR||!KSR.length){el.hidden=true;return}
+  const cnt=s=>{const n=$('#kres').querySelectorAll(`.kpane[data-p="${s.key}"] .hitc`).length;return n+(s.done?'':'+')};
+  let h='<span class="lab">결과 보기</span>'+`<button type="button" data-view="all" aria-pressed="${KVIEW==='all'}">전체</button>`;
+  for(const s of KSR)h+=`<button type="button" data-view="${s.key}" aria-pressed="${KVIEW===s.key}">${esc(s.c.label)} (${cnt(s)})</button>`;
+  if(KSR.some(s=>s.key==='vri'))h+=`<button type="button" data-view="ti" aria-pressed="${KVIEW==='ti'}" title="주석서·복주석서에서 찾은 낱말이 「…ti」(iti)로 풀이되는 구절만 모읍니다">주석서 풀이 모아보기 (…ti)${TSR?` (${TSR.n}${TSR.done?'':'+'})`:''}</button>`;
+  el.innerHTML=h;el.hidden=false;
+  $('#kres').querySelectorAll('.kpane').forEach(p=>p.hidden=KVIEW==='all'?p.dataset.p==='ti':p.dataset.p!==KVIEW);
+  const left=KVIEW==='ti'?TSR&&!TSR.done:KVIEW==='all'?KSR.some(s=>!s.done):KSR.some(s=>s.key===KVIEW&&!s.done);
   $('#kmore').hidden=!left;
 }
-$('#kmore').addEventListener('click',()=>kMore(kGen,qWords($('#q').value),false));
+async function kRun(){
+  const g=++kGen;const words=qWords($('#q').value);
+  $('#kmore').hidden=true;TSR=null;
+  if(!words.length){$('#kres').innerHTML='';$('#kview').hidden=true;$('#kprog').textContent='위 검색창에 낱말을 넣으면 고른 자료의 원문에서 찾습니다. 빠알리 낱말은 앞부분만 넣어도 활용형까지 찾습니다(sati → satiṃ, satiyā …).';$('#c-corpus').textContent='';return}
+  $('#kprog').textContent='찾는 중…';$('#kres').innerHTML='';KH.length=0;
+  KSR=[];
+  for(const k of kSel()){const s=await corpusSearch(CORP[k],words);if(g!==kGen)return;if(s){s.key=k;KSR.push(s)}}
+  rCsel();
+  if(!KSR.length){$('#kprog').textContent='고른 자료가 없습니다.';$('#kview').hidden=true;return}
+  if(KVIEW!=='all'&&KVIEW!=='ti'&&!KSR.some(s=>s.key===KVIEW))KVIEW='all';
+  if(KVIEW==='ti'&&!KSR.some(s=>s.key==='vri'))KVIEW='all';
+  $('#kres').innerHTML=KSR.map(s=>`<div class="kpane" data-p="${s.key}"><h3>${esc(s.c.label)}</h3>${s.c.warn?`<p class="warn">${esc(s.c.warn)}</p>`:''}<div class="khits"></div><p class="k knone" hidden>이 자료에서는 찾은 곳이 없습니다.</p></div>`).join('')
+    +(KSR.some(s=>s.key==='vri')?`<div class="kpane" data-p="ti" hidden><h3>주석서 풀이 모아보기 (…ti)</h3><p class="k">주석서·복주석서에서 찾은 낱말이 「낱말 + ti(iti)」 꼴로 표제처럼 나오고 그 뒤에 풀이가 이어지는 구절만 모았습니다(예: Satīti …, Kusalanti …). 기계적으로 고른 것이라 풀이가 아닌 구절이 섞이거나 빠진 구절이 있을 수 있습니다. 「원문 단락 보기」로 앞뒤를 확인하세요.</p><div class="khits"></div><p class="k knone" hidden>이 낱말의 「…ti」 풀이 구절을 찾지 못했습니다.</p></div>`:'');
+  kViewBar();
+  await kMore(g,words,true);
+  if(KVIEW==='ti')await tiMore(g,words);
+}
+async function kMore(g,words,first,only){
+  for(const s of KSR){
+    if(s.done||(only&&s.key!==only))continue;
+    const r=await s.next(first?20:40);if(g!==kGen)return;
+    s.done=r.done;
+    const pane=$('#kres').querySelector(`.kpane[data-p="${s.key}"]`);
+    if(r.hits.length)pane.querySelector('.khits').insertAdjacentHTML('beforeend',r.hits.map(u=>kHit(s.c,u,words)).join(''));
+    pane.querySelector('.knone').hidden=!(s.done&&!pane.querySelector('.hitc'));
+  }
+  kStatus();
+}
+function kStatus(){
+  const n=$('#kres').querySelectorAll('.kpane:not([data-p="ti"]) .hitc').length,left=KSR.some(s=>!s.done);
+  $('#kprog').textContent=KVIEW==='ti'?(TSR?`「…ti」 풀이 구절 ${TSR.n}곳${TSR.done?'':' 이상'} 찾음`+(TSR.done?'':' · 「더 찾기」로 이어서 찾습니다'):'찾는 중…')
+    :n?`${n}곳${left?' 이상':''} 찾음`+(left?' · 「더 찾기」로 이어서 찾습니다':''):'찾은 곳이 없습니다. 낱말을 짧게(앞부분만) 넣어 보세요.';
+  $('#c-corpus').textContent=n?(left?n+'+':n):'0';
+  kViewBar();
+}
+function kGloss(u,g,words){
+  const c=CORP.vri,hid=KH.push({c,u})-1,full=c.text(u);
+  return `<div class="hitc" data-h="${hid}"><div class="ref">${c.head(c,u)} · 풀이 표제 <b>${esc(g.tok)}</b></div><div class="tx">${hl(g.seg,words)}</div><div class="acts"><button data-full>원문 단락 보기</button><button data-cite="${esc(c.cite(c,u))}">출처 복사</button><button data-tr>AI로 번역하기</button></div><div class="trbox" hidden></div><template>${hl(full,words)}</template></div>`;
+}
+async function tiMore(g,words){
+  if(!TSR){
+    const c=CORP.vri;if(!await cReady(c))return;
+    const s=await corpusSearch({...c,ok:(cc,u)=>TICAT.has(cc.B[u[0]].cat),S:c.S,F:c.F,I:c.I},words);if(g!==kGen)return;
+    TSR={s,n:0,done:!s};
+  }
+  if(TSR.done){kStatus();return}
+  $('#kprog').textContent='「…ti」 풀이 구절을 찾는 중…';
+  const pane=$('#kres').querySelector('.kpane[data-p="ti"]');let got=0,html='';
+  while(got<20&&!TSR.done){
+    const r=await TSR.s.next(40);if(g!==kGen)return;
+    TSR.done=r.done;
+    for(const u of r.hits)for(const gl of tiFind(CORP.vri.text(u),words)){html+=kGloss(u,gl,words);got++;TSR.n++}
+  }
+  pane.querySelector('.khits').insertAdjacentHTML('beforeend',html);
+  pane.querySelector('.knone').hidden=!(TSR.done&&!TSR.n);
+  kStatus();
+}
+$('#kview').addEventListener('click',e=>{
+  const b=e.target.closest('[data-view]');if(!b)return;KVIEW=b.dataset.view;kViewBar();
+  if(KVIEW==='ti'&&!TSR)tiMore(kGen,qWords($('#q').value));else kStatus();
+});
+$('#kmore').addEventListener('click',()=>{const w=qWords($('#q').value);if(KVIEW==='ti')tiMore(kGen,w);else kMore(kGen,w,false,KVIEW==='all'?null:KVIEW)});
 function trPrompt(c,u){
   const kind=c===CORP.vri?'6차 결집본 빠알리 원문':c===CORP.abd?'미얀마어 삼장사전(Tipiṭaka Pāḷi-Myanmar Abhidhān) 항목':'미얀마어 닛사야(빠알리 낱말 = 미얀마어 풀이의 짝). OCR본이라 글자 오류가 있을 수 있음';
   return `다음 ${kind}을 한국어로 번역하라.
