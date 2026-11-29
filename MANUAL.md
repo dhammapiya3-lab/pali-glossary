@@ -138,6 +138,7 @@ AI에게 **새로 짜게** 하고 싶을 때(같은 기능, 다른 코드)는 2�
 | 삼장사전 쪽 대응표 | GitHub `bthar-mx/tipitaka-abhidhana` (ocr/*/articles.jsonl, site/volumes.json) | `abd_pages.py <bthar 저장소> data` — 화면의 「원본 쪽 보기」가 `https://abhidhana-img.buddha-dhamma.net/<권>/<NNNN>.webp`를 불러옴 |
 | 주석서 풀이 목록(DPR) | GitHub `digitalpalireader/digitalpalireader` (attlist.js·tiklist.js·tipitaka/my) | `atf_build.py <DPR 저장소> data` (data/vri가 먼저 있어야 함) |
 | 닛사야 스캔 쪽 대응표 | GitHub `pndaza/pali_nissaya_new`·`attha_nissaya_new`·`tika_nissaya_new` (assets/database/*_nsy.db, assets/books/pdf 파일 크기) | 세 저장소를 한 폴더에 받고 `git ls-tree -r -l HEAD assets/books/pdf`로 sizes.txt(“저장소종류 파일이름 바이트”)를 만든 뒤 `nsy_scan_build.py <그 폴더> data` (data/vri·data/nsy가 먼저 있어야 함) |
+| 닛사야 쪽 보기 화면 | `nsy-view.html` + `vendor/pdfjs/`(npm pdfjs-dist 4.10.38의 build/pdf.min.mjs·pdf.worker.min.mjs) | GitHub Pages(gh-pages 갈래 = main과 같은 내용)로 공개: `https://dhammapiya3-lab.github.io/pali-glossary/nsy-view.html?r=<저장소>&f=<파일 id>&p=<쪽>&n=<이름>` — raw.githubusercontent.com의 PDF에서 그 쪽 부분만 받아(Range 요청) 그림으로 보임. claude.ai 아티팩트 안에서는 바깥 파일을 못 불러와 새 창으로 엶 |
 
 - 스크립트 안의 파일 경로(`/home/claude/...`)는 처음 만든 작업 환경의 경로입니다. 내 환경에 맞게 바꿔서 실행합니다.
 - `vri-books.json`, `vri-ranges.json`, `abd-vols.json`은 보조 목록입니다. 원문을 새로 만들지 않으면 그대로 둡니다.
