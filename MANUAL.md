@@ -27,6 +27,7 @@ tools/
   nsy_parse.py        닛사야 DB → 문단 자료
   my2roman.py         미얀마 글자로 쓴 빠알리 → 로마자
   mkshards.py         문단 자료 → 검색용 조각 파일(data/vri 등)
+  abd_pages.py        삼장사전 표제어 → 원본 쪽 이미지(권·PDF 쪽) 대응표 data/abd/abd-pages.txt
   atf_build.py        DPR 주석서·복주석서 용어 찾기 목록 → data/atf (VRI 단락에 연결)
 MANUAL.md             이 문서
 LICENSE.md            라이선스 정리
@@ -132,6 +133,7 @@ AI에게 **새로 짜게** 하고 싶을 때(같은 기능, 다른 코드)는 2�
 | VRI 원문 | GitHub `VipassanaTech/tipitaka-xml` 의 `romn` | `vri_parse.py` → `mkshards.py vri vri_units.jsonl data/vri` |
 | 삼장사전 | `tipi_mm_abhidhan.db`, `pndaza/tipitaka_abidan` 색인 | `abd_parse.py` → `mkshards.py abd abd_units.jsonl data/abd` |
 | 닛사야 | `epitaka_my_nissaya.db` | `nsy_parse.py` → `mkshards.py nsy nsy_units.jsonl data/nsy` |
+| 삼장사전 쪽 대응표 | GitHub `bthar-mx/tipitaka-abhidhana` (ocr/*/articles.jsonl, site/volumes.json) | `abd_pages.py <bthar 저장소> data` — 화면의 「원본 쪽 보기」가 `https://abhidhana-img.buddha-dhamma.net/<권>/<NNNN>.webp`를 불러옴 |
 | 주석서 풀이 목록(DPR) | GitHub `digitalpalireader/digitalpalireader` (attlist.js·tiklist.js·tipitaka/my) | `atf_build.py <DPR 저장소> data` (data/vri가 먼저 있어야 함) |
 
 - 스크립트 안의 파일 경로(`/home/claude/...`)는 처음 만든 작업 환경의 경로입니다. 내 환경에 맞게 바꿔서 실행합니다.
