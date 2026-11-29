@@ -1016,43 +1016,54 @@ function myPos(s,words){
 const SELB=document.createElement('button');
 SELB.type='button';SELB.className='pri selb';SELB.textContent='선택한 부분 AI로 번역';SELB.hidden=true;
 document.body.appendChild(SELB);
+const SELG=document.createElement('button');
+SELG.type='button';SELG.className='pri selb';SELG.textContent='선택한 부분 문법 분석과 함께 AI로 번역';SELG.hidden=true;
+document.body.appendChild(SELG);
+const selHide=()=>{SELB.hidden=true;SELG.hidden=true};
 let SELCTX=null,selT;
 function selCheck(){
   const sel=window.getSelection();const txt=sel&&sel.toString().trim();
-  if(!txt||sel.rangeCount===0){SELB.hidden=true;SELCTX=null;return}
+  if(!txt||sel.rangeCount===0){selHide();SELCTX=null;return}
   const r=sel.getRangeAt(0);let n=r.commonAncestorContainer;if(n.nodeType!==1)n=n.parentElement;
-  const tx=n&&n.closest('#kres .tx');if(!tx){SELB.hidden=true;SELCTX=null;return}
+  const tx=n&&n.closest('#kres .tx');if(!tx){selHide();SELCTX=null;return}
   const h=tx.closest('.hitc');SELCTX={h,txt};
   const b=r.getBoundingClientRect();
   SELB.style.top=(window.scrollY+b.bottom+8)+'px';
   SELB.style.left=Math.max(8,Math.min(window.scrollX+b.left,window.scrollX+document.documentElement.clientWidth-240))+'px';
-  SELB.hidden=false;
+  SELB.hidden=false;SELG.hidden=false;
+  // 두 번째 단추: 옆에 둘 자리가 있으면 옆, 없으면 아래
+  const bw=SELB.offsetWidth,gw=SELG.offsetWidth,L=parseFloat(SELB.style.left),T=parseFloat(SELB.style.top);
+  if(L+bw+8+gw<=window.scrollX+document.documentElement.clientWidth-8){SELG.style.left=(L+bw+8)+'px';SELG.style.top=T+'px'}
+  else{SELG.style.left=L+'px';SELG.style.top=(T+SELB.offsetHeight+6)+'px'}
 }
 document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(selCheck,250)});
-SELB.addEventListener('mousedown',e=>e.preventDefault());   // 누를 때 선택이 풀리지 않게
-SELB.addEventListener('click',async()=>{
+SELB.addEventListener('mousedown',e=>e.preventDefault());SELG.addEventListener('mousedown',e=>e.preventDefault());   // 누를 때 선택이 풀리지 않게
+async function selTr(G){
   if(!SELCTX)return;const {h,txt}=SELCTX;const {c,u}=KH[+h.dataset.h];
-  SELB.hidden=true;
+  selHide();
+  const W=G?'문법 분석·번역':'번역';
   let box=h.querySelector('.trsel');
   if(!box){box=document.createElement('div');box.className='trbox trsel';h.querySelector('.acts').after(box)}
   box.hidden=false;
   const head=`<p class="k">선택한 부분: “${esc(txt.length>120?txt.slice(0,120)+'…':txt)}”</p>`;
   const full=c.text(u);const ctx=full.length>2500?around(full,qWords(txt),2500):full;
-  const prompt=trPrompt(c,u).replace(/\n원문:\n[\s\S]*$/,'')+`
-- 아래 [선택한 부분]만 번역한다. [앞뒤 문맥]은 뜻을 이해하는 데에만 쓰고 번역하지 않는다.
+  const prompt=(G?trGPrompt(c,u):trPrompt(c,u)).replace(/\n원문:\n[\s\S]*$/,'')+`
+- 아래 [선택한 부분]만 ${G?'문법 분석하고 ':''}번역한다. [앞뒤 문맥]은 뜻을 이해하는 데에만 쓰고 번역하지 않는다.
 
 [선택한 부분]
 ${txt}
 
 [앞뒤 문맥]
 ${ctx}`;
-  if(!SAMPLE){try{await navigator.clipboard.writeText(prompt);box.innerHTML=head+'<p class="k">번역 요청을 복사했습니다. 쓰시는 AI에 붙여넣으세요.</p>'}catch{box.innerHTML=head+'<p class="k">복사가 막혔습니다.</p>'}return}
-  box.innerHTML=head+'<p class="k">번역하는 중…</p>';
+  if(!SAMPLE){try{await navigator.clipboard.writeText(prompt);box.innerHTML=head+'<p class="k">'+W+' 요청을 복사했습니다. 쓰시는 AI에 붙여넣으세요.</p>'}catch{box.innerHTML=head+'<p class="k">복사가 막혔습니다.</p>'}return}
+  box.innerHTML=head+'<p class="k">'+W+' 하는 중…</p>';
   try{
-    const r=await SAMPLE(prompt,{cache:true,modelTier:'default',onText:({text})=>{box.innerHTML=head+'<p class="k">AI 번역 (Claude) — 검토되지 않은 번역입니다</p>'+mdr(text)}});
-    box.innerHTML=head+'<p class="k">AI 번역 (Claude) — 검토되지 않은 번역입니다</p>'+mdr(r.text)+'<button class="cp" data-selx>닫기</button>';
+    const r=await SAMPLE(prompt,{cache:true,modelTier:'default',onText:({text})=>{box.innerHTML=head+'<p class="k">AI '+W+' (Claude) — 검토되지 않은 '+W+'입니다</p>'+mdr(text)}});
+    box.innerHTML=head+'<p class="k">AI '+W+' (Claude) — 검토되지 않은 '+W+'입니다</p>'+mdr(r.text)+'<button class="cp" data-selx>닫기</button>';
   }catch(err){box.innerHTML=head+'<p class="k">'+(err&&err.code==='not_granted'?'Claude 사용을 허락하지 않아 번역할 수 없습니다.':err&&err.code==='rate_limited'?'잠시 사용 한도에 걸렸습니다. 조금 뒤에 다시 해 주세요.':'번역하지 못했습니다: '+esc(err&&(err.message||err.code)||err))+'</p><button class="cp" data-selx>닫기</button>'}
-});
+}
+SELB.addEventListener('click',()=>selTr(false));
+SELG.addEventListener('click',()=>selTr(true));
 $('#kres').addEventListener('click',e=>{const x=e.target.closest('[data-selx]');if(x)x.closest('.trsel').hidden=true});
 /* ---- 빠알리 문헌(문헌별)·삼장사전(권별) 내려받기 ---- */
 async function unitsRange(c,ranges){
