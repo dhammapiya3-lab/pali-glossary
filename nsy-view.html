@@ -47,6 +47,7 @@ const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
 const REPOS=['pali_nissaya_new','attha_nissaya_new','tika_nissaya_new'];
 const r=Q.get('r'),f=Q.get('f');let p=parseInt(Q.get('p')||'1',10)||1;
+const P0=p,PE=Math.max(p,Math.min(p+6,parseInt(Q.get('e')||'0',10)||p+2)); // 원문 한 쪽이 닛사야 여러 쪽에 걸침: 이 범위를 차례로 찾음
 if(!REPOS.includes(r)||!/^\d{3,5}$/.test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
 const url=`https://raw.githubusercontent.com/pndaza/${r}/master/assets/books/pdf/${f}.pdf`;
 const NAME=Q.get('n')||'닛사야';
@@ -89,20 +90,24 @@ const key=s=>fold(isMy(s)?my2rom(s):s).replace(/[^a-z]/g,'');
 function lev(a,b){const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let prev=d[0];d[0]=i;for(let j=1;j<=n;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[n]}
 
 /* ---- PDF 쪽 그리기 ---- */
-let doc,busy=false,CV=null,OCR=null,ocrPage=0;
-async function show(n){
-  if(busy)return;busy=true;n=Math.max(1,Math.min(doc.numPages,n));p=n;$('num').value=n;
-  $('prev').disabled=n<=1;$('next').disabled=n>=doc.numPages;msg(`${n}쪽을 불러오는 중입니다…`);
-  clearHits();OCR=null;ocrPage=0;
+let doc,busy=false,CV=null,AUTO=!!(Q.get('q')||'').trim();
+async function render(n,width){
+  const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),vp=page.getViewport({scale:width/vp0.width});
+  const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:g,viewport:vp}).promise;return c;
+}
+async function show(n,quiet){
+  if(busy&&!quiet)return;busy=true;n=Math.max(1,Math.min(doc.numPages,n));p=n;$('num').value=n;
+  $('prev').disabled=n<=1;$('next').disabled=n>=doc.numPages;if(!quiet)msg(`${n}쪽을 불러오는 중입니다…`);
+  clearHits();
   try{
-    const page=await doc.getPage(n),vp0=page.getViewport({scale:1}),sc=Math.min(3,Math.max(1.5,1600/vp0.width)),vp=page.getViewport({scale:sc});
-    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
-    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
-    await page.render({canvasContext:g,viewport:vp}).promise;CV=c;
-    $('pg').src=c.toDataURL('image/jpeg',.88);$('wrap').hidden=false;msg('');
+    CV=await render(n,1600);
+    $('pg').src=CV.toDataURL('image/jpeg',.88);$('wrap').hidden=false;if(!quiet)msg('');
     const u=new URL(location);u.searchParams.set('p',n);history.replaceState(null,'',u);
     busy=false;
-    if($('q').value.trim())find();
+    if(!quiet&&AUTO){AUTO=false;find(true)}
+    else if(!quiet&&HITS[n])drawHits(n);
   }catch(e){msg('쪽을 불러오지 못했습니다. 「PDF 내려받기」로 받아서 보세요. ('+e.message+')');busy=false}
 }
 function msg(t){$('msg').textContent=t;$('msg').hidden=!t}
@@ -121,32 +126,52 @@ async function readCanvas(c,label){
 }
 
 /* ---- 쪽에서 낱말 찾기 ---- */
-function clearHits(){document.querySelectorAll('#ov .hit').forEach(x=>x.remove())}
-function box(b,near,title){
-  const d=document.createElement('div');d.className='hit'+(near?' near':'');
-  d.style.left=(b.x0/CV.width*100)+'%';d.style.top=(b.y0/CV.height*100)+'%';
-  d.style.width=((b.x1-b.x0)/CV.width*100)+'%';d.style.height=((b.y1-b.y0)/CV.height*100)+'%';d.title=title;$('ov').appendChild(d);return d;
+const OC={},HITS={}; // 쪽마다 읽은 결과·찾은 상자
+async function ocrPage(n,label){
+  if(OC[n])return OC[n];
+  const c=await render(n,2600); // 글자 읽기는 더 선명하게(약 250dpi)
+  const d=await readCanvas(c,label);OC[n]={words:d.words||[],w:c.width,h:c.height};return OC[n];
 }
-async function find(){
+function clearHits(){document.querySelectorAll('#ov .hit').forEach(x=>x.remove())}
+function box(b,W,H,near,title){
+  const d=document.createElement('div');d.className='hit'+(near?' near':'');
+  d.style.left=(b.x0/W*100)+'%';d.style.top=(b.y0/H*100)+'%';
+  d.style.width=((b.x1-b.x0)/W*100)+'%';d.style.height=((b.y1-b.y0)/H*100)+'%';d.title=title;$('ov').appendChild(d);return d;
+}
+function drawHits(n){clearHits();const h=HITS[n];if(!h)return null;let first=null;for(const x of h.list){const d=box(x.b,h.w,h.h,h.near,x.t);first=first||d}return first}
+function variants(q){const v=new Set([q]);if(/m$/.test(q))v.add(q.slice(0,-1));if(q.length>=7)v.add(q.slice(0,-2));return [...v].filter(x=>x.length>=3)}
+function match(o,qs,near){
+  const words=o.words.map(w=>({w,k:key(w.text)})).filter(x=>x.k.length>=2);
+  const V=qs.flatMap(variants);
+  const ok=near
+    ?x=>qs.some(q=>{if(q.length<5)return false;const lim=Math.max(1,Math.floor(q.length/4));for(let L=q.length-2;L<=q.length+1;L++){if(L<4||x.k.length<L-1)continue;if(lev(x.k.slice(0,L),q)<=lim)return true}return false})
+    :x=>V.some(q=>x.k.startsWith(q)||(q.length>=6&&x.k.includes(q))||(x.k.length>=5&&q.startsWith(x.k)&&q.length-x.k.length<=2));
+  return words.filter(ok).map(x=>({b:x.w.bbox,t:x.w.text}));
+}
+async function find(span){
   const qs=$('q').value.split(/[\s,]+/).map(key).filter(x=>x.length>=3);
   clearHits();if(!qs.length){msg('찾을 낱말을 3글자 이상 넣어 주세요.');return}
-  if(!CV)return;const n=p;
+  const start=p,pages=span&&start===P0?Array.from({length:PE-P0+1},(_,i)=>P0+i):[start];
   try{
-    if(!OCR||ocrPage!==n){OCR=await readCanvas(CV,'이 쪽의 글자를 읽는 중입니다… (처음 한 번은 읽기 도구를 받느라 20~40초 걸릴 수 있습니다)');ocrPage=n}
-    if(p!==n)return;
-    const words=(OCR.words||[]).map(w=>({w,k:key(w.text)})).filter(x=>x.k.length>=2);
-    let ex=words.filter(x=>qs.some(q=>x.k.startsWith(q)||(x.k.length>=5&&q.startsWith(x.k)&&q.length-x.k.length<=2)));
-    let first=null;
-    ex.forEach(x=>{const d=box(x.w.bbox,false,x.w.text);first=first||d});
-    let near=[];
-    if(!ex.length){
-      near=words.filter(x=>qs.some(q=>q.length>=5&&lev(x.k.slice(0,q.length),q)<=Math.max(1,Math.floor(q.length/6))));
-      near.forEach(x=>{const d=box(x.w.bbox,true,x.w.text+' (비슷한 낱말)');first=first||d});
+    for(const n of pages){
+      const o=await ocrPage(n,(n===pages[0]?'':`${pages[0]}쪽에서 못 찾아 다음 쪽을 봅니다 — `)+`${n}쪽의 글자를 읽는 중입니다… (처음 한 번은 읽기 도구를 받느라 20~40초 걸릴 수 있습니다)`);
+      const L=match(o,qs,false);
+      if(L.length){
+        HITS[n]={list:L,w:o.w,h:o.h,near:false};
+        if(p!==n)await show(n,true);
+        const first=drawHits(n);
+        msg(`${n}쪽에서 ${L.length}곳을 찾아 노란 상자로 표시했습니다${n!==start?` (${start}쪽에는 없어서 ${n}쪽으로 넘겼습니다)`:''}. 기계로 읽은 것이라 빠지거나 잘못 잡힌 곳이 있을 수 있습니다.`);
+        if(first)first.scrollIntoView({block:'center',behavior:'smooth'});return;
+      }
     }
-    msg(ex.length?`이 쪽에서 ${ex.length}곳을 찾아 노란 상자로 표시했습니다. 기계로 읽은 것이라 빠지거나 잘못 잡힌 곳이 있을 수 있습니다.`
-      :near.length?`똑같은 낱말은 못 찾았고, 비슷한 낱말 ${near.length}곳을 주황 점선으로 표시했습니다(글자 읽기 오류일 수 있음).`
-      :'이 쪽에서 낱말을 찾지 못했습니다. 앞뒤 쪽에 있거나, 글자 읽기(OCR)가 잘못 읽었을 수 있습니다.');
-    if(first)first.scrollIntoView({block:'center',behavior:'smooth'});
+    for(const n of pages){
+      const L=match(OC[n],qs,true);
+      if(L.length){HITS[n]={list:L,w:OC[n].w,h:OC[n].h,near:true};if(p!==n)await show(n,true);const first=drawHits(n);
+        msg(`똑같은 낱말은 못 찾았고, ${n}쪽에서 비슷한 낱말 ${L.length}곳을 주황 점선으로 표시했습니다(글자 읽기 오류일 수 있음).`);
+        if(first)first.scrollIntoView({block:'center',behavior:'smooth'});return}
+    }
+    if(p!==start)await show(start,true);
+    msg(`${pages.length>1?pages[0]+'~'+pages.at(-1)+'쪽':start+'쪽'}에서 낱말을 찾지 못했습니다. 인쇄가 흐려 글자 읽기(OCR)가 잘못 읽었거나, 닛사야가 다른 꼴(격 변화 등)로 적었을 수 있습니다. 쪽을 넘겨 눈으로 확인해 주세요.`);
   }catch(e){msg('글자를 읽지 못했습니다. ('+e.message+')')}
 }
 
@@ -164,7 +189,8 @@ ov.addEventListener('pointerup',e=>{if(!drag)return;const b=pt(e),a=drag.a;drag=
 function upd(b){const a=drag.a,el=drag.el;el.style.left=Math.min(a.x,b.x)+'px';el.style.top=Math.min(a.y,b.y)+'px';el.style.width=Math.abs(b.x-a.x)+'px';el.style.height=Math.abs(b.y-a.y)+'px'}
 let CROP=null;
 async function crop(x,y,w,h){
-  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(CV,x,y,w,h,0,0,w,h);CROP=c;
+  const big=await render(p,2600),k=big.width/CV.width;x=Math.round(x*k);y=Math.round(y*k);w=Math.round(w*k);h=Math.round(h*k); // 선명한 쪽에서 잘라 읽음
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(big,x,y,w,h,0,0,w,h);CROP=c;
   const P=24,oc=document.createElement('canvas');oc.width=w+2*P;oc.height=h+2*P;const og=oc.getContext('2d');og.fillStyle='#fff';og.fillRect(0,0,oc.width,oc.height);og.drawImage(c,P,P); // 읽기용: 흰 여백
   const pan=$('pan');pan.hidden=false;
   pan.innerHTML=`<h3>잡은 구역 — ${esc(NAME)} PDF ${p}쪽</h3><img src="${c.toDataURL('image/png')}" alt="잡은 구역"><div class="note">글자를 읽는 중입니다…</div>`;
@@ -216,7 +242,7 @@ $('pan').addEventListener('click',async e=>{
 
 $('prev').onclick=()=>show(p-1);$('next').onclick=()=>show(p+1);$('go').onclick=()=>show(parseInt($('num').value,10)||1);
 $('num').onkeydown=e=>{if(e.key==='Enter')show(parseInt($('num').value,10)||1)};
-$('find').onclick=()=>{const u=new URL(location);u.searchParams.set('q',$('q').value.trim());history.replaceState(null,'',u);find()};
+$('find').onclick=()=>{const u=new URL(location);u.searchParams.set('q',$('q').value.trim());history.replaceState(null,'',u);for(const k in HITS)delete HITS[k];find(false)};
 $('q').onkeydown=e=>{if(e.key==='Enter')$('find').click()};
 document.onkeydown=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')show(p-1);if(e.key==='ArrowRight')show(p+1)};
 try{doc=await pdfjs.getDocument({url,disableAutoFetch:true,disableStream:true,rangeChunkSize:262144}).promise;$('tot').textContent=doc.numPages;show(p)}

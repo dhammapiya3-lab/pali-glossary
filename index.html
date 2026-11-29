@@ -576,14 +576,14 @@ function nsyScans(c,u){
   if(c===CORP.vri){const m=/^(\d+)\.(\d+)/.exec(u[1]||''),d=NSC.vri[u[0]];if(!m||!d)return [];pbi=d[+m[1]];pg=+m[2]}
   else{const pos=c.P&&c.P.get(u),v=pos&&NSC.nsyu[pos[0]]&&NSC.nsyu[pos[0]][pos[1]];if(!v)return [];[pbi,pg]=v}
   if(pbi==null)return [];
-  return (NSC.map[pbi]||[]).filter(([k,a,x])=>pg>=a&&pg<a+x.length&&x[pg-a]).map(([k,a,x])=>({k,p:x[pg-a]}));
+  return (NSC.map[pbi]||[]).filter(([k,a,x])=>pg>=a&&pg<a+x.length&&x[pg-a]).map(([k,a,x])=>{const e=x.slice(pg-a+1).find(v=>v>0);return {k,p:x[pg-a],e:e&&e>=x[pg-a]?e:0}});
 }
 function nsyLinks(c,u,words){
   const L=nsyScans(c,u);if(!L.length)return '';
-  return `<div class="nsyl"><span class="nsyh">닛사야 스캔본${c===CORP.nsy?' (이 원문 쪽)':''}:</span>`+L.map(({k,p})=>{
+  return `<div class="nsyl"><span class="nsyh">닛사야 스캔본${c===CORP.nsy?' (이 원문 쪽)':''}:</span>`+L.map(({k,p,e})=>{
     const [repo,id,name,bytes]=NSC.nsy[k],au=NSC.A[k]||'',mb=Math.round(bytes/1048576);
     const path=`pndaza/${repo}/master/assets/books/pdf/${id}.pdf`,dl=`https://raw.githubusercontent.com/${path}`;
-    const view=`<a class="scanlink" href="https://dhammapiya3-lab.github.io/pali-glossary/nsy-view.html?r=${repo}&f=${id}&p=${p}&n=${encodeURIComponent(name)}${words&&words.length?'&q='+encodeURIComponent(words.join(' ')):''}" target="_blank" rel="noopener" title="이 닛사야의 PDF ${p}쪽만 사진으로 새 창에서 봅니다. 찾은 낱말을 노란 상자로 표시하고, 구역을 잡아 AI로 번역할 수 있습니다">${p}쪽 보기 ↗</a>`;
+    const view=`<a class="scanlink" href="https://dhammapiya3-lab.github.io/pali-glossary/nsy-view.html?r=${repo}&f=${id}&p=${p}${e?'&e='+e:''}&n=${encodeURIComponent(name)}${words&&words.length?'&q='+encodeURIComponent(words.join(' ')):''}" target="_blank" rel="noopener" title="이 닛사야의 PDF ${p}쪽만 사진으로 새 창에서 봅니다. 찾은 낱말을 노란 상자로 표시하고, 구역을 잡아 AI로 번역할 수 있습니다">${p}쪽 보기 ↗</a>`;
     return `<span class="nsyi"><b class="my">${esc(name)}</b>${au?` <span class="mut">${esc(au)}</span>`:''} ${view} <a class="scanlink sm" href="${dl}" target="_blank" rel="noopener" title="닛사야 PDF 파일(${mb}MB)을 내려받습니다">PDF 내려받기 (${mb}MB)</a></span>`}).join('')+'</div>';
 }
 async function cReady(c){
