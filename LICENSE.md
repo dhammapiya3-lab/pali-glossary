@@ -26,6 +26,7 @@
 | 6차 결집본(Chaṭṭha Saṅgāyana) 빠알리 원문 — 성전·주석서·복주석서·añña | `data/vri/` | Vipassana Research Institute(VRI), GitHub `VipassanaTech/tipitaka-xml` | VRI. 근거자료 목록에 적은 조건: 비상업적 이용, VRI 출처 표기 |
 | 미얀마어 삼장사전(Tipiṭaka Pāḷi-Myanmar Abhidhān) | `data/abd/` | 텍스트판 `tipi_mm_abhidhan.db`, 색인 `pndaza/tipitaka_abidan`, 일부 권 `bthar-mx/tipitaka-abhidhana` | 사전 편찬·발행처와 각 디지털판 제공자 |
 | 닛사야 텍스트(OCR본) | `data/nsy/` | `epitaka_my_nissaya.db`; 스캔판 `pndaza/pali_nissaya_new`·`attha_nissaya_new`·`tika_nissaya_new`(원자료: Buddha Setaman 앱) | 각 닛사야 저자·출판처와 디지털판 제공자 |
+| 주석서·복주석서 용어 찾기 목록(표제와 그 위치) — Digital Pāli Reader의 Aṭṭhakathā/Ṭīkā Term Finder | `data/atf/` (위치는 `data/vri/` 단락 번호로 바꿔 실음) | GitHub `digitalpalireader/digitalpalireader`의 `_dprhtml/js/attlist.js`·`tiklist.js` | Digital Pāli Reader, CC BY-NC-SA 4.0 (이 프로젝트와 같은 라이선스) |
 | 출판사 번역어 — 초기불전연구원·한국빠알리성전협회 | 개념정의의 「출판사 번역어」 줄 | 각 책 뒤 색인 | 각 출판사 |
 | 출판사 번역어 — 불방일·고요한소리 | 개념정의의 「출판사 번역어」 줄 | 각 출판사에서 제공받은 용어집 | 각 출판사 |
 | 개념정의 안의 인용문(주석서·닛사야·사전 문장) | `data/concepts-*.json` | 위 원문 자료 | 인용한 원문의 권리자 |
