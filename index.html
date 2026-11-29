@@ -548,10 +548,13 @@ $('#askStop').addEventListener('click',()=>ctl&&ctl.abort());
   let uid=null;try{const us=await window.claude?.use?.('user');uid=us&&await us.id()}catch{}
   if(!uid||!SAMPLE)$('#loginNote').hidden=false})();
 /* ================= 원문 자료(조각 파일) 검색 ================= */
+/* 「1.0023」 꼴의 권.쪽 → 「1권 23쪽」 (권 0 = 권을 나누지 않은 책) */
+const pgLab=(ed,x)=>{const m=/^(\d+)\.(\d+)$/.exec(x||'');if(!m)return x?`${ed} ${x}`:'';return `${ed} ${+m[1]?+m[1]+'권 ':''}${+m[2]}쪽`};
+const MV=u=>[pgLab('미얀마판',u[1]),pgLab('VRI판',u[2])].filter(Boolean).join(' · ');
 const CORP={
   vri:{label:'6차 결집본 빠알리 원문',base:'data/vri/vri',books:'data/vri/vri-books.json',on:true,
-    cite:(c,u)=>{const b=c.B[u[0]];return `${b.b} (${b.cat}), M${u[1]}, V${u[2]}${u[3]?', §'+u[3]:''}`},
-    head:(c,u)=>{const b=c.B[u[0]];return `<b>${esc(b.b)}</b> · ${esc(b.cat)} · M${esc(u[1])} · V${esc(u[2])}${u[3]?' · §'+esc(u[3]):''}${u[4]?' · '+esc(u[4]):''}`},
+    cite:(c,u)=>{const b=c.B[u[0]];return `${b.b} (${b.cat}), ${MV(u).replace(' · ',', ')}${u[3]?', §'+u[3]:''}`},
+    head:(c,u)=>{const b=c.B[u[0]];return `<b>${esc(b.b)}</b> · ${esc(b.cat)} · <span title="미얀마판 = 6차 결집 미얀마 인쇄본(M ${esc(u[1])}), VRI판 = 인도 VRI 인쇄본(V ${esc(u[2])})">${esc(MV(u))}</span>${u[3]?' · §'+esc(u[3]):''}${u[4]?' · '+esc(u[4]):''}`},
     text:u=>u[5],ok:(c,u)=>VCAT.has(c.B[u[0]].cat)},
   abd:{label:'미얀마어 삼장사전',base:'data/abd/abd',on:true,my:true,pages:'data/abd/abd-pages.txt',
     cite:(c,u)=>`삼장사전 「${u[0]}」(${u[1]})${u[3]?' — '+u[3]:''}`,
@@ -1142,7 +1145,7 @@ async function unitsRange(c,ranges){
 const LIC_LINE='라이선스: 이 파일의 구성·주석 등 이 프로젝트가 새로 기여한 부분은 CC BY-NC-SA 4.0. 원문 텍스트의 권리는 해당 저자·출판사에 있으며 각각의 라이선스에 따릅니다.';
 async function mkVriFile(x){
   const c=CORP.vri,U=await unitsRange(c,x.r);let s=`# ${x.name} (${x.cat}) — 6차 결집본(VRI) 빠알리 원문\n\n${LIC_LINE}\n원문 출처: Vipassana Research Institute, Chaṭṭha Saṅgāyana Tipiṭaka (github.com/VipassanaTech/tipitaka-xml). 비상업적 이용, VRI 출처 표기.\n각 문단 앞의 [M 쪽 · V 쪽 · §]는 미얀마판(M)·VRI판(V) 쪽과 단락 번호입니다.\n\n이 파일을 AI에 올려 두고 질문할 때의 규칙:\n${RULES}\n`;
-  let sec=null;for(const u of U){if(u[4]&&u[4]!==sec){sec=u[4];s+=`\n## ${sec}\n`}s+=`\n[${[u[1]&&'M'+u[1],u[2]&&'V'+u[2],u[3]&&'§'+u[3]].filter(Boolean).join(' · ')}] ${u[5]}\n`}
+  let sec=null;for(const u of U){if(u[4]&&u[4]!==sec){sec=u[4];s+=`\n## ${sec}\n`}s+=`\n[${[MV(u),u[3]&&'§'+u[3]].filter(Boolean).join(' · ')}] ${u[5]}\n`}
   return s;
 }
 async function mkAbdFile(x){
