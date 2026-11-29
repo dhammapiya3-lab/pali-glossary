@@ -1,0 +1,45 @@
+{
+ "rows": 358994,
+ "by_source": {
+  "DPR": 195436,
+  "CST 굵은 글씨": 161970,
+  "자체 추출(AI 검토)": 1588
+ },
+ "dropped_duplicates": {
+  "DPR_dup_spot": 1560,
+  "CST_dup_key": 179259,
+  "CST 굵은 글씨_dup_spot": 1179,
+  "자체 추출(AI 검토)_dup_spot": 19182,
+  "own_dup_key": 154
+ },
+ "own_review": {
+  "N": 801,
+  "Y": 20924,
+  "U": 136,
+  "R": 1718
+ },
+ "headwords": 174632,
+ "files": [
+  "a",
+  "b",
+  "c",
+  "d",
+  "e",
+  "g",
+  "h",
+  "i",
+  "j",
+  "k",
+  "l",
+  "m",
+  "n",
+  "o",
+  "p",
+  "r",
+  "s",
+  "t",
+  "u",
+  "v",
+  "y"
+ ]
+}

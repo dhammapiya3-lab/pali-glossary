@@ -32,6 +32,7 @@
 | 글자 읽기(닛사야 쪽 보기 화면의 낱말 표시·구역 번역) | `vendor/tesseract/`(tesseract.js 5.1.1, tesseract.js-core 5.1.1 lstm 판), `vendor/tessdata/mya.traineddata.gz` | npm `tesseract.js`·`tesseract.js-core`, GitHub `tesseract-ocr/tessdata_fast` mya.traineddata(gzip으로만 압축) | Apache License 2.0 — `vendor/tesseract/LICENSE.md` (tessdata_fast도 Apache-2.0) |
 | 주석서·복주석서 용어 찾기 목록(표제와 그 위치) — Digital Pāli Reader의 Aṭṭhakathā/Ṭīkā Term Finder | `data/atf/` (위치는 `data/vri/` 단락 번호로 바꿔 실음) | GitHub `digitalpalireader/digitalpalireader`의 `_dprhtml/js/attlist.js`·`tiklist.js` | Digital Pāli Reader, CC BY-NC-SA 4.0 (이 프로젝트와 같은 라이선스) |
 | 굵은 글씨 정의(주석서 풀이 모아보기의 「CST 굵은 글씨」) | `data/bold/` (표제·VRI 단락 순번만) | 6차 결집본 로마자 XML(github.com/digitalpalidictionary/dpd_submodules 의 cst/romn = VRI CST4)에서 `tools/bold_build.py`로 직접 뽑음. 뽑는 규칙은 Digital Pāḷi Dictionary(github.com/digitalpalidictionary/dpd-db, Bodhirasa Bhikkhu)의 CST Bold Definitions를 따름 | 규칙 출처 DPD: CC BY-NC-SA 4.0 (출처 표기). 원문: VRI |
+| 주석서 풀이 통합 자료 | `glosses/`(TSV·ZIP·검토 기록), `data/ti-own/` | DPR 목록 + CST 굵은 글씨 정의(DPD 규칙) + 이 사이트의 자체 추출(AI 검토) | 통합·검토: CC BY-NC-SA 4.0. 원문 VRI, DPR·DPD 각 라이선스(둘 다 CC BY-NC-SA 4.0) |
 | 출판사 번역어 — 초기불전연구원·한국빠알리성전협회 | 개념정의의 「출판사 번역어」 줄 | 각 책 뒤 색인 | 각 출판사 |
 | 출판사 번역어 — 불방일·고요한소리 | 개념정의의 「출판사 번역어」 줄 | 각 출판사에서 제공받은 용어집 | 각 출판사 |
 | 개념정의 안의 인용문(주석서·닛사야·사전 문장) | `data/concepts-*.json` | 위 원문 자료 | 인용한 원문의 권리자 |
