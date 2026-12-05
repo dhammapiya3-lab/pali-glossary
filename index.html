@@ -677,7 +677,7 @@ async function corpusSearch(c,words){
 }
 function around(s,words,n=600){
   if(s.length<=n)return s;
-  const f=fold(s);let p=-1;for(const w of words){p=f.indexOf(w);if(p>-1)break}
+  const f=fold(s);let p=-1;for(const w of words){const vs=varSrc(w);p=vs?f.search(new RegExp(vs)):f.indexOf(w);if(p>-1)break}
   if(p<0)p=myPos(s,words);
   const a=Math.max(0,(p<0?0:p)-n/3);return (a?'…':'')+s.slice(a,a+n)+(a+n<s.length?'…':'');
 }
@@ -1105,7 +1105,9 @@ function my2rom(s){
 const MYRUN=/[က-ဿၐ-႟]+/g;
 const romWords=words=>words.filter(w=>/[a-z]/.test(w));
 /* 미얀마 글자 낱말 가운데 로마자로 바꿨을 때 검색어로 시작하는 것 */
-const myHit=(run,rw)=>{const r=fold(my2rom(run));return r&&rw.some(w=>r.startsWith(w))};
+/* 검색과 같은 규칙(겹자음=홑자음 kk=k, vy=by)으로 비교 — 예: sammāno로 찾으면 samāno(သမာနော)도 표시 */
+const VRE=new Map();const vre=w=>{if(!VRE.has(w)){const vs=varSrc(w);VRE.set(w,vs?new RegExp('^'+vs):null)}return VRE.get(w)};
+const myHit=(run,rw)=>{const r=fold(my2rom(run));return r&&rw.some(w=>{const re=vre(w);return re?re.test(r):r.startsWith(w)})};
 function hlMy(s,words){
   const rw=romWords(words);
   if(!rw.length)return hl(s,words);
