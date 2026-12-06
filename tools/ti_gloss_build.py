@@ -110,7 +110,7 @@ def site(kind,path_fmt,meta_path,srcs):
     for hw,ids in M.items(): files[aF(hw)[:1] or '_'].append([hw,sorted(ids)])
     for f in glob.glob(path_fmt.format('*')): os.remove(f)
     for k,Lst in files.items():
-        Lst.sort();open(path_fmt.format(k),'w').write(base64.b64encode(gzip.compress(json.dumps(Lst,ensure_ascii=False,separators=(',',':')).encode(),9)).decode())
+        Lst.sort();open(path_fmt.format(k),'w').write(base64.b64encode(gzip.compress(json.dumps(Lst,ensure_ascii=False,separators=(',',':')).encode(),9,mtime=0)).decode())
     json.dump({'src':kind,'files':sorted(files),'terms':len(M),'locs':sum(len(v) for v in M.values())},open(meta_path,'w'),ensure_ascii=False)
 site('CST Bold Definitions — Digital Pāḷi Dictionary(DPD) 사전, 이 사이트 VRI 단락에 연결',D+'bold/bold-{}.txt',D+'bold/bold-meta.json',{'CST 굵은 글씨','DPR · CST 굵은 글씨'})
 site('자체 추출 — DPR·DPD에 없는 풀이 가운데 AI가 엄격한 기준으로 진짜 풀이라고 본 것',D+'ti-own/own-{}.txt',D+'ti-own/own-meta.json',{'자체 추출'})
