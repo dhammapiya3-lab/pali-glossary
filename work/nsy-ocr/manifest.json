@@ -1,0 +1,2135 @@
+[
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:010",
+"file": "010",
+"from": 2,
+"to": 863,
+"bytes": 16503068
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:013",
+"file": "013",
+"from": 14,
+"to": 626,
+"bytes": 10673376
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:025",
+"file": "025",
+"from": 1,
+"to": 354,
+"bytes": 6090980
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:049",
+"file": "049",
+"from": 1,
+"to": 511,
+"bytes": 10394610
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:058",
+"file": "058",
+"from": 1,
+"to": 657,
+"bytes": 15607828
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:089",
+"file": "089",
+"from": 1,
+"to": 545,
+"bytes": 17404265
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:107",
+"file": "107",
+"from": 1,
+"to": 140,
+"bytes": 3541114
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:148",
+"file": "148",
+"from": 91,
+"to": 481,
+"bytes": 11256879
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:223",
+"file": "223",
+"from": 11,
+"to": 589,
+"bytes": 19933775
+},
+{
+"shard": 1,
+"repo": "attha_nissaya_new",
+"key": "a:233",
+"file": "233",
+"from": 8,
+"to": 473,
+"bytes": 15811867
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:30301",
+"file": "30301",
+"from": 25,
+"to": 307,
+"bytes": 14989574
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:50001",
+"file": "50001",
+"from": 1,
+"to": 635,
+"bytes": 10226554
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:50003",
+"file": "50003",
+"from": 1,
+"to": 703,
+"bytes": 12783053
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:60010",
+"file": "60010",
+"from": 1,
+"to": 492,
+"bytes": 10796695
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:60014",
+"file": "60014",
+"from": 1,
+"to": 69,
+"bytes": 1342236
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:60015",
+"file": "60015",
+"from": 1,
+"to": 403,
+"bytes": 6791000
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:60020",
+"file": "60020",
+"from": 1,
+"to": 460,
+"bytes": 9284154
+},
+{
+"shard": 1,
+"repo": "pali_nissaya_new",
+"key": "p:70702",
+"file": "70702",
+"from": 14,
+"to": 415,
+"bytes": 8111225
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:013",
+"file": "013",
+"from": 1,
+"to": 535,
+"bytes": 15387844
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:020",
+"file": "020",
+"from": 1,
+"to": 266,
+"bytes": 5108811
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:021",
+"file": "021",
+"from": 3,
+"to": 211,
+"bytes": 3800406
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:028",
+"file": "028",
+"from": 1,
+"to": 173,
+"bytes": 5433958
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:049",
+"file": "049",
+"from": 1,
+"to": 354,
+"bytes": 17691932
+},
+{
+"shard": 1,
+"repo": "tika_nissaya_new",
+"key": "t:050",
+"file": "050",
+"from": 2,
+"to": 326,
+"bytes": 15378519
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:014",
+"file": "014",
+"from": 10,
+"to": 446,
+"bytes": 7707923
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:039",
+"file": "039",
+"from": 15,
+"to": 604,
+"bytes": 3041128
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:056",
+"file": "056",
+"from": 8,
+"to": 442,
+"bytes": 8229364
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:063",
+"file": "063",
+"from": 1,
+"to": 394,
+"bytes": 8420638
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:067",
+"file": "067",
+"from": 1,
+"to": 341,
+"bytes": 7801387
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:078",
+"file": "078",
+"from": 1,
+"to": 561,
+"bytes": 18351619
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:080",
+"file": "080",
+"from": 10,
+"to": 645,
+"bytes": 17880004
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:109",
+"file": "109",
+"from": 1,
+"to": 219,
+"bytes": 5706521
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:112",
+"file": "112",
+"from": 9,
+"to": 636,
+"bytes": 17453859
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:204",
+"file": "204",
+"from": 8,
+"to": 668,
+"bytes": 1559863
+},
+{
+"shard": 2,
+"repo": "attha_nissaya_new",
+"key": "a:210",
+"file": "210",
+"from": 7,
+"to": 507,
+"bytes": 11710345
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:10102",
+"file": "10102",
+"from": 1,
+"to": 704,
+"bytes": 12663155
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:10103",
+"file": "10103",
+"from": 1,
+"to": 325,
+"bytes": 5426987
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:10301",
+"file": "10301",
+"from": 12,
+"to": 294,
+"bytes": 10869681
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:10401",
+"file": "10401",
+"from": 1,
+"to": 368,
+"bytes": 6403395
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:50002",
+"file": "50002",
+"from": 1,
+"to": 507,
+"bytes": 8610946
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:60003",
+"file": "60003",
+"from": 1,
+"to": 260,
+"bytes": 5109812
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:60024",
+"file": "60024",
+"from": 1,
+"to": 464,
+"bytes": 19950203
+},
+{
+"shard": 2,
+"repo": "pali_nissaya_new",
+"key": "p:70601",
+"file": "70601",
+"from": 1,
+"to": 385,
+"bytes": 6207519
+},
+{
+"shard": 2,
+"repo": "tika_nissaya_new",
+"key": "t:009",
+"file": "009",
+"from": 1,
+"to": 813,
+"bytes": 18960575
+},
+{
+"shard": 2,
+"repo": "tika_nissaya_new",
+"key": "t:022",
+"file": "022",
+"from": 3,
+"to": 171,
+"bytes": 3106174
+},
+{
+"shard": 2,
+"repo": "tika_nissaya_new",
+"key": "t:032",
+"file": "032",
+"from": 1,
+"to": 137,
+"bytes": 3560359
+},
+{
+"shard": 2,
+"repo": "tika_nissaya_new",
+"key": "t:033",
+"file": "033",
+"from": 2,
+"to": 73,
+"bytes": 1753014
+},
+{
+"shard": 2,
+"repo": "tika_nissaya_new",
+"key": "t:038",
+"file": "038",
+"from": 11,
+"to": 547,
+"bytes": 34278660
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:033",
+"file": "033",
+"from": 17,
+"to": 562,
+"bytes": 11692442
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:034",
+"file": "034",
+"from": 6,
+"to": 663,
+"bytes": 13911611
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:059",
+"file": "059",
+"from": 3,
+"to": 646,
+"bytes": 15516610
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:074",
+"file": "074",
+"from": 1,
+"to": 382,
+"bytes": 7356773
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:075",
+"file": "075",
+"from": 1,
+"to": 487,
+"bytes": 10141394
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:101",
+"file": "101",
+"from": 1,
+"to": 130,
+"bytes": 591401
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:110",
+"file": "110",
+"from": 1,
+"to": 192,
+"bytes": 5012789
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:139",
+"file": "139",
+"from": 15,
+"to": 537,
+"bytes": 2348002
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:214",
+"file": "214",
+"from": 8,
+"to": 449,
+"bytes": 15385283
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:234",
+"file": "234",
+"from": 8,
+"to": 436,
+"bytes": 16140822
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:239",
+"file": "239",
+"from": 31,
+"to": 642,
+"bytes": 10862984
+},
+{
+"shard": 3,
+"repo": "attha_nissaya_new",
+"key": "a:240",
+"file": "240",
+"from": 13,
+"to": 550,
+"bytes": 9861450
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:10402",
+"file": "10402",
+"from": 1,
+"to": 289,
+"bytes": 18069114
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:30101",
+"file": "30101",
+"from": 42,
+"to": 359,
+"bytes": 19705819
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:40401",
+"file": "40401",
+"from": 68,
+"to": 336,
+"bytes": 13067027
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:50005",
+"file": "50005",
+"from": 1,
+"to": 805,
+"bytes": 11724689
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:60012",
+"file": "60012",
+"from": 1,
+"to": 189,
+"bytes": 3636468
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:70102",
+"file": "70102",
+"from": 1,
+"to": 97,
+"bytes": 1777470
+},
+{
+"shard": 3,
+"repo": "pali_nissaya_new",
+"key": "p:70301",
+"file": "70301",
+"from": 1,
+"to": 394,
+"bytes": 6075267
+},
+{
+"shard": 3,
+"repo": "tika_nissaya_new",
+"key": "t:010",
+"file": "010",
+"from": 1,
+"to": 712,
+"bytes": 16062363
+},
+{
+"shard": 3,
+"repo": "tika_nissaya_new",
+"key": "t:027",
+"file": "027",
+"from": 1,
+"to": 329,
+"bytes": 7008866
+},
+{
+"shard": 3,
+"repo": "tika_nissaya_new",
+"key": "t:037",
+"file": "037",
+"from": 15,
+"to": 627,
+"bytes": 23894839
+},
+{
+"shard": 3,
+"repo": "tika_nissaya_new",
+"key": "t:042",
+"file": "042",
+"from": 5,
+"to": 467,
+"bytes": 19973930
+},
+{
+"shard": 3,
+"repo": "tika_nissaya_new",
+"key": "t:047",
+"file": "047",
+"from": 1,
+"to": 385,
+"bytes": 19858627
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:005",
+"file": "005",
+"from": 18,
+"to": 653,
+"bytes": 12498208
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:020",
+"file": "020",
+"from": 13,
+"to": 411,
+"bytes": 7680212
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:041",
+"file": "041",
+"from": 19,
+"to": 541,
+"bytes": 2643852
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:050",
+"file": "050",
+"from": 24,
+"to": 406,
+"bytes": 7750960
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:060",
+"file": "060",
+"from": 2,
+"to": 663,
+"bytes": 14574205
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:073",
+"file": "073",
+"from": 1,
+"to": 628,
+"bytes": 11901217
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:088",
+"file": "088",
+"from": 2,
+"to": 572,
+"bytes": 13461914
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:104",
+"file": "104",
+"from": 1,
+"to": 180,
+"bytes": 4663577
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:106",
+"file": "106",
+"from": 1,
+"to": 106,
+"bytes": 2504747
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:113",
+"file": "113",
+"from": 23,
+"to": 488,
+"bytes": 1709127
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:209",
+"file": "209",
+"from": 7,
+"to": 535,
+"bytes": 12926548
+},
+{
+"shard": 4,
+"repo": "attha_nissaya_new",
+"key": "a:213",
+"file": "213",
+"from": 13,
+"to": 723,
+"bytes": 22876958
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:10302",
+"file": "10302",
+"from": 1,
+"to": 297,
+"bytes": 5370402
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:10501",
+"file": "10501",
+"from": 1,
+"to": 456,
+"bytes": 7134170
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:20101",
+"file": "20101",
+"from": 12,
+"to": 494,
+"bytes": 8827769
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:20203",
+"file": "20203",
+"from": 1,
+"to": 805,
+"bytes": 14118787
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:30201",
+"file": "30201",
+"from": 43,
+"to": 388,
+"bytes": 20314042
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:60002",
+"file": "60002",
+"from": 21,
+"to": 240,
+"bytes": 3758527
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:60009",
+"file": "60009",
+"from": 1,
+"to": 111,
+"bytes": 2185351
+},
+{
+"shard": 4,
+"repo": "pali_nissaya_new",
+"key": "p:60022",
+"file": "60022",
+"from": 10,
+"to": 376,
+"bytes": 7661855
+},
+{
+"shard": 4,
+"repo": "tika_nissaya_new",
+"key": "t:026",
+"file": "026",
+"from": 1,
+"to": 309,
+"bytes": 6362749
+},
+{
+"shard": 4,
+"repo": "tika_nissaya_new",
+"key": "t:031",
+"file": "031",
+"from": 1,
+"to": 250,
+"bytes": 6486093
+},
+{
+"shard": 4,
+"repo": "tika_nissaya_new",
+"key": "t:035",
+"file": "035",
+"from": 1,
+"to": 415,
+"bytes": 10033466
+},
+{
+"shard": 4,
+"repo": "tika_nissaya_new",
+"key": "t:045",
+"file": "045",
+"from": 5,
+"to": 590,
+"bytes": 18710325
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:001",
+"file": "001",
+"from": 9,
+"to": 516,
+"bytes": 9002634
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:016",
+"file": "016",
+"from": 5,
+"to": 333,
+"bytes": 6049923
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:023",
+"file": "023",
+"from": 14,
+"to": 483,
+"bytes": 8837544
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:068",
+"file": "068",
+"from": 1,
+"to": 277,
+"bytes": 6295230
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:076",
+"file": "076",
+"from": 1,
+"to": 454,
+"bytes": 13301421
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:077",
+"file": "077",
+"from": 1,
+"to": 398,
+"bytes": 11833615
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:084",
+"file": "084",
+"from": 1,
+"to": 538,
+"bytes": 16232166
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:091",
+"file": "091",
+"from": 1,
+"to": 385,
+"bytes": 11570365
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:092",
+"file": "092",
+"from": 1,
+"to": 613,
+"bytes": 17782578
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:097",
+"file": "097",
+"from": 1,
+"to": 493,
+"bytes": 11153483
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:131",
+"file": "131",
+"from": 14,
+"to": 622,
+"bytes": 14631541
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:138",
+"file": "138",
+"from": 27,
+"to": 380,
+"bytes": 9969421
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:212",
+"file": "212",
+"from": 10,
+"to": 676,
+"bytes": 16860246
+},
+{
+"shard": 5,
+"repo": "attha_nissaya_new",
+"key": "a:232",
+"file": "232",
+"from": 5,
+"to": 650,
+"bytes": 13176648
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:10502",
+"file": "10502",
+"from": 1,
+"to": 181,
+"bytes": 3063385
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:20301",
+"file": "20301",
+"from": 1,
+"to": 719,
+"bytes": 14480625
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:40201",
+"file": "40201",
+"from": 73,
+"to": 231,
+"bytes": 16621489
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:60008",
+"file": "60008",
+"from": 1,
+"to": 352,
+"bytes": 6858879
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:60016",
+"file": "60016",
+"from": 1,
+"to": 417,
+"bytes": 7409314
+},
+{
+"shard": 5,
+"repo": "pali_nissaya_new",
+"key": "p:60018",
+"file": "60018",
+"from": 1,
+"to": 277,
+"bytes": 5466369
+},
+{
+"shard": 5,
+"repo": "tika_nissaya_new",
+"key": "t:001",
+"file": "001",
+"from": 3,
+"to": 790,
+"bytes": 38112463
+},
+{
+"shard": 5,
+"repo": "tika_nissaya_new",
+"key": "t:011",
+"file": "011",
+"from": 1,
+"to": 549,
+"bytes": 12035212
+},
+{
+"shard": 5,
+"repo": "tika_nissaya_new",
+"key": "t:023",
+"file": "023",
+"from": 3,
+"to": 191,
+"bytes": 3859755
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:038",
+"file": "038",
+"from": 3,
+"to": 567,
+"bytes": 10285515
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:051",
+"file": "051",
+"from": 10,
+"to": 339,
+"bytes": 5983571
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:064",
+"file": "064",
+"from": 1,
+"to": 326,
+"bytes": 7154919
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:090",
+"file": "090",
+"from": 1,
+"to": 400,
+"bytes": 12160278
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:095",
+"file": "095",
+"from": 1,
+"to": 590,
+"bytes": 19168438
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:096",
+"file": "096",
+"from": 1,
+"to": 652,
+"bytes": 20772903
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:099",
+"file": "099",
+"from": 1,
+"to": 135,
+"bytes": 3317245
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:111",
+"file": "111",
+"from": 11,
+"to": 772,
+"bytes": 21641673
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:140",
+"file": "140",
+"from": 15,
+"to": 479,
+"bytes": 2335032
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:206",
+"file": "206",
+"from": 25,
+"to": 696,
+"bytes": 14827010
+},
+{
+"shard": 6,
+"repo": "attha_nissaya_new",
+"key": "a:231",
+"file": "231",
+"from": 11,
+"to": 430,
+"bytes": 8718278
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:10202",
+"file": "10202",
+"from": 1,
+"to": 267,
+"bytes": 4004668
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:20204",
+"file": "20204",
+"from": 1,
+"to": 519,
+"bytes": 9220046
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:40101",
+"file": "40101",
+"from": 18,
+"to": 299,
+"bytes": 6831044
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:60007",
+"file": "60007",
+"from": 1,
+"to": 195,
+"bytes": 3872135
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:60013",
+"file": "60013",
+"from": 1,
+"to": 187,
+"bytes": 3625883
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:60025",
+"file": "60025",
+"from": 1,
+"to": 449,
+"bytes": 8845383
+},
+{
+"shard": 6,
+"repo": "pali_nissaya_new",
+"key": "p:70302",
+"file": "70302",
+"from": 1,
+"to": 90,
+"bytes": 1582285
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:002",
+"file": "002",
+"from": 1,
+"to": 629,
+"bytes": 13681977
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:012",
+"file": "012",
+"from": 1,
+"to": 724,
+"bytes": 20640944
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:040",
+"file": "040",
+"from": 7,
+"to": 494,
+"bytes": 29656864
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:046",
+"file": "046",
+"from": 2,
+"to": 380,
+"bytes": 19028287
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:048",
+"file": "048",
+"from": 3,
+"to": 385,
+"bytes": 19091664
+},
+{
+"shard": 6,
+"repo": "tika_nissaya_new",
+"key": "t:052",
+"file": "052",
+"from": 10,
+"to": 543,
+"bytes": 23498313
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:002",
+"file": "002",
+"from": 3,
+"to": 540,
+"bytes": 10351288
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:066",
+"file": "066",
+"from": 1,
+"to": 383,
+"bytes": 8558088
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:105",
+"file": "105",
+"from": 1,
+"to": 192,
+"bytes": 4800475
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:135",
+"file": "135",
+"from": 7,
+"to": 513,
+"bytes": 11330627
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:136",
+"file": "136",
+"from": 11,
+"to": 441,
+"bytes": 9959711
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:217",
+"file": "217",
+"from": 8,
+"to": 695,
+"bytes": 24640789
+},
+{
+"shard": 7,
+"repo": "attha_nissaya_new",
+"key": "a:218",
+"file": "218",
+"from": 7,
+"to": 653,
+"bytes": 21296018
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:10101",
+"file": "10101",
+"from": 19,
+"to": 396,
+"bytes": 7264880
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:10201",
+"file": "10201",
+"from": 18,
+"to": 352,
+"bytes": 5886808
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:10403",
+"file": "10403",
+"from": 1,
+"to": 293,
+"bytes": 5172731
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:20201",
+"file": "20201",
+"from": 11,
+"to": 320,
+"bytes": 6277572
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:20202",
+"file": "20202",
+"from": 9,
+"to": 281,
+"bytes": 5169343
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:40301",
+"file": "40301",
+"from": 67,
+"to": 222,
+"bytes": 18302986
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:60004",
+"file": "60004",
+"from": 1,
+"to": 180,
+"bytes": 3510755
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:60019",
+"file": "60019",
+"from": 1,
+"to": 604,
+"bytes": 12099695
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:60021",
+"file": "60021",
+"from": 1,
+"to": 725,
+"bytes": 14443155
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:70101",
+"file": "70101",
+"from": 13,
+"to": 504,
+"bytes": 8886237
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:70201",
+"file": "70201",
+"from": 1,
+"to": 438,
+"bytes": 6857995
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:70501",
+"file": "70501",
+"from": 1,
+"to": 553,
+"bytes": 8749779
+},
+{
+"shard": 7,
+"repo": "pali_nissaya_new",
+"key": "p:70701",
+"file": "70701",
+"from": 17,
+"to": 415,
+"bytes": 7271221
+},
+{
+"shard": 7,
+"repo": "tika_nissaya_new",
+"key": "t:004",
+"file": "004",
+"from": 42,
+"to": 660,
+"bytes": 14888662
+},
+{
+"shard": 7,
+"repo": "tika_nissaya_new",
+"key": "t:043",
+"file": "043",
+"from": 11,
+"to": 766,
+"bytes": 32933232
+},
+{
+"shard": 7,
+"repo": "tika_nissaya_new",
+"key": "t:051",
+"file": "051",
+"from": 3,
+"to": 474,
+"bytes": 23328052
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:040",
+"file": "040",
+"from": 16,
+"to": 477,
+"bytes": 8420101
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:055",
+"file": "055",
+"from": 9,
+"to": 758,
+"bytes": 13931945
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:065",
+"file": "065",
+"from": 1,
+"to": 444,
+"bytes": 9882750
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:079",
+"file": "079",
+"from": 14,
+"to": 518,
+"bytes": 12799047
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:087",
+"file": "087",
+"from": 1,
+"to": 560,
+"bytes": 31385269
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:108",
+"file": "108",
+"from": 1,
+"to": 241,
+"bytes": 6181231
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:114",
+"file": "114",
+"from": 1,
+"to": 388,
+"bytes": 1769422
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:133",
+"file": "133",
+"from": 13,
+"to": 549,
+"bytes": 12395574
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:137",
+"file": "137",
+"from": 11,
+"to": 348,
+"bytes": 9216354
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:147",
+"file": "147",
+"from": 9,
+"to": 175,
+"bytes": 2366659
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:203",
+"file": "203",
+"from": 7,
+"to": 604,
+"bytes": 1945301
+},
+{
+"shard": 8,
+"repo": "attha_nissaya_new",
+"key": "a:222",
+"file": "222",
+"from": 10,
+"to": 310,
+"bytes": 9398305
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:10303",
+"file": "10303",
+"from": 1,
+"to": 503,
+"bytes": 7283888
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:20103",
+"file": "20103",
+"from": 1,
+"to": 400,
+"bytes": 23801652
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:50004",
+"file": "50004",
+"from": 1,
+"to": 619,
+"bytes": 13478272
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:60017",
+"file": "60017",
+"from": 1,
+"to": 646,
+"bytes": 12761051
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:60026",
+"file": "60026",
+"from": 1,
+"to": 420,
+"bytes": 8406157
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:70703",
+"file": "70703",
+"from": 11,
+"to": 316,
+"bytes": 4972471
+},
+{
+"shard": 8,
+"repo": "pali_nissaya_new",
+"key": "p:70704",
+"file": "70704",
+"from": 7,
+"to": 382,
+"bytes": 6366010
+},
+{
+"shard": 8,
+"repo": "tika_nissaya_new",
+"key": "t:003",
+"file": "003",
+"from": 38,
+"to": 732,
+"bytes": 16658738
+},
+{
+"shard": 8,
+"repo": "tika_nissaya_new",
+"key": "t:008",
+"file": "008",
+"from": 5,
+"to": 729,
+"bytes": 16188313
+},
+{
+"shard": 8,
+"repo": "tika_nissaya_new",
+"key": "t:034",
+"file": "034",
+"from": 1,
+"to": 235,
+"bytes": 6049050
+},
+{
+"shard": 8,
+"repo": "tika_nissaya_new",
+"key": "t:058",
+"file": "058",
+"from": 9,
+"to": 162,
+"bytes": 7207802
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:006",
+"file": "006",
+"from": 15,
+"to": 635,
+"bytes": 10140190
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:009",
+"file": "009",
+"from": 3,
+"to": 568,
+"bytes": 20464370
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:018",
+"file": "018",
+"from": 1,
+"to": 457,
+"bytes": 7758018
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:037",
+"file": "037",
+"from": 10,
+"to": 411,
+"bytes": 7702576
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:042",
+"file": "042",
+"from": 8,
+"to": 336,
+"bytes": 1910104
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:052",
+"file": "052",
+"from": 28,
+"to": 766,
+"bytes": 12921503
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:069",
+"file": "069",
+"from": 1,
+"to": 267,
+"bytes": 5590103
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:070",
+"file": "070",
+"from": 1,
+"to": 388,
+"bytes": 8754140
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:071",
+"file": "071",
+"from": 1,
+"to": 488,
+"bytes": 10784357
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:086",
+"file": "086",
+"from": 1,
+"to": 461,
+"bytes": 14584413
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:093",
+"file": "093",
+"from": 1,
+"to": 532,
+"bytes": 16467586
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:094",
+"file": "094",
+"from": 1,
+"to": 592,
+"bytes": 18704102
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:098",
+"file": "098",
+"from": 2,
+"to": 118,
+"bytes": 2981600
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:100",
+"file": "100",
+"from": 1,
+"to": 100,
+"bytes": 2478620
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:102",
+"file": "102",
+"from": 1,
+"to": 189,
+"bytes": 4816622
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:145",
+"file": "145",
+"from": 71,
+"to": 352,
+"bytes": 2370385
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:146",
+"file": "146",
+"from": 67,
+"to": 260,
+"bytes": 2183345
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:201",
+"file": "201",
+"from": 9,
+"to": 751,
+"bytes": 1803234
+},
+{
+"shard": 9,
+"repo": "attha_nissaya_new",
+"key": "a:221",
+"file": "221",
+"from": 26,
+"to": 711,
+"bytes": 28964219
+},
+{
+"shard": 9,
+"repo": "pali_nissaya_new",
+"key": "p:20102",
+"file": "20102",
+"from": 24,
+"to": 670,
+"bytes": 28784379
+},
+{
+"shard": 9,
+"repo": "pali_nissaya_new",
+"key": "p:20302",
+"file": "20302",
+"from": 1,
+"to": 358,
+"bytes": 6940097
+},
+{
+"shard": 9,
+"repo": "pali_nissaya_new",
+"key": "p:60023",
+"file": "60023",
+"from": 1,
+"to": 524,
+"bytes": 21097793
+},
+{
+"shard": 9,
+"repo": "tika_nissaya_new",
+"key": "t:039",
+"file": "039",
+"from": 4,
+"to": 350,
+"bytes": 21392820
+},
+{
+"shard": 9,
+"repo": "tika_nissaya_new",
+"key": "t:041",
+"file": "041",
+"from": 5,
+"to": 411,
+"bytes": 26008167
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:017",
+"file": "017",
+"from": 1,
+"to": 224,
+"bytes": 3837538
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:021",
+"file": "021",
+"from": 1,
+"to": 371,
+"bytes": 5776345
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:048",
+"file": "048",
+"from": 26,
+"to": 644,
+"bytes": 13913093
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:061",
+"file": "061",
+"from": 1,
+"to": 436,
+"bytes": 9279298
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:062",
+"file": "062",
+"from": 2,
+"to": 438,
+"bytes": 9800857
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:072",
+"file": "072",
+"from": 1,
+"to": 741,
+"bytes": 13590293
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:082",
+"file": "082",
+"from": 8,
+"to": 659,
+"bytes": 15976325
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:083",
+"file": "083",
+"from": 1,
+"to": 524,
+"bytes": 12782451
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:085",
+"file": "085",
+"from": 1,
+"to": 525,
+"bytes": 16725287
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:103",
+"file": "103",
+"from": 1,
+"to": 174,
+"bytes": 4452226
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:132",
+"file": "132",
+"from": 12,
+"to": 587,
+"bytes": 13777637
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:134",
+"file": "134",
+"from": 20,
+"to": 406,
+"bytes": 2081399
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:144",
+"file": "144",
+"from": 36,
+"to": 328,
+"bytes": 2041478
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:202",
+"file": "202",
+"from": 6,
+"to": 688,
+"bytes": 1574861
+},
+{
+"shard": 10,
+"repo": "attha_nissaya_new",
+"key": "a:211",
+"file": "211",
+"from": 10,
+"to": 750,
+"bytes": 19282520
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:40501",
+"file": "40501",
+"from": 1,
+"to": 477,
+"bytes": 10037883
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:60001",
+"file": "60001",
+"from": 1,
+"to": 20,
+"bytes": 343081
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:60005",
+"file": "60005",
+"from": 1,
+"to": 339,
+"bytes": 6745184
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:60006",
+"file": "60006",
+"from": 1,
+"to": 247,
+"bytes": 4901428
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:60011",
+"file": "60011",
+"from": 1,
+"to": 473,
+"bytes": 9155179
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:70202",
+"file": "70202",
+"from": 1,
+"to": 141,
+"bytes": 2724258
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:70502",
+"file": "70502",
+"from": 1,
+"to": 317,
+"bytes": 5114392
+},
+{
+"shard": 10,
+"repo": "pali_nissaya_new",
+"key": "p:70602",
+"file": "70602",
+"from": 1,
+"to": 391,
+"bytes": 6056513
+},
+{
+"shard": 10,
+"repo": "tika_nissaya_new",
+"key": "t:044",
+"file": "044",
+"from": 15,
+"to": 604,
+"bytes": 22467964
+}
+]
