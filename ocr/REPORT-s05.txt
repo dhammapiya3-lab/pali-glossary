@@ -1,0 +1,23 @@
+nsy OCR shard 5 report (branch nsy-ocr-s05)
+date: 2026-12-11 23:04 UTC
+pages done/total: 10291/10291 (23 pieces; checked: every page in each clipped range is present exactly once; 6 pages came back as empty text)
+original manifest total: 10372 pages. 81 of those pages do not exist in their PDFs (see note), so the real total is 10291.
+minutes: about 813 wall-clock minutes from start to finish. OCR time was about 10 + 116 + 76 min: run 1 crashed at a:001 p513, run 2 stopped when the session restarted, run 3 finished.
+tools: pdftoppm 150dpi gray -> tesseract 5.3.4 mya (tessdata_fast) --psm 6, unchanged ocr_shard.py
+
+ERRORS / NOTE: manifest page ranges run past the end of the PDF
+  Run 1 failed with pdftoppm exit 99 at attha_nissaya_new/001 page 513: manifest says to=516, but the PDF has 512 pages (byte size matches the manifest's 'bytes').
+  The same is true for 15 of the 23 pieces in this shard (manifest 'to' > real PDF pages):
+    a:001 516>512  a:016 333>328  a:023 483>476  a:068 277>271  a:076 454>447  a:077 398>393
+    a:084 538>533  a:091 385>379  a:092 613>606  a:097 493>492  a:131 622>618  a:138 380>373
+    t:001 790>783  t:011 549>544  t:023 191>186
+  Not over the end (manifest 'to' <= PDF pages): a:212 676/689, a:232 650/662, p:20301 719/720, p:40201 231/318, p:10502, p:60008, p:60016, p:60018.
+  Workaround: the run used a COPY of the manifest outside the repo with 'to' clipped to each PDF's page count.
+  The repo's manifest.json and ocr_shard.py were NOT changed. Pages that exist were not skipped.
+  Other shards probably hit the same crash. Also, the manifest's page ranges may not map directly to PDF pages
+  (a systematic offset?), so please check before using page numbers.
+
+last log lines:
+tika_nissaya_new/023 178/186  done 10283/10291  76.3 min
+tika_nissaya_new/023 186/186  done 10291/10291  76.4 min
+finished shard 5: 10291/10291 pages, 76.4 min
