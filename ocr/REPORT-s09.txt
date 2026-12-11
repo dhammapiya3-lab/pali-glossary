@@ -1,0 +1,43 @@
+nsy OCR shard 9 report (branch nsy-ocr-s09) — 2026-12-11T21:47Z
+
+Pages: 10436/10436 manifest pages accounted for
+  - OCR'd and written: 10330 pages in 24 jsonl files (1 page has empty text; no duplicate pages)
+  - Skipped: 106 pages that lie BEYOND THE END of their PDF (manifest "to" is larger than the PDF page count)
+Running time: about 201 minutes of OCR time (11 + 114 + 40 + 36 min; restarted 3 times, see below)
+Settings unchanged: pdftoppm 150dpi gray -> tesseract mya --psm 6 (tessdata_fast)
+
+Errors / issues:
+1. Original ocr_shard.py crashed at attha_nissaya_new/006 page 631: pdftoppm exit 99, because that PDF has only 630 pages
+   (manifest says to=635). Re-running would fail the same way every time.
+   Fix used: a copy of ocr_shard.py kept OUTSIDE the repo that reads the PDF page count (pdfinfo) and skips pages beyond it,
+   logging a "SKIP" line. OCR output for real pages is identical. No repo files were changed.
+   This affects 20 of the 24 pieces (overrun 2-7 pages each). The manifest page ranges likely need checking
+   (possibly an offset between the manifest's page numbers and the PDF's pages).
+2. The session restarted twice (15:38, 21:08 UTC); the OCR program was resumed each time with no loss (resume skips done pages).
+
+Skipped pages (beyond PDF end):
+  (112 pages): attha_nissaya_new/098 pages 113-118 (6)
+  (184 pages): attha_nissaya_new/102 pages 185-189 (5)
+  (253 pages): attha_nissaya_new/146 pages 254-260 (7)
+  (260 pages): attha_nissaya_new/069 pages 261-267 (7)
+  (345 pages): tika_nissaya_new/039 pages 346-350 (5)
+  (346 pages): attha_nissaya_new/145 pages 347-352 (6)
+  (381 pages): attha_nissaya_new/070 pages 382-388 (7)
+  (404 pages): attha_nissaya_new/037 pages 405-411 (7)
+  (407 pages): tika_nissaya_new/041 pages 408-411 (4)
+  (451 pages): attha_nissaya_new/018 pages 452-457 (6)
+  (456 pages): attha_nissaya_new/086 pages 457-461 (5)
+  (487 pages): attha_nissaya_new/071 pages 488-488 (1)
+  (518 pages): pali_nissaya_new/60023 pages 519-524 (6)
+  (527 pages): attha_nissaya_new/093 pages 528-532 (5)
+  (562 pages): attha_nissaya_new/009 pages 563-568 (6)
+  (586 pages): attha_nissaya_new/094 pages 587-592 (6)
+  (630 pages): attha_nissaya_new/006 pages 631-635 (5)
+  (709 pages): attha_nissaya_new/221 pages 710-711 (2)
+  (761 pages): attha_nissaya_new/052 pages 762-766 (5)
+  (95 pages): attha_nissaya_new/100 pages 96-100 (5)
+
+Last log lines:
+  tika_nissaya_new/041 404/411  done 10433/10436  35.7 min
+  tika_nissaya_new/041 407/411  done 10436/10436  35.8 min
+  finished shard 9: 10436/10436 pages, 35.8 min
