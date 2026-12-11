@@ -1,0 +1,25 @@
+nsy OCR shard 2 report (2026-12-11T21:28:58Z)
+pages done/total: 10369/10369 (manifest original total 10427; 58 page numbers beyond the real PDF page count were dropped, see clamps)
+jsonl lines in ocr/: 10369
+wall-clock minutes since start: 718 (includes 2 session restarts; OCR resumed from saved pages)
+errors: 18 pdftoppm failures (exit 99), all on page numbers past the end of a PDF; no OCR errors on real pages
+
+clamps (manifest 'to' -> real PDF page count; applied in a temp copy of manifest.json, repo files unchanged):
+attha_nissaya_new_063: to 394 -> 389 
+attha_nissaya_new_067: to 341 -> 336 
+attha_nissaya_new_078: to 561 -> 556 
+attha_nissaya_new_080: to 645 -> 639 
+attha_nissaya_new_109: to 219 -> 214 
+attha_nissaya_new_112: to 636 -> 629 
+attha_nissaya_new_210: to 507 -> 506 
+tika_nissaya_new_009: to 813 -> 810 
+tika_nissaya_new_022: to 171 -> 166 
+tika_nissaya_new_032: to 137 -> 131 
+tika_nissaya_new_033: to 73 -> 68 
+tika_nissaya_new_038: to 547 -> 543 
+attha_nissaya_new_056: to 442 -> 441
+
+last log lines:
+=== clamp tika_nissaya_new_038: to 547 -> 543 ===
+shard 2: 24 pieces, 10369 pages, 2 workers
+finished shard 2: 10369/10369 pages, 0.0 min
