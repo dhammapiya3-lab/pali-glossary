@@ -1,0 +1,18 @@
+nsy OCR shard 6 report (2026-12-11)
+pages done/total: 10374/10374 (clamped manifest); original manifest total 10443
+OCR running time: about 194 min across 4 runs (10 + 118.5 + 40.4 + 24.8); wall clock longer because the agent session was restarted twice and the run was resumed each time
+check: every piece's jsonl has exactly its expected pages, no duplicates; 4 pages have empty text
+
+errors:
+- First run stopped with pdftoppm exit 99 at attha_nissaya_new/038 page 562: the PDF has only 561 pages, but the manifest says to=567.
+- All shard-6 PDFs were checked with pdfinfo. In 14 of 24 pieces the manifest's 'to' is beyond the PDF's last page:
+  a:038 567->561, a:064 326->319, a:090 400->394, a:095 590->583, a:096 652->647, a:099 135->128,
+  a:111 772->765, a:140 479->472, a:206 696->695, t:002 629->626, t:012 724->720, t:040 494->489,
+  t:046 380->378, t:048 385->383
+  The run continued with a copy of manifest.json whose 'to' was clamped to the real page count (kept outside the repo; work/nsy-ocr was not changed).
+  The page mapping for these pieces may need checking: the manifest may count pages differently from these PDFs.
+
+last log lines:
+tika_nissaya_new/052 537/543  done 10368/10374  24.7 min
+tika_nissaya_new/052 543/543  done 10374/10374  24.8 min
+finished shard 6: 10374/10374 pages, 24.8 min
