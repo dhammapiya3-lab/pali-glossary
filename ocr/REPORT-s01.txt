@@ -1,0 +1,16 @@
+nsy OCR shard 01 — TEST RUN (--limit 200), 2026-12-11 UTC
+
+- add_repo: the add_repo tool was NOT available in this session (ToolSearch found no such tool).
+  The repo was already cloned at /home/claude/pali-glossary with push access; a separate shallow
+  clone was made at /home/claude/ocrclone for this work.
+- clone: OK (git clone --depth 1). fetch nsy-ocr-work: OK. Branch nsy-ocr-s01 did not exist -> orphan branch.
+- push: OK (new branch nsy-ocr-s01, commit 9b37769 "nsy OCR shard 1: 200/10427").
+- tesseract: already installed (5.3.4, /usr/local/bin/tesseract); pdftoppm already present. No apt needed.
+- mya model: not present; downloaded tessdata_fast mya.traineddata (4.6 MB) from raw.githubusercontent.com
+  into /usr/share/tesseract-ocr/5/tessdata/ with curl -> OK.
+- nproc: 2
+- free -g: Mem total 7, used 0, free 6, buff/cache 1, available 7; Swap 0
+- run: "shard 1: 24 pieces, 10427 pages, 2 workers"
+  "finished shard 1: 200/10427 pages, 2.8 min"  (attha_nissaya_new/010 pages 1-200; PDF download 16 MB)
+  -> ~71 pages/min; full shard (10427 pages) estimated ~2.5 h plus PDF downloads.
+- errors: none (no error/retry/traceback lines in log).
