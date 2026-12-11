@@ -1,16 +1,41 @@
-nsy OCR shard 01 — TEST RUN (--limit 200), 2026-12-11 UTC
+nsy OCR shard 01 — FULL RUN, 2026-12-11 UTC
 
-- add_repo: the add_repo tool was NOT available in this session (ToolSearch found no such tool).
-  The repo was already cloned at /home/claude/pali-glossary with push access; a separate shallow
-  clone was made at /home/claude/ocrclone for this work.
-- clone: OK (git clone --depth 1). fetch nsy-ocr-work: OK. Branch nsy-ocr-s01 did not exist -> orphan branch.
-- push: OK (new branch nsy-ocr-s01, commit 9b37769 "nsy OCR shard 1: 200/10427").
-- tesseract: already installed (5.3.4, /usr/local/bin/tesseract); pdftoppm already present. No apt needed.
-- mya model: not present; downloaded tessdata_fast mya.traineddata (4.6 MB) from raw.githubusercontent.com
-  into /usr/share/tesseract-ocr/5/tessdata/ with curl -> OK.
-- nproc: 2
-- free -g: Mem total 7, used 0, free 6, buff/cache 1, available 7; Swap 0
-- run: "shard 1: 24 pieces, 10427 pages, 2 workers"
-  "finished shard 1: 200/10427 pages, 2.8 min"  (attha_nissaya_new/010 pages 1-200; PDF download 16 MB)
-  -> ~71 pages/min; full shard (10427 pages) estimated ~2.5 h plus PDF downloads.
-- errors: none (no error/retry/traceback lines in log).
+RESULT: finished shard 1: 10356/10356 pages (24 pieces). Every page in range written exactly once
+(checked: page sets in each ocr/<repo>/<file>.jsonl == from..to, no duplicates, all lines valid JSON).
+Earlier test report (--limit 200) is superseded by this file.
+
+TIME: ~157 min of OCR in two runs (09:41–11:41 UTC and 15:36–16:13 UTC). The session's container
+restarted around 11:41 and killed the background job; it resumed from the saved jsonl with no loss.
+
+PROBLEM / DEVIATION — manifest 'to' is past the end of 14 PDFs:
+ ocr_shard.py crashed (pdftoppm exit 99) when asked for pages that do not exist. Re-running would hit the
+ same page every time, so I ran the UNCHANGED script with a LOCAL copy of manifest.json (not committed)
+ in which 'to' was lowered to the real PDF page count (pdfinfo). PDF sizes matched manifest 'bytes',
+ so the downloads were complete. Pages dropped: 10427 -> 10356 (71 pages that do not exist).
+ manifest 'to' -> real PDF pages:
+   attha_nissaya_new/010: 863 -> 857  (-6)
+   attha_nissaya_new/013: 626 -> 621  (-5)
+   attha_nissaya_new/025: 354 -> 351  (-3)
+   attha_nissaya_new/049: 511 -> 506  (-5)
+   attha_nissaya_new/058: 657 -> 650  (-7)
+   attha_nissaya_new/089: 545 -> 539  (-6)
+   attha_nissaya_new/107: 140 -> 136  (-4)
+   attha_nissaya_new/148: 481 -> 476  (-5)
+   tika_nissaya_new/013: 535 -> 528  (-7)
+   tika_nissaya_new/020: 266 -> 259  (-7)
+   tika_nissaya_new/021: 211 -> 205  (-6)
+   tika_nissaya_new/028: 173 -> 169  (-4)
+   tika_nissaya_new/049: 354 -> 352  (-2)
+   tika_nissaya_new/050: 326 -> 322  (-4)
+ The overshoot is 2–7 pages per book (pali_nissaya_new pieces and attha 223/233 were fine). It may mean
+ the manifest's page numbers for these books come from a different numbering than PDF pages — worth
+ checking before mapping paragraphs to pages. The OCR itself records real PDF page numbers ("p").
+
+ERRORS: only the 14 out-of-range crashes above (30 CalledProcessError lines incl. tracebacks); no
+download retries, no tesseract failures. Text was not edited or filtered.
+
+LAST LOG LINES:
+ === runner attempt 7 16:13
+ shard 1: 24 pieces, 10356 pages, 2 workers
+ finished shard 1: 10356/10356 pages, 0.0 min
+ === runner done
