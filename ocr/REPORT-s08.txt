@@ -1,0 +1,27 @@
+nsy OCR shard 8 report (2026-12-11 21:36 UTC)
+pages done/total: 10290/10290 (manifest listed 10370; 80 listed pages do not exist in the PDFs - see below)
+minutes: about 190 min of OCR running (wall clock 09:30-21:35 UTC, with two container restarts; resumed each time with no loss)
+checks: every piece covers exactly from..to (after clamp), 0 duplicate pages, 2 pages with empty OCR text
+
+errors: 15 pdftoppm 'Wrong page range' (exit 99) - manifest 'to' was past the PDF's last page.
+PDF byte sizes matched manifest 'bytes', so the PDFs are correct; ran from a scratch copy of manifest.json with 'to' clamped to pdfinfo page count (repo manifest not changed):
+  clamp attha_nissaya_new/040 to 477 -> 473
+  clamp attha_nissaya_new/055 to 758 -> 751
+  clamp attha_nissaya_new/065 to 444 -> 438
+  clamp attha_nissaya_new/079 to 518 -> 512
+  clamp attha_nissaya_new/087 to 560 -> 554
+  clamp attha_nissaya_new/108 to 241 -> 237
+  clamp attha_nissaya_new/114 to 388 -> 383
+  clamp attha_nissaya_new/133 to 549 -> 543
+  clamp attha_nissaya_new/137 to 348 -> 341
+  clamp attha_nissaya_new/147 to 175 -> 171
+  clamp pali_nissaya_new/70703 to 316 -> 309
+  clamp tika_nissaya_new/003 to 732 -> 730
+  clamp tika_nissaya_new/008 to 729 -> 724
+  clamp tika_nissaya_new/034 to 235 -> 228
+  clamp tika_nissaya_new/058 to 162 -> 158
+
+last log lines:
+  RESTART 3 21:34:45
+  shard 8: 23 pieces, 10290 pages, 2 workers
+  finished shard 8: 10290/10290 pages, 0.0 min
