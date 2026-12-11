@@ -1,0 +1,21 @@
+nsy OCR shard 4 (branch nsy-ocr-s04) report — 2026-12-11
+
+Pages done/total: 10372/10372 (24 pieces). Check of all jsonl files: 0 missing pages, 0 duplicate pages, 0 unreadable lines.
+Running time: about 158 minutes of OCR in 3 runs (run 1: ~9 min, stopped by error; run 2: 122.0 min, stopped when the session restarted; run 3: 35.1 min, finished).
+Settings: unchanged ocr_shard.py, pdftoppm 150 dpi gray -> tesseract 5.3.4 mya (tessdata_fast) --psm 6, 2 workers.
+
+Errors:
+1. Run 1 stopped at attha_nissaya_new/005 page 648: pdftoppm exit 99 "Wrong page range given: the first page (648) can not be after the last page (647)".
+   Cause: manifest.json "to" values are larger than the real PDF page count for 14 of this shard's 24 PDFs.
+   Fix used (no repo file changed): a copy of manifest.json outside the repo, with "to" reduced to the real page count (pdfinfo) for these pieces:
+     attha_nissaya_new 005 653->647, 020 411->408, 060 663->657, 073 628->622, 088 572->567, 104 180->175,
+     106 106->102, 113 488->483, 209 535->532, 213 723->720;
+     tika_nissaya_new 026 309->303, 031 250->245, 035 415->412, 045 590->583.
+   So the original total 10439 became 10372 (67 pages that do not exist in the PDFs).
+   The other shards' manifest entries probably have the same problem and should be checked.
+2. Run 2 ended without error when the session restarted; run 3 resumed and finished.
+
+Last log lines:
+tika_nissaya_new/045 580/583  done 10369/10372  35.1 min
+tika_nissaya_new/045 583/583  done 10372/10372  35.1 min
+finished shard 4: 10372/10372 pages, 35.1 min
