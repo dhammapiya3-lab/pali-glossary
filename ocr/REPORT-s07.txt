@@ -1,0 +1,17 @@
+nsy OCR shard 7 (branch nsy-ocr-s07) — 2026-12-11
+pages done/total: 10369/10369 manifest pages handled; 10336 pages OCR'd (23 files, 0 duplicates, 5 pages with empty text)
+33 manifest pages do not exist in the PDFs (manifest 'to' > PDF page count) and were skipped, not OCR'd:
+  SKIP attha_nissaya_new/002: manifest to=540 but PDF has 536 pages; skipped nonexistent pages 537-540 (4)
+  SKIP attha_nissaya_new/066: manifest to=383 but PDF has 377 pages; skipped nonexistent pages 378-383 (6)
+  SKIP attha_nissaya_new/105: manifest to=192 but PDF has 186 pages; skipped nonexistent pages 187-192 (6)
+  SKIP attha_nissaya_new/135: manifest to=513 but PDF has 507 pages; skipped nonexistent pages 508-513 (6)
+  SKIP attha_nissaya_new/136: manifest to=441 but PDF has 437 pages; skipped nonexistent pages 438-441 (4)
+  SKIP tika_nissaya_new/043: manifest to=766 but PDF has 761 pages; skipped nonexistent pages 762-766 (5)
+  SKIP tika_nissaya_new/051: manifest to=474 but PDF has 472 pages; skipped nonexistent pages 473-474 (2)
+minutes: about 150 min of OCR run time (114.3 min first run + 36.0 min after a session restart; the run resumed from saved pages)
+errors: 1 crash — pdftoppm exit 99 on attha_nissaya_new/002 page 537 (PDF has only 536 pages; PDF size matches manifest bytes, so the file is complete).
+  Handling: ran an unchanged copy of ocr_shard.py from outside the repo with one addition that skips page numbers beyond the PDF's page count (pdfinfo) and logs them as SKIP. No repo file was changed.
+last log lines:
+  tika_nissaya_new/051 466/474  done 10363/10369  35.9 min
+  tika_nissaya_new/051 472/474  done 10369/10369  36.0 min
+  finished shard 7: 10369/10369 pages, 36.0 min
