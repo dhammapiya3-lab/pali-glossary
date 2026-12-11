@@ -1,0 +1,19 @@
+nsy OCR shard 3 report (branch nsy-ocr-s03) — 2026-12-11
+Pages done/total: 10359/10359 (all 24 pieces; 0 missing, 0 bad lines, 0 duplicates; 4 pages returned empty text)
+Manifest total was 10446; 87 of those pages do not exist in the PDFs.
+Minutes: about 146 of OCR time (8.9 min first run + 124.6 min second run + 12.4 min after a container restart)
+Errors:
+ - First run stopped: pdftoppm exit 99 at attha_nissaya_new/033 p556 — that PDF has only 555 pages but the manifest asks for 17-562.
+   18 of the 24 pieces in this shard have a manifest 'to' larger than the real PDF page count:
+   a:033 562->555, a:034 663->657, a:059 646->640, a:074 382->377, a:075 487->481, a:101 130->124,
+   a:110 192->188, a:139 537->530, a:214 449->443, a:234 436->429, a:239 642->636, a:240 550->548,
+   p:60012 189->186, t:010 712->711, t:027 329->324, t:037 627->625, t:042 467->462, t:047 385->382.
+   (PDF sizes match the manifest's bytes, so the downloads were complete.)
+   Work-around: ran the same ocr_shard.py with a temporary copy of the manifest (outside the repo) whose 'to' is clipped to the
+   real page count. No repo file was changed. The manifest builder probably overshoots by a few pages; it should be checked
+   for the other shards too.
+ - The container restarted once mid-run (at 9300/10359); the run resumed without losing or duplicating pages.
+Last log lines:
+tika_nissaya_new/047 376/382  done 10353/10359  12.3 min
+tika_nissaya_new/047 382/382  done 10359/10359  12.4 min
+finished shard 3: 10359/10359 pages, 12.4 min
