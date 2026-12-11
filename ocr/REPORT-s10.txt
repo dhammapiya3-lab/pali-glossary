@@ -1,0 +1,26 @@
+nsy OCR shard 10 report (2026-12-11)
+pages: 10378/10378 manifest pages accounted for = 10314 OCR'd pages written + 64 pages skipped (do not exist in the PDF)
+pieces: 24 (attha 15, pali 8, tika 1)
+minutes: about 202 min of OCR run time (3 runs: 09:30-11:48, 15:37-16:19, 21:07-21:29 UTC; the container was restarted twice, and each time the run resumed from the saved pages)
+errors: 1 crash at the start: pdftoppm exit 99 on attha_nissaya_new/017 p221 (manifest to=224, PDF has only 220 pages).
+  Fix used: ran an unchanged copy of ocr_shard.py with one addition that reads the real page count (pdfinfo) and skips pages after the end. No OCR text was changed.
+  In 14 pieces the manifest 'to' is 2-8 pages past the PDF's end (PDF bytes match manifest, so the PDFs are complete):
+  SKIP nonexistent pages attha_nissaya_new/017: 221-224 (PDF has 220 pages, manifest to=224)
+  SKIP nonexistent pages attha_nissaya_new/021: 369-371 (PDF has 368 pages, manifest to=371)
+  SKIP nonexistent pages attha_nissaya_new/048: 639-644 (PDF has 638 pages, manifest to=644)
+  SKIP nonexistent pages attha_nissaya_new/061: 429-436 (PDF has 428 pages, manifest to=436)
+  SKIP nonexistent pages attha_nissaya_new/062: 433-438 (PDF has 432 pages, manifest to=438)
+  SKIP nonexistent pages attha_nissaya_new/072: 737-741 (PDF has 736 pages, manifest to=741)
+  SKIP nonexistent pages attha_nissaya_new/082: 655-659 (PDF has 654 pages, manifest to=659)
+  SKIP nonexistent pages attha_nissaya_new/083: 522-524 (PDF has 521 pages, manifest to=524)
+  SKIP nonexistent pages attha_nissaya_new/085: 522-525 (PDF has 521 pages, manifest to=525)
+  SKIP nonexistent pages attha_nissaya_new/103: 171-174 (PDF has 170 pages, manifest to=174)
+  SKIP nonexistent pages attha_nissaya_new/132: 583-587 (PDF has 582 pages, manifest to=587)
+  SKIP nonexistent pages attha_nissaya_new/134: 404-406 (PDF has 403 pages, manifest to=406)
+  SKIP nonexistent pages attha_nissaya_new/144: 323-328 (PDF has 322 pages, manifest to=328)
+  SKIP nonexistent pages tika_nissaya_new/044: 603-604 (PDF has 602 pages, manifest to=604)
+  No tesseract errors, no download errors, all jsonl lines parse.
+last log lines:
+  tika_nissaya_new/044 598/604  done 10374/10378  21.3 min
+  tika_nissaya_new/044 602/604  done 10378/10378  21.4 min
+  finished shard 10: 10378/10378 pages, 21.4 min
