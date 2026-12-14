@@ -15,6 +15,11 @@
 - 내 컴퓨터: 이 폴더에서 `python3 -m http.server 8000` 실행 후 http://localhost:8000
 - 「Claude에게 바로 묻기」·질문 기록(계정 저장)·자료 내려받기는 claude.ai 안에서만 동작합니다. 다른 곳에서는 다른 AI에 붙여 넣을 자료 복사 방식으로 바뀝니다.
 
+## 곁 사이트: 닛사야 입력본 검색 (2026-12-14)
+- claude.ai: https://claude.ai/artifact/AGwQv9imi4KWG28GFCZjMG · 이 저장소 사본: [nsy-iapt-site/](nsy-iapt-site/) (GitHub Pages: https://dhammapiya3-lab.github.io/pali-glossary/nsy-iapt-site/)
+- 본 사이트가 claude.ai 한 판 한도(256MB)에 거의 차서 따로 둔 사이트. IAPT [Digital Nissaya](https://github.com/iapt-platform/digital-nissaya)(커밋 d2a90ca) 입력본(NsyUni·palimyanmarpitaka 기본본) 가운데 본 사이트 닛사야 텍스트에 없는 글 96,639문단.
+- 만드는 도구: `tools/nsy_iapt_units.py`(문단 만들기·판 고르기·이미 있는 글 거르기) → `tools/nsy_iapt_site.py`(곁 사이트 자료). `tools/nsy_add_shards.py`는 본 사이트 자료에 덧붙이는 도구(용량이 나면 쓸 수 있음, 지금은 쓰지 않음).
+
 ## 업데이트
 개념정의 원본(Google Drive)이 바뀌면 매일 새벽 자동으로 사이트와 이 저장소가 함께 갱신됩니다. 사이트 화면을 고칠 때도 이 저장소에 함께 올립니다.
 
