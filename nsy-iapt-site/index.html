@@ -47,10 +47,14 @@ button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc);font-we
 .hit{border-top:1px solid var(--line);padding:14px 0}
 .ref{font-size:14px;color:var(--mut);margin-bottom:6px}
 .ref b{color:var(--ink);font-size:15px}
+.ref .src{font-size:12px}
 .warn{color:var(--warn);font-size:12.5px;border:1px solid currentColor;border-radius:5px;padding:0 5px;margin-left:4px;white-space:nowrap}
 .tx{font-size:16.5px;line-height:1.85;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .acts button{min-height:36px;font-size:14px;padding:3px 10px}
+.selb{position:absolute;z-index:20;box-shadow:0 4px 14px #0004;font-size:15px;padding:10px 16px;min-height:44px}
+.trbox{margin-top:10px;border-left:4px solid var(--acc);background:var(--card);border-radius:6px;padding:4px 16px 10px;overflow-wrap:anywhere;overflow-x:auto}.trbox table{font-size:14px;margin:8px 0;width:auto;min-width:60%;border-collapse:collapse}.trbox td,.trbox th{border:1px solid var(--line);padding:5px 8px;vertical-align:top;text-align:start}.trbox .k{color:var(--mut);font-size:13px}
+
 .nsyl{font-size:14px;margin-top:6px;color:var(--mut)}
 .nsyi{display:inline-block;margin:2px 12px 2px 0}
 .nsyi b{color:var(--ink)}
@@ -81,6 +85,7 @@ details code{font-size:14px}
 </ul>
 </details>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -134,14 +139,18 @@ function around(s,words,n=700){
   if(s.length<=n)return s;const p=firstPos(s,words);const a=Math.max(0,(p<0?0:p)-n/3);
   return (a?'…':'')+s.slice(a,a+n)+(a+n<s.length?'…':'');
 }
+const NM={"001":["율장","빠라지까 성전"],"002":["율장","빠찟띠야 성전"],"003":["율장","마하왁가 성전"],"004":["율장","쭐라왁가 성전"],"005":["율장","빠리와라 성전"],"006":["율장","빠라지까 주석서 1권"],"007":["율장","빠라지까 주석서 2권"],"008":["율장","빠찟띠야 주석서"],"009":["율장","마하왁가 주석서"],"010":["율장","쭐라왁가 주석서"],"011":["율장","빠리와라 주석서"],"012":["율장","사랏타디빠니 복주석서 1권(추정)"],"013":["율장","사랏타디빠니 복주석서 2권(추정)"],"014":["율장","사랏타디빠니 복주석서 3권(추정)"],"015":["율장","깡카위따라니 주석서"],"016":["율장","위나야상가하 주석서"],"017":["율장","와지라붓디 복주석서"],"018":["율장","위마띠위노다니 복주석서 1권"],"019":["율장","위마띠위노다니 복주석서 2권"],"028":["디가 니까야","실락칸다왁가 성전"],"029":["디가 니까야","마하왁가 성전"],"030":["디가 니까야","빠티까왁가 성전"],"031":["디가 니까야","실락칸다왁가 주석서"],"032":["디가 니까야","마하왁가 주석서"],"033":["디가 니까야","빠티까왁가 주석서"],"037":["디가 니까야","실락칸다왁가 새 복주석서 1"],"038":["디가 니까야","실락칸다왁가 새 복주석서 2 (사만냐팔라경부터)"],"039":["맛지마 니까야","물라빤나사 성전"],"040":["맛지마 니까야","맛지마빤나사 성전"],"041":["맛지마 니까야","우빠리빤나사 성전"],"042":["맛지마 니까야","물라빤나사 주석서 1권"],"043":["맛지마 니까야","물라빤나사 주석서 2권"],"044":["맛지마 니까야","맛지마빤나사 주석서"],"045":["맛지마 니까야","우빠리빤나사 주석서"],"049":["상윳따 니까야","사가타왁가 성전"],"050":["상윳따 니까야","니다나왁가 성전"],"051":["상윳따 니까야","칸다왁가 성전"],"052":["상윳따 니까야","살라야따나왁가 성전"],"053":["상윳따 니까야","마하왁가 성전"],"054":["상윳따 니까야","사가타왁가 주석서"],"055":["상윳따 니까야","니다나왁가 주석서"],"056":["상윳따 니까야","칸다왁가 주석서"],"057":["상윳따 니까야","살라야따나왁가 주석서"],"058":["상윳따 니까야","마하왁가 주석서"],"064":["앙굿따라 니까야","하나의 모음 성전"],"065":["앙굿따라 니까야","둘의 모음 성전"],"066":["앙굿따라 니까야","셋의 모음 성전"],"067":["앙굿따라 니까야","넷의 모음 성전"],"068":["앙굿따라 니까야","다섯의 모음 성전"],"069":["앙굿따라 니까야","여섯의 모음 성전"],"070":["앙굿따라 니까야","일곱의 모음 성전"],"071":["앙굿따라 니까야","여덟의 모음 성전"],"072":["앙굿따라 니까야","아홉의 모음 성전"],"073":["앙굿따라 니까야","열의 모음 성전"],"074":["앙굿따라 니까야","열하나의 모음 성전"],"075":["앙굿따라 니까야","하나의 모음 주석서"],"076":["앙굿따라 니까야","둘·셋·넷의 모음 주석서"],"077":["앙굿따라 니까야","다섯·여섯·일곱의 모음 주석서"],"078":["앙굿따라 니까야","여덟~열하나의 모음 주석서"],"083":["쿳다까 니까야","쿳다까빠타 성전"],"084":["쿳다까 니까야","담마빠다 성전"],"085":["쿳다까 니까야","우다나 성전"],"086":["쿳다까 니까야","이띠웃따까 성전"],"087":["쿳다까 니까야","숫따니빠따 성전"],"088":["쿳다까 니까야","위마나왓투 성전"],"089":["쿳다까 니까야","뻬따왓투 성전"],"090":["쿳다까 니까야","테라가타 성전"],"091":["쿳다까 니까야","테리가타 성전"],"092":["쿳다까 니까야","아빠다나 성전 1권"],"093":["쿳다까 니까야","아빠다나 성전 2권"],"094":["쿳다까 니까야","붓다왐사 성전"],"095":["쿳다까 니까야","짜리야삐따까 성전"],"096":["쿳다까 니까야","자따까 성전 1권"],"097":["쿳다까 니까야","자따까 성전 2권"],"098":["쿳다까 니까야","마하닛데사 성전"],"099":["쿳다까 니까야","쭐라닛데사 성전"],"100":["쿳다까 니까야","빠띠삼비다막가 성전"],"101":["쿳다까 니까야","밀린다빤하 성전"],"102":["쿳다까 니까야","넷띠빠까라나 성전"],"103":["쿳다까 니까야","뻬따꼬빠데사 성전"],"104":["쿳다까 니까야","쿳다까빠타 주석서"],"105":["쿳다까 니까야","담마빠다 주석서 1권"],"106":["쿳다까 니까야","담마빠다 주석서 2권"],"107":["쿳다까 니까야","우다나 주석서"],"109":["쿳다까 니까야","숫따니빠따 주석서 1권"],"110":["쿳다까 니까야","숫따니빠따 주석서 2권"],"111":["쿳다까 니까야","위마나왓투 주석서"],"113":["쿳다까 니까야","테라가타 주석서 1권"],"114":["쿳다까 니까야","테라가타 주석서 2권"],"116":["쿳다까 니까야","아빠다나 주석서 1권"],"117":["쿳다까 니까야","아빠다나 주석서 2권"],"118":["쿳다까 니까야","붓다왐사 주석서"],"119":["쿳다까 니까야","짜리야삐따까 주석서"],"120":["쿳다까 니까야","자따까 주석서 — 하나의 모음"],"121":["쿳다까 니까야","자따까 주석서 — 둘의 모음"],"122":["쿳다까 니까야","자따까 주석서 — 넷의 모음"],"125":["쿳다까 니까야","자따까 주석서 — 떼미야 자따까"],"126":["쿳다까 니까야","자따까 주석서 — 부리닷따 자따까"],"127":["쿳다까 니까야","마하닛데사 주석서"],"128":["쿳다까 니까야","쭐라닛데사 주석서"],"129":["쿳다까 니까야","빠띠삼비다막가 주석서 1권"],"130":["쿳다까 니까야","빠띠삼비다막가 주석서 2권"],"131":["쿳다까 니까야","넷띠빠까라나 주석서"],"134":["논장","담마상가니 성전"],"135":["논장","위방가 성전"],"136":["논장","다뚜까타 성전"],"137":["논장","뿍갈라빤냣띠 성전"],"138":["논장","까타왓투 성전"],"139":["논장","야마까 성전 1"],"140":["논장","야마까 성전 2"],"141":["논장","야마까 성전 3"],"142":["논장","빳타나 성전 1"],"144":["논장","빳타나 성전 2"],"147":["논장","앗타살리니(담마상가니 주석서)"],"148":["논장","삼모하위노다니(위방가 주석서)"],"149":["논장","빤짜빠까라나 주석서"],"150":["논장","담마상가니 근본복주석서"],"152":["논장","위방가 근본복주석서"],"154":["논장","다뚜까타 등 근본복주석서"],"156":["청정도론","청정도론 2권"],"157":["청정도론","청정도론 3권(추정)"],"158":["청정도론","청정도론 대복주석서 (마하시 사야도) 1"],"159":["청정도론","청정도론 대복주석서 (마하시 사야도) 2"]};
+const NMG=["율장", "디가 니까야", "맛지마 니까야", "상윳따 니까야", "앙굿따라 니까야", "쿳다까 니까야", "논장", "청정도론"];
+const nsyNo=k=>((k.match(/NsyUni (\d{3})/)||[])[1]||'');
+const bname=k=>{const n=NM[nsyNo(k)];return n?n[0]+' · '+n[1]+' 닛사야':k.replace(/^IAPT /,'')};
 const C={meta:null,S:{},F:{},I:{},P:new WeakMap(),scan:null,PR:{}};
 async function ready(){
   C.meta=await (await fetch('data/n-meta.json')).json();
   try{C.scan=await b64gz('data/n-scan.txt')}catch{C.scan=null}
   try{C.PR=await (await fetch('data/nsy-print.json')).json()}catch{C.PR={}}
   $('#nu').textContent=C.meta.units.toLocaleString('ko-KR');
-  const bk=Object.keys(C.meta.books).sort();
-  $('#bk').insertAdjacentHTML('beforeend',bk.map(b=>`<option value="${esc(b)}">${esc(b.replace(/^IAPT /,''))} (${C.meta.books[b].toLocaleString('ko-KR')})</option>`).join(''));
+  const bk=Object.keys(C.meta.books).sort((a,b)=>nsyNo(a).localeCompare(nsyNo(b)));
+  $('#bk').insertAdjacentHTML('beforeend',NMG.map(g=>{const L=bk.filter(b=>(NM[nsyNo(b)]||[])[0]===g);return L.length?`<optgroup label="${esc(g)}">`+L.map(b=>`<option value="${esc(b)}" title="${esc(b)}">${esc(bname(b))} (${C.meta.books[b].toLocaleString('ko-KR')}문단)</option>`).join('')+'</optgroup>':''}).join('')+bk.filter(b=>!NM[nsyNo(b)]).map(b=>`<option value="${esc(b)}">${esc(b.replace(/^IAPT /,''))} (${C.meta.books[b].toLocaleString('ko-KR')}문단)</option>`).join(''));
 }
 async function shardSet(w){const s=new Set();const i=C.meta.pmap[w.slice(0,2)];if(i===undefined)return s;const ix=C.I[i]||(C.I[i]=await b64gz(`data/n-i-${i}.txt`));for(const t in ix)if(t.startsWith(w))for(const k of ix[t])s.add(k);return s}
 async function shard(k){
@@ -176,11 +185,11 @@ function links(u,words){
     const dl=`https://raw.githubusercontent.com/pndaza/${repo}/master/assets/books/pdf/${id}.pdf`;
     return `<span class="nsyi"><b class="my">${esc(name)}</b>${au?' '+esc(au):''} <a class="scanlink" href="${esc(href)}" target="_blank" rel="noopener" title="앱 대응표의 쪽입니다(실제 대목은 보통 0~3쪽 뒤). 이 쪽을 사진으로 새 창에서 봅니다">${lab} 보기 ↗</a> <a class="scanlink sm" href="${esc(dl)}" target="_blank" rel="noopener">PDF 내려받기 (${mb}MB)</a></span>`}).join('')+'</div>';
 }
-function cite(u){return `닛사야 다른 판 입력본(IAPT Digital Nissaya) — 원전 「${u[0]}」, ${u[1]}${u[6]?', '+u[6]:''}${u[7]?', 원문 '+u[7]+'쪽':''}, 문단 ${u[2]} (입력본 — 스캔본 확인 필요)`}
+function cite(u){return `닛사야 다른 판 입력본(IAPT Digital Nissaya) — 원전 「${bname(u[1])}」(${u[0]}), ${u[1]}${u[6]?', '+u[6]:''}${u[7]?', 원문 '+u[7]+'쪽':''}, 문단 ${u[2]} (입력본 — 스캔본 확인 필요)`}
 let SR=null,WORDS=[],gen=0;const SHOWN=[];
 function card(u){
   const i=SHOWN.push(u)-1,t=u[3],long=t.length>700;
-  return `<article class="hit" data-i="${i}"><div class="ref"><b class="my">${esc(u[0])}</b> · ${esc(u[1])}${u[6]?' · <span class="my">'+esc(u[6])+'</span>':''}${u[7]?' · 원문 '+u[7]+'쪽':''} · 문단 ${esc(u[2])} <span class="warn">입력본 · 위치 찾기용</span></div><div class="tx my">${hl(long?around(t,WORDS):t,WORDS)}</div><div class="acts">${long?'<button type="button" data-full>전체 보기</button>':''}<button type="button" data-cite>출처 복사</button></div>${links(u,WORDS)}</article>`;
+  return `<article class="hit" data-i="${i}"><div class="ref"><b>${esc(bname(u[1]))}</b> · <span class="my">${esc(u[0])}</span> · <span class="src" title="자료 출처 이름">${esc(u[1].replace(/^IAPT /,''))}</span>${u[6]?' · <span class="my">'+esc(u[6])+'</span>':''}${u[7]?' · 원문 '+u[7]+'쪽':''} · 문단 ${esc(u[2])} <span class="warn">입력본 · 위치 찾기용</span></div><div class="tx my">${hl(long?around(t,WORDS):t,WORDS)}</div><div class="acts">${long?'<button type="button" data-full>전체 보기</button>':''}<button type="button" data-cite>출처 복사</button><button type="button" data-tr>AI로 번역하기</button><button type="button" data-tr data-g title="낱말마다 기본형·품사·격·어미 등 문법을 풀고 번역합니다">문법 분석과 함께 AI로 번역</button></div><div class="trbox" hidden></div><div class="trbox trg" hidden></div>${links(u,WORDS)}</article>`;
 }
 async function more(){
   const g=gen;$('#more').hidden=true;$('#st').textContent='찾는 중…';
@@ -204,6 +213,106 @@ $('#res').addEventListener('click',async e=>{
   if(e.target.matches('[data-full]')){h.querySelector('.tx').innerHTML=hl(u[3],WORDS);e.target.remove()}
   if(e.target.matches('[data-cite]')){try{await navigator.clipboard.writeText(cite(u));e.target.textContent='복사함'}catch{e.target.textContent='복사 안 됨'}}
 });
+
+/* ---- AI 번역 (본 사이트 「빠알리 용어집 근거자료」와 같은 방식) ---- */
+const mdr=s=>window.marked?marked.parse(s):'<pre style="white-space:pre-wrap">'+esc(s)+'</pre>';
+let SAMPLE=null;(async()=>{try{SAMPLE=await window.claude?.use?.('sample')}catch{}})();
+function trPrompt(u){
+  return `다음 미얀마어 닛사야(빠알리 낱말 = 미얀마어 풀이의 짝)를 한국어로 번역하라. 사람이 입력한 입력본이라 오자·빠진 글자가 있을 수 있음.
+출처: ${cite(u)}
+규칙:
+- 원문에 충실하게 옮긴다(직역 위주). 문맥상 빠진 말을 보충할 때는 [ ] 안에 넣는다.
+- 중요한 빠알리 용어는 처음 나올 때 한국어 뒤 괄호에 빠알리를 적는다. 예: 마음챙김(sati)
+- 빠알리 고유명사·용어를 한글로 음역할 때 ṃ(ṁ)은 받침 ㅇ으로, 겹자음은 앞 자음을 받침으로 적는다(예: Tāvatiṃsa → 따와띵사, Aṭṭhasālinī → 앗타살리니).
+- 닛사야는 '빠알리 = 미얀마어 풀이' 짝마다 한 줄씩 「빠알리 — 풀이의 한국어」로 옮긴다.
+- 입력 오류로 보여 읽기 어려운 곳은 고치거나 짐작해 채우지 말고 "(판독 불확실)"로 표시한다.
+- 번역문만 쓴다. 꼭 필요한 짧은 주석만 맨 끝에 붙인다.
+
+원문:
+${u[3]}`;
+}
+function trGPrompt(u){
+  const base=trPrompt(u).replace(/\n원문:\n[\s\S]*$/,'').replace('를 한국어로 번역하라.','를 문법 분석과 함께 한국어로 번역하라.').replace('- 번역문만 쓴다. 꼭 필요한 짧은 주석만 맨 끝에 붙인다.\n','');
+  return base+`
+문법 분석(미얀마어) — 문장(또는 짝)마다 다음 순서로 쓴다:
+1. 원문
+2. 낱말 분석 표: | 낱말 | 읽기(로마자) | 품사 | 문법 표지·기능 | 뜻 |
+   - 조사·어미(예: သည်, ကို, ၏, ၌, ဖြင့်, မှ, အား, ၍, လျှင်, သော, ပြီ 등)는 문법 기능(주격·대격·속격·처격·구격·탈격, 연결·관형·종결 어미 등)을 적는다.
+   - 빠알리에서 온 말은 빠알리 원어를 함께 적는다.
+   - 닛사야는 「빠알리 낱말 = 미얀마어 풀이」 짝마다, 빠알리 낱말의 격·수·시제 등과 그것을 옮긴 미얀마어 표지(예: ကို=대격, ၏=속격, ဖြင့်=구격, ၌=처격, သည်=주격)의 대응을 밝힌다.
+3. 문장 구조: 주어·서술어·목적어·수식 관계를 한두 줄로
+4. 번역
+길면 문장(짝)마다 1~4를 반복하되 표는 간결하게 한다. 마지막에 「전체 번역」을 한 번에 이어서 적는다.
+- 확실하지 않은 분석은 「(불확실)」로 표시하고 지어내지 않는다.
+
+원문:
+${u[3]}`;
+}
+const trErr=(err,W)=>err&&err.code==='not_granted'?'Claude 사용을 허락하지 않아 '+W+'할 수 없습니다.':err&&err.code==='rate_limited'?'잠시 사용 한도에 걸렸습니다. 조금 뒤에 다시 눌러 주세요.':W+'하지 못했습니다: '+esc(err&&(err.message||err.code)||err);
+$('#res').addEventListener('click',async e=>{
+  const tb=e.target.closest('[data-tr]');if(!tb)return;
+  const G='g' in tb.dataset,L0=G?'문법 분석과 함께 AI로 번역':'AI로 번역하기',W=G?'문법 분석·번역':'번역';
+  const h=tb.closest('.hit'),u=SHOWN[+h.dataset.i],box=h.querySelector(G?'.trbox.trg':'.trbox:not(.trg):not(.trsel)');
+  const full=h.querySelector('[data-full]');if(full)full.click();
+  const P=G?trGPrompt(u):trPrompt(u);
+  if(!SAMPLE){try{await navigator.clipboard.writeText(P);tb.textContent=W+' 요청을 복사했습니다 — 쓰시는 AI에 붙여넣으세요'}catch{tb.textContent='복사가 막혔습니다'}return}
+  if(box.dataset.done){box.hidden=!box.hidden;tb.textContent=box.hidden?W+' 보기':W+' 숨기기';return}
+  if(box.dataset.busy)return;
+  const hd=`<p class="k">AI ${W} (Claude) — 검토되지 않은 ${W}입니다</p>`;
+  box.dataset.busy=1;box.hidden=false;box.innerHTML=`<p class="k">${W} 하는 중…</p>`;tb.textContent=W+' 하는 중…';
+  try{
+    const r=await SAMPLE(P,{cache:true,modelTier:'default',onText:({text})=>{box.innerHTML=hd+mdr(text)}});
+    box.innerHTML=hd+mdr(r.text)+(r.truncated?'<p class="k">길어서 중간에 끊겼습니다. 원문의 일부를 골라 「선택한 부분 AI로 번역」을 쓰거나, 짧은 문단에서 다시 해 보세요.</p>':'');
+    box.dataset.done=1;tb.textContent=W+' 숨기기';
+  }catch(err){box.innerHTML='<p class="k">'+trErr(err,W)+'</p>';tb.textContent=L0}
+  delete box.dataset.busy;
+});
+/* ---- 원문 일부를 골라 번역 ---- */
+const SELB=document.createElement('button');SELB.type='button';SELB.className='pri selb';SELB.textContent='선택한 부분 AI로 번역';SELB.hidden=true;document.body.appendChild(SELB);
+const SELG=document.createElement('button');SELG.type='button';SELG.className='pri selb';SELG.textContent='문법 분석과 함께 AI로 번역';SELG.hidden=true;document.body.appendChild(SELG);
+const selHide=()=>{SELB.hidden=true;SELG.hidden=true};
+let SELCTX=null,selT;
+function selCheck(){
+  const sel=window.getSelection();const txt=sel&&sel.toString().trim();
+  if(!txt||sel.rangeCount===0){selHide();SELCTX=null;return}
+  const r=sel.getRangeAt(0);let n=r.commonAncestorContainer;if(n.nodeType!==1)n=n.parentElement;
+  const tx=n&&n.closest('#res .tx');if(!tx){selHide();SELCTX=null;return}
+  SELCTX={h:tx.closest('.hit'),txt};
+  const b=r.getBoundingClientRect();
+  SELB.style.top=(window.scrollY+b.bottom+8)+'px';
+  SELB.style.left=Math.max(8,Math.min(window.scrollX+b.left,window.scrollX+document.documentElement.clientWidth-240))+'px';
+  SELB.hidden=false;SELG.hidden=false;
+  const bw=SELB.offsetWidth,gw=SELG.offsetWidth,L=parseFloat(SELB.style.left),T=parseFloat(SELB.style.top);
+  if(L+bw+8+gw<=window.scrollX+document.documentElement.clientWidth-8){SELG.style.left=(L+bw+8)+'px';SELG.style.top=T+'px'}
+  else{SELG.style.left=L+'px';SELG.style.top=(T+SELB.offsetHeight+6)+'px'}
+}
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(selCheck,250)});
+SELB.addEventListener('mousedown',e=>e.preventDefault());SELG.addEventListener('mousedown',e=>e.preventDefault());
+async function selTr(G){
+  if(!SELCTX)return;const {h,txt}=SELCTX;const u=SHOWN[+h.dataset.i];selHide();
+  const W=G?'문법 분석·번역':'번역';
+  let box=h.querySelector('.trsel');
+  if(!box){box=document.createElement('div');box.className='trbox trsel';h.querySelector('.acts').after(box)}
+  box.hidden=false;
+  const head=`<p class="k">선택한 부분: “${esc(txt.length>120?txt.slice(0,120)+'…':txt)}”</p>`;
+  const ctx=u[3].length>2500?around(u[3],qWords(txt),2500):u[3];
+  const prompt=(G?trGPrompt(u):trPrompt(u)).replace(/\n원문:\n[\s\S]*$/,'')+`
+- 아래 [선택한 부분]만 ${G?'문법 분석하고 ':''}번역한다. [앞뒤 문맥]은 뜻을 이해하는 데에만 쓰고 번역하지 않는다.
+
+[선택한 부분]
+${txt}
+
+[앞뒤 문맥]
+${ctx}`;
+  if(!SAMPLE){try{await navigator.clipboard.writeText(prompt);box.innerHTML=head+'<p class="k">'+W+' 요청을 복사했습니다. 쓰시는 AI에 붙여넣으세요.</p>'}catch{box.innerHTML=head+'<p class="k">복사가 막혔습니다.</p>'}return}
+  box.innerHTML=head+'<p class="k">'+W+' 하는 중…</p>';
+  const hd=head+'<p class="k">AI '+W+' (Claude) — 검토되지 않은 '+W+'입니다</p>';
+  try{const r=await SAMPLE(prompt,{cache:true,modelTier:'default',onText:({text})=>{box.innerHTML=hd+mdr(text)}});
+    box.innerHTML=hd+mdr(r.text)+'<button type="button" data-selx>닫기</button>';
+  }catch(err){box.innerHTML=head+'<p class="k">'+trErr(err,W)+'</p><button type="button" data-selx>닫기</button>'}
+}
+SELB.addEventListener('click',()=>selTr(false));SELG.addEventListener('click',()=>selTr(true));
+$('#res').addEventListener('click',e=>{const x=e.target.closest('[data-selx]');if(x)x.closest('.trsel').hidden=true});
 ready().then(()=>{
   $('#st').textContent='준비됨. 낱말을 넣고 찾기를 누르세요.';
 }).catch(()=>{$('#st').textContent='자료를 열지 못했습니다. 화면을 다시 열어 주세요.'});
