@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""「닛사야 입력본 검색」 사이트(claude.ai 아티팩트, 2026-12-14) 자료를 만든다.
+"""「닛사야 다른 판 검색」 곁 사이트(claude.ai 아티팩트, 2026-12-14) 자료를 만든다.
+2026-12-15: 문단 10번째 칸(있으면) = [스캔 책 키, PDF 쪽, 인쇄 쪽(모르면 0), 종류 0 이 판의 쪽 / 1 글 대조로 찾은 같은 글의 쪽, 「PDF−인쇄」 구간]
+  — palimyanmarpitaka 판 이름 붙은 본 가운데 우리 스캔과 같은 인쇄본(비공개 저장소 pali-glossary-work nsy-editions/의 build_units.py가 만듦).
 본 사이트가 256MB 한도에 차서 IAPT 입력본을 따로 둔다.
 실행: python3 -I tools/nsy_iapt_site.py <새 문단.jsonl(tools/nsy_iapt_units.py)> <본 사이트 저장소> <출력 data 폴더>
 만드는 것: n-s*.txt(문단 조각), n-i-*.txt(낱말 앞 두 글자 색인), n-meta.json, n-scan.txt(스캔 쪽 연결: pb·map·nsy·nsyu·저자), nsy-print.json(사본)
@@ -36,7 +38,7 @@ for p_ in sorted(by):
 for g_,d in enumerate(grp): b64w(f'{D}n-i-{g_}.txt',d)
 used=sorted({v[0] for s in nsyu for v in s if v})
 mp={str(i):scan['map'][str(i)] for i in used if str(i) in scan['map']}
-keys={k for L in mp.values() for k,_,_ in L}
+keys={k for L in mp.values() for k,_,_ in L}|{u[9][0] for u in U if len(u)>9}
 # 저자: 본 사이트 index.html 의 닛사야 목록(D.rows) 8번째 칸
 h=open(R+'/index.html').read();k0=h.index('const D=');Dd,_=json.JSONDecoder().raw_decode(h[k0+8:])
 cat={'빠알리 닛사야':'p','주석서 닛사야':'a','복주석서 닛사야':'t'};A={}
