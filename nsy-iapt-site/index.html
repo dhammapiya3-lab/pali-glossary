@@ -211,7 +211,7 @@ function exact(u,words){ // 같은 인쇄본(판 이름 붙은 본) 쪽 — u[9]
   const [repo,id,name,bytes]=C.scan.nsy[k],au=C.scan.A[k]||'',mb=Math.round(bytes/1048576);
   const lab=pp?`인쇄 ${pp}쪽(PDF ${p}쪽)`:`PDF ${p}쪽`;
   const how=kind===2?'이 글을 기계로 판독한 바로 그 스캔 쪽입니다.':kind===0?'이 입력본과 같은 인쇄본의 스캔입니다. 입력본에 적힌 닛사야 쪽 번호와 책마다 정한 차이로 구한 쪽입니다(글 대조로 확인).':'이 문단과 글이 많이 같은 다른 입력본(같은 인쇄본)의 쪽으로 찾은 스캔 쪽입니다(글 대조).';
-  const dl=`https://raw.githubusercontent.com/dhammapiya3-lab/${repo}/master/assets/books/pdf/${id}.pdf`;
+  const dl=`https://raw.githubusercontent.com/${repo==="annya_nissaya"?"pndaza":"dhammapiya3-lab"}/${repo}/master/assets/books/pdf/${id}.pdf`;
   return `<div class="nsyl">${kind===2?'판독한 스캔':kind===0?'이 판의 스캔':'같은 글이 있는 스캔'}: <span class="nsyi"><b class="my">${esc(name)}</b>${au?' '+esc(au):''} <a class="scanlink" href="${esc(view(k,p,o,words))}" target="_blank" rel="noopener" title="${how} 대목이 다음 쪽으로 이어질 수 있습니다. 이 쪽을 사진으로 새 창에서 봅니다">${lab} 보기 ↗</a> <a class="scanlink sm" href="${esc(dl)}" target="_blank" rel="noopener">PDF 내려받기 (${mb}MB)</a>${k==='p:60026'?petaX(pp||p,words):''}</span></div>`;
 }
 function scanCite(u){
@@ -227,7 +227,7 @@ function links(u,words){
     const seg=C.PR[k]||[],pr=q=>{const g=seg.find(([a,b])=>q>=a&&q<=b);return g&&q-g[2]>0?q-g[2]:0},pp=pr(p);
     const lab=pp?`인쇄 ${pp}쪽(PDF ${p}쪽)`:`PDF ${p}쪽`;
     const href=`https://dhammapiya3-lab.github.io/pali-glossary/nsy-view.html?r=${repo}&f=${id}&p=${p}${e?'&e='+e:''}${seg.length?'&o='+seg.map(x=>x.join('-')).join('_'):''}&n=${encodeURIComponent(name)}${words.length?'&q='+encodeURIComponent(words.join(' ')):''}`;
-    const dl=`https://raw.githubusercontent.com/dhammapiya3-lab/${repo}/master/assets/books/pdf/${id}.pdf`;
+    const dl=`https://raw.githubusercontent.com/${repo==="annya_nissaya"?"pndaza":"dhammapiya3-lab"}/${repo}/master/assets/books/pdf/${id}.pdf`;
     return `<span class="nsyi"><b class="my">${esc(name)}</b>${au?' '+esc(au):''} <a class="scanlink" href="${esc(href)}" target="_blank" rel="noopener" title="앱 대응표의 쪽입니다(실제 대목은 보통 0~3쪽 뒤). 이 쪽을 사진으로 새 창에서 봅니다">${lab} 보기 ↗</a> <a class="scanlink sm" href="${esc(dl)}" target="_blank" rel="noopener">PDF 내려받기 (${mb}MB)</a>${k==='p:60026'?petaX(pp||p,words):''}</span>`}).join('')+'</div>';
 }
 function cite(u){if(isSu(u[1]))return `닛사야 스캔본 기계 판독본(surya, 교정 안 함 — 초기불교 경전 총서 쪽 작업, 2026-12-12~13) — 「${bname(u[1])}」(${u[0]}), PDF ${u[2]}쪽${scanCite(u)} (기계 판독 — 인용은 스캔본에서 확인)`;if(isTr(u[1]))return `미얀마어 번역본 입력본(https://github.com/sayadawtejinda/tipitaka, 커밋 ${/^08_visuddhimagga/.test(trV(u[1]))?'022dede':'32f8c31'}) — 「${trName(u[1])}」(${u[0]})${u[6]?', '+u[6]:''}${trPg(u)?', '+trPg(u):''}, 문단 ${u[2]} (입력본 — 인용은 인쇄본에서 확인)`;return `닛사야 다른 판 입력본(IAPT Digital Nissaya) — 원전 「${bname(u[1])}」(${u[0]}), ${u[1]}${u[6]?', '+u[6]:''}${u[7]?', 원문 '+u[7]+'쪽':''}, 문단 ${u[2]}${scanCite(u)} (입력본 — 인용은 스캔본에서 확인)`}

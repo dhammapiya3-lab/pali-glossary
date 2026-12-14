@@ -50,7 +50,7 @@ const r=Q.get('r'),f=Q.get('f');let p=parseInt(Q.get('p')||'1',10)||1;
 const P0=p,PE=Math.max(p,Math.min(p+6,parseInt(Q.get('e')||'0',10)||p+2)); // 원문 한 쪽이 닛사야 여러 쪽에 걸침: 이 범위를 차례로 찾음
 if(!REPOS.includes(r)||!/^(\d{3,5}|extra\/[a-z0-9_]+\/\d{1,3})$/.test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
 // 2026-12-15: pndaza 저장소의 우리 사본(fork, dhammapiya3-lab)에서 읽음. extra/… = 우리 사본에 더한 다른 스캔(예: 『뻬따꼬빠데사』 모잇티 닛사야 선명한 스캔)
-const url=`https://raw.githubusercontent.com/dhammapiya3-lab/${r}/master/${f.startsWith('extra/')?f:'assets/books/pdf/'+f}.pdf`;
+const url=`https://raw.githubusercontent.com/${r==="annya_nissaya"?"pndaza":"dhammapiya3-lab"}/${r}/master/${f.startsWith('extra/')?f:'assets/books/pdf/'+f}.pdf`;
 const NAME=Q.get('n')||'닛사야';
 const SEG=(Q.get('o')||'').split('_').map(x=>x.split('-').map(v=>Number(v.replace(/^m/,'-')))).filter(x=>x.length===3&&x.every(Number.isFinite)); // 인쇄 쪽 = PDF 쪽 − 차이(표)
 $('dl').href=url;if(f.startsWith('extra/'))$('cred').firstChild.textContent='스캔·PDF: palimyanmarpitaka 블로그 댓글에 공유된 스캔(Pn Daza 앱 PDF와 같은 인쇄본, 끝맺음 포함 — 우리 사본 github.com/dhammapiya3-lab/pali_nissaya_new extra/) · 글자 읽기: Tesseract OCR';$('t').textContent=NAME;document.title=NAME+' — 닛사야 스캔본';
