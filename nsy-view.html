@@ -48,12 +48,12 @@ const Q=new URLSearchParams(location.search);
 const REPOS=['pali_nissaya_new','attha_nissaya_new','tika_nissaya_new','annya_nissaya','msy_mohti_nissaya'];
 const r=Q.get('r'),f=Q.get('f');let p=parseInt(Q.get('p')||'1',10)||1;
 const P0=p,PE=Math.max(p,Math.min(p+6,parseInt(Q.get('e')||'0',10)||p+2)); // 원문 한 쪽이 닛사야 여러 쪽에 걸침: 이 범위를 차례로 찾음
-if(!REPOS.includes(r)||!(r==='msy_mohti_nissaya'?/^p\d{3}$/:/^(\d{3,5}|extra\/[a-z0-9_]+\/\d{1,3})$/).test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
+if(!REPOS.includes(r)||!(r==='msy_mohti_nissaya'?/^p\d{3}[ab]?$/:/^(\d{3,5}|extra\/[a-z0-9_]+\/\d{1,3})$/).test(f||'')){$('msg').textContent='주소가 올바르지 않습니다.';throw 0}
 // 2026-12-15: pndaza 저장소의 우리 사본(fork, dhammapiya3-lab)에서 읽음. extra/… = 우리 사본에 더한 다른 스캔(예: 『뻬따꼬빠데사』 모잇티 닛사야 선명한 스캔) / annya_nissaya 사본은 갈래 이름이 main(2026-12-15 05:1x 사용자 Fork)
 const url=r==='msy_mohti_nissaya'?`https://raw.githubusercontent.com/dhammapiya3-lab/msy_mohti_nissaya/main/${f}.pdf`:`https://raw.githubusercontent.com/dhammapiya3-lab/${r}/${r==="annya_nissaya"?"main":"master"}/${f.startsWith('extra/')?f:'assets/books/pdf/'+f}.pdf`; // msy_mohti_nissaya = Masoeyein e-library 모티 판 스캔 53권(2026-12-15)
 const NAME=Q.get('n')||'닛사야';
 const SEG=(Q.get('o')||'').split('_').map(x=>x.split('-').map(v=>Number(v.replace(/^m/,'-')))).filter(x=>x.length===3&&x.every(Number.isFinite)); // 인쇄 쪽 = PDF 쪽 − 차이(표)
-$('dl').href=url;if(r==='msy_mohti_nissaya')$('cred').firstChild.textContent='스캔·PDF: Masoeyein e-library(msy-elibrary)에 공개된 모티(မိုးထိ) 판 빠알리 닛사야 스캔(우리 사본 github.com/dhammapiya3-lab/msy_mohti_nissaya) · 글자 읽기: Tesseract OCR';else if(f.startsWith('extra/'))$('cred').firstChild.textContent='스캔·PDF: palimyanmarpitaka 블로그 댓글에 공유된 스캔(Pn Daza 앱 PDF와 같은 인쇄본, 끝맺음 포함 — 우리 사본 github.com/dhammapiya3-lab/pali_nissaya_new extra/) · 글자 읽기: Tesseract OCR';$('t').textContent=NAME;document.title=NAME+' — 닛사야 스캔본';
+$('dl').href=url;if(r==='msy_mohti_nissaya'&&/^p064/.test(f))$('cred').firstChild.textContent='스캔·PDF: 모티(မိုးထိ) 판 앙굿따라 빠알리 닛사야 1권(pndaza 스님 제공 스캔, 크기 때문에 두 파일로 나눔 — 우리 사본 github.com/dhammapiya3-lab/msy_mohti_nissaya) · 글자 읽기: Tesseract OCR';else if(r==='msy_mohti_nissaya')$('cred').firstChild.textContent='스캔·PDF: Masoeyein e-library(msy-elibrary)에 공개된 모티(မိုးထိ) 판 빠알리 닛사야 스캔(우리 사본 github.com/dhammapiya3-lab/msy_mohti_nissaya) · 글자 읽기: Tesseract OCR';else if(f.startsWith('extra/'))$('cred').firstChild.textContent='스캔·PDF: palimyanmarpitaka 블로그 댓글에 공유된 스캔(Pn Daza 앱 PDF와 같은 인쇄본, 끝맺음 포함 — 우리 사본 github.com/dhammapiya3-lab/pali_nissaya_new extra/) · 글자 읽기: Tesseract OCR';$('t').textContent=NAME;document.title=NAME+' — 닛사야 스캔본';
 $('q').value=Q.get('q')||'';
 
 /* ---- 미얀마 글자 빠알리 → 로마자 (사이트 index.html 의 my2rom 과 같은 규칙) ---- */
