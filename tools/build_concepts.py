@@ -1,6 +1,7 @@
 """개념정의 워드 파일(.docx) 여러 개 → 검색 사이트 데이터(data/*.json).
 
 사용: python3 build_concepts.py OUTDIR manifest.json
+  결과: OUTDIR/concepts-index.txt, concepts-N.txt (JSON을 gzip → base64로 담은 글), build-info.json
   manifest.json = [{"path": "/내려받은/파일.docx", "id": "드라이브 파일 id", "name": "파일 이름", "modifiedTime": "2026-11-15T03:31:45Z"}, ...]
   내려받지 못한 파일은 {"id","name","modifiedTime","skip":"이유"} 로 넣는다(기록만 남김).
 규칙
@@ -526,9 +527,15 @@ for i,k in enumerate(order):
     if ALTV.get(k): x['av']=ALTV[k]
     if ALTG.get(k): x['ag']=ALTG[k]
     idx.append(x)
-for f in glob.glob(f'{out}/concepts-*.json'): os.remove(f)
+# 2026-12-21: 사이트 한 판의 용량 한도(256MB) 때문에 개념정의 조각은 원문 검색 자료처럼
+# gzip → base64 글(.txt)로 올린다(약 1/3 크기). 사이트 index.html의 b64gz()가 푼다.
+import gzip,base64
+def put_gz(obj,path):
+    raw=json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+    open(path,'w').write(base64.b64encode(gzip.compress(raw,9,mtime=0)).decode('ascii'))
+for f in glob.glob(f'{out}/concepts-*.json')+glob.glob(f'{out}/concepts-*.txt'): os.remove(f)
 for j,c in enumerate(chunks):
-    json.dump(c,open(f'{out}/concepts-{j}.json','w'),ensure_ascii=False,separators=(',',':'))
+    put_gz(c,f'{out}/concepts-{j}.txt')
 upd=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d')
 # 실제로 항목을 내준 파일(통합본 우선)과 그 일러두기
 import collections
@@ -547,9 +554,9 @@ site_note=f"""원본 개념정의 파일의 표제어는 **{raw_n:,}어**이지�
 - **한글 음역 교정**: 닛사야 저자 이름 등에서 Bhaddanta는 “밧단따”, -vaṃsa는 “-왕사”(예: 자나까비왕사, 난다왕사)로 적었다.
 - **출판사 번역어**는 출판사 표기 그대로이다. 다만 원자료 입력 과정에서 생긴 흔적(짝 없는 괄호, “(,)”)은 정리했고, 번역어 뒤에 붙은 번호(예: 음식2)는 개념정의에서는 뺐다(출판사별 용어집·번역어 대조표에는 그대로 있다)."""
 intro_list=[{'title':'이 검색 사이트에 실린 개념정의','md':site_note}]+[{'title':t,'md':intros.get(t,'')} for t in used if intros.get(t)]
-json.dump({'updated':upd,'n':len(idx),'chunks':len(chunks),
-           'intro':intro_list,
-           'sources':[{'title':t,'n':contrib[t]} for t in used],
-           'terms':idx},open(f'{out}/concepts-index.json','w'),ensure_ascii=False,separators=(',',':'))
+put_gz({'updated':upd,'n':len(idx),'chunks':len(chunks),
+        'intro':intro_list,
+        'sources':[{'title':t,'n':contrib[t]} for t in used],
+        'terms':idx},f'{out}/concepts-index.txt')
 json.dump({'updated':upd,'terms':len(idx),'raw_terms':raw_n,'fixed':len([1 for k in FIX]),'chunks':len(chunks),'sources':srcinfo},open(f'{out}/build-info.json','w'),ensure_ascii=False,indent=1)
 print(raw_n,'raw terms →',len(idx),'terms',len(chunks),'chunks'); print(json.dumps(srcinfo,ensure_ascii=False))

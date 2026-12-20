@@ -244,7 +244,7 @@ function md(s){
 const C={idx:null,md:[],fd:[],got:new Set(),wait:{}};
 let cShow=60,cOpen=-1,cRes=[];
 async function loadIndex(){
-  try{const r=await fetch('data/concepts-index.json');C.idx=await r.json()}
+  try{C.idx=await b64gz('data/concepts-index.txt')}
   catch(e){$('#cprog').textContent='개념정의 자료를 불러오지 못했습니다. 새로고침해 보세요.';return}
   const s=C.idx.sources.map(x=>x.title+(x.n?` (${x.n.toLocaleString()}어)`:'')).join(', ');
   $('#cupd').textContent=`개념정의: ${s}${C.idx.updated?' · 반영 '+C.idx.updated:''}`;
@@ -253,7 +253,7 @@ async function loadIndex(){
 }
 function loadChunk(j){
   if(C.got.has(j))return Promise.resolve();
-  return C.wait[j]||(C.wait[j]=fetch(`data/concepts-${j}.json`).then(r=>r.json()).then(a=>{for(const[i,s]of a){C.md[i]=s;C.fd[i]=fold(s)}C.got.add(j)}));
+  return C.wait[j]||(C.wait[j]=b64gz(`data/concepts-${j}.txt`).then(a=>{for(const[i,s]of a){C.md[i]=s;C.fd[i]=fold(s)}C.got.add(j)}));
 }
 let allP=null;
 function loadAll(){

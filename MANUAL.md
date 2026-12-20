@@ -14,14 +14,14 @@ AI에게 맡길 때는 「4. AI에게 맡기는 방법」의 지시문을 그대
 ```
 index.html            사이트 전체(화면·디자인·검색 프로그램이 한 파일에 들어 있음)
 data/
-  concepts-index.json 개념정의 목록(표제어·출판사 번역어·다른 표기·조각 번호·일러두기)
-  concepts-0..N.json  개념정의 본문(마크다운). 약 3MB씩 나뉨
+  concepts-index.txt 개념정의 목록(표제어·출판사 번역어·다른 표기·조각 번호·일러두기)
+  concepts-0..N.txt   개념정의 본문(마크다운). 풀면 약 3MB씩 — gzip → base64 글로 담음(2026-12-21부터, 사이트 용량 한도 때문)
   build-info.json     개념정의를 만든 원본 파일 목록·표제어 수·만든 날짜
   vri/                6차 결집본(VRI) 빠알리 원문 — 성전·주석서·복주석서·añña
   abd/                미얀마어 삼장사전(Tipiṭaka Pāḷi-Myanmar Abhidhān)
   nsy/                닛사야 텍스트(OCR본, 위치 찾기용)
 tools/
-  build_concepts.py   개념정의 워드 파일(.docx) → data/concepts-*.json
+  build_concepts.py   개념정의 워드 파일(.docx) → data/concepts-*.txt
   vri_parse.py        VRI XML → 문단 자료
   abd_parse.py        삼장사전 DB → 문단 자료
   nsy_parse.py        닛사야 DB → 문단 자료
@@ -65,9 +65,10 @@ LICENSE.md            라이선스 정리
 
 ### 2-3. 자료 파일 형식
 - **개념정의**
-  - `concepts-index.json` = `{updated, n, chunks, intro:[{title,md}], sources:[{title,n}], terms:[{t, tr, c, av?, ag?}]}`
+  - `concepts-index.txt`(gzip+base64, 풀면 JSON) = `{updated, n, chunks, intro:[{title,md}], sources:[{title,n}], terms:[{t, tr, c, av?, ag?}]}`
     - `t` 표제어, `tr` 출판사 번역어 줄, `c` 본문이 든 조각 번호, `av` 다른 판본 표기, `ag` 문헌 철자로 보이는 형태(추정)
-  - `concepts-N.json` = `[[순번, 본문 마크다운], ...]`
+  - `concepts-N.txt`(gzip+base64, 풀면 JSON) = `[[순번, 본문 마크다운], ...]`
+  - 풀어 읽는 법(파이썬): `json.loads(gzip.decompress(base64.b64decode(open(p).read())))`
 - **원문 검색 자료**(vri·abd·nsy 공통) — `tools/mkshards.py`가 만듭니다.
   - `NAME-sK.txt`: 문단 묶음(JSON 배열)을 **gzip으로 압축한 뒤 base64 글자로 바꾼 것**. (아티팩트 저장소가 .gz 파일을 받지 않아 글자로 바꿨습니다.)
   - `NAME-i-N.txt`: 낱말 → 그 낱말이 든 조각 번호 목록(같은 방식으로 압축).
@@ -131,7 +132,7 @@ AI에게 **새로 짜게** 하고 싶을 때(같은 기능, 다른 코드)는 2�
    [{"path":"/내려받은/빠알리_용어_개념정의_195어.docx","id":"드라이브 파일 id","name":"빠알리_용어_개념정의_195어.docx","modifiedTime":"2026-11-18T08:19:57Z"}]
    ```
 3. `python3 tools/build_concepts.py data manifest.json`
-4. 결과: `data/concepts-index.json`, `data/concepts-*.json`, `data/build-info.json`.
+4. 결과: `data/concepts-index.txt`, `data/concepts-*.txt`, `data/build-info.json`.
 
 규칙(스크립트 안에 들어 있음):
 - 같은 표제어가 여러 파일에 있으면 표제어가 가장 많은 파일(통합본)의 내용을 씁니다.
