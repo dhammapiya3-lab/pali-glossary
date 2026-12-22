@@ -233,7 +233,9 @@ function hlNode(root){
   while(n=w.nextNode())if(hit(n.nodeValue))ns.push(n);
   for(const t of ns){const sp=document.createElement('span');sp.innerHTML=hl(t.nodeValue);t.replaceWith(sp)}
 }
-const mdr=s=>window.marked?marked.parse(s):'<pre style="white-space:pre-wrap">'+esc(s)+'</pre>';
+// **굵게** 바로 뒤에 한글이 붙으면(예: **덕(guṇa)**의) marked가 굵은 글씨로 보지 않으므로 먼저 <strong>으로 바꾼다
+const boldFix=s=>String(s).replace(/\*\*(?=[^\s*])([^*\n]*[^\s*])\*\*/g,'<strong>$1</strong>');
+const mdr=s=>window.marked?marked.parse(boldFix(s)):'<pre style="white-space:pre-wrap">'+esc(s)+'</pre>';
 function md(s){
   let h=hl(s);
   h=h.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
