@@ -298,17 +298,29 @@ function rConcepts(){
   $('#cmore').hidden=cRes.length<=cShow;
   if(cOpen>-1&&$('#ent'))fillEntry(cOpen);
 }
+// 개념정의 한 항목을 화면에 보이는 모양의 글(마크다운 기호 없음)로: 표제어 + 본문 전체
+function entryText(i){
+  const root=new DOMParser().parseFromString(mdr(C.md[i]),'text/html').body;
+  const inl=n=>n.textContent.replace(/\s+/g,' ').trim();
+  const list=(l,pad)=>{let k=+(l.getAttribute('start')||1);return [...l.children].map(li=>{
+    const mark=l.tagName==='OL'?(k++)+'. ':'- ';let t='',sub='';
+    for(const n of li.childNodes){if(/^(UL|OL)$/.test(n.tagName||''))sub+='\n'+list(n,pad+'  ');else t+=(n.tagName==='P'&&t.trim()?' ':'')+n.textContent}
+    return pad+mark+t.replace(/\s+/g,' ').trim()+sub}).join('\n')};
+  const out=[...root.children].map(n=>/^(UL|OL)$/.test(n.tagName)?list(n,''):n.tagName==='PRE'?n.textContent.trim():inl(n)).filter(Boolean);
+  return [HD(i),...out].join('\n\n').replace(/\*\*/g,'');
+}
 async function fillEntry(i){
   const el=$('#ent');el.innerHTML='<p class="k">불러오는 중…</p>';
   await loadChunk(C.idx.terms[i].c);
   if(cOpen!==i||!$('#ent'))return;
-  $('#ent').innerHTML=mdr(C.md[i].replace(/^#{4,6} /gm,m=>m))+`<div class="ebar"><button class="cp" data-cite="${i}">표제어·번역어 복사</button><button class="cp" data-askt="${i}">이 용어로 AI에게 묻기</button></div>`;
+  $('#ent').innerHTML=mdr(C.md[i].replace(/^#{4,6} /gm,m=>m))+`<div class="ebar"><button class="cp" data-cite="${i}">표제어·번역어 복사</button><button class="cp" data-cpe="${i}" title="표제어와 개념정의 설명 전체를 복사합니다">표제어·개념정의 전체 복사</button><button class="cp" data-askt="${i}">이 용어로 AI에게 묻기</button></div>`;
   hlNode($('#ent'));
 }
 $('#clist').addEventListener('click',async e=>{
   const ln=e.target.closest('.entry a[href^="#"]');
   if(ln){e.preventDefault();const tt=decodeURIComponent(ln.getAttribute('href').slice(1));let i=C.idx.terms.findIndex(x=>x.t===tt);if(i<0)i=C.idx.terms.findIndex(x=>x.t.toLowerCase()===tt.toLowerCase());if(i<0)i=C.idx.terms.findIndex(x=>fold(x.t)===fold(tt));if(i<0)i=C.idx.terms.findIndex(x=>altF(x).includes(fold(tt)));if(i>-1){setQ(C.idx.terms[i].t);cOpen=i;rConcepts();$('#ent')?.previousElementSibling.scrollIntoView({block:'start',behavior:'smooth'})}return}
   const c=e.target.closest('[data-cite]');if(c){const x=C.idx.terms[+c.dataset.cite];try{await navigator.clipboard.writeText(x.t+' — '+x.tr);c.textContent='복사됨'}catch{c.textContent='복사 안 됨'}return}
+  const f=e.target.closest('[data-cpe]');if(f){cpText(f,entryText(+f.dataset.cpe));return}
   const a=e.target.closest('[data-askt]');if(a){$('#aq').value=C.idx.terms[+a.dataset.askt].t+'의 뜻을 문맥별로 정리해 주세요.';location.hash='ask';return}
   const b=e.target.closest('.th');if(!b)return;const i=+b.dataset.i;cOpen=cOpen===i?-1:i;rConcepts();
   if(cOpen>-1)$('#ent')?.previousElementSibling.scrollIntoView({block:'start',behavior:'smooth'});
