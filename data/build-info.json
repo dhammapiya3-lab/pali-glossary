@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22",
- "terms": 5379,
- "raw_terms": 5469,
+ "updated": "2026-12-23",
+ "terms": 5517,
+ "raw_terms": 5608,
  "fixed": 237,
- "chunks": 18,
+ "chunks": 19,
  "sources": [
   {
    "id": "1mAHoQqA1dM2dSlhiEc6RxGsnjWkIjeS0",
@@ -11,13 +11,6 @@
    "modifiedTime": "2026-12-14T05:23:16.181Z",
    "title": "빠알리 용어 개념정의 — 네 출판사 공통 195어",
    "terms": 195
-  },
-  {
-   "id": "1tuV1xg6ncvYbYzKMhAlyjF93umWUMLr2",
-   "name": "빠알리_용어_개념정의_1000어_(3).docx",
-   "modifiedTime": "2026-12-22T12:56:53.659Z",
-   "title": "빠알리 용어 개념정의 1000어 (3) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
-   "terms": 254
   },
   {
    "id": "1W8S3aH3T9RcCZiy8dqLIY4995uL-5nB5",
@@ -32,6 +25,13 @@
    "modifiedTime": "2026-12-19T12:49:38.071Z",
    "title": "빠알리 용어 개념정의 — 세 출판사 공통 388어",
    "terms": 388
+  },
+  {
+   "id": "1f0xlalNQI_9wCX7qRovEzgseLOSx2Dsx",
+   "name": "빠알리_용어_개념정의_1000어_(3).docx",
+   "modifiedTime": "2026-12-23T04:25:29.680Z",
+   "title": "빠알리 용어 개념정의 1000어 (3) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 393
   },
   {
    "id": "1nh-KLLG6jQJ1gH6d5sG0XDuQjo4QWHZN",
