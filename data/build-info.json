@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-23",
- "terms": 5517,
- "raw_terms": 5608,
+ "terms": 5715,
+ "raw_terms": 5806,
  "fixed": 237,
  "chunks": 19,
  "sources": [
@@ -27,18 +27,18 @@
    "terms": 388
   },
   {
-   "id": "1f0xlalNQI_9wCX7qRovEzgseLOSx2Dsx",
-   "name": "빠알리_용어_개념정의_1000어_(3).docx",
-   "modifiedTime": "2026-12-23T04:25:29.680Z",
-   "title": "빠알리 용어 개념정의 1000어 (3) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
-   "terms": 393
-  },
-  {
    "id": "1nh-KLLG6jQJ1gH6d5sG0XDuQjo4QWHZN",
    "name": "빠알리_용어_개념정의_583어.docx",
    "modifiedTime": "2026-12-19T12:49:35.919Z",
    "title": "빠알리 용어 개념정의 — 공통 583어 (네 출판사 공통 195어 + 세 출판사 공통 388어)",
    "terms": 583
+  },
+  {
+   "id": "12FEV8pKzcybGPLqdiebu6dr91uIZWvqI",
+   "name": "빠알리_용어_개념정의_1000어_(3).docx",
+   "modifiedTime": "2026-12-23T06:59:20.261Z",
+   "title": "빠알리 용어 개념정의 1000어 (3) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 591
   },
   {
    "id": "1jZtPhlZpywzYd0YZBebvKfjpJh8m0FjD",
@@ -102,7 +102,7 @@
    "modifiedTime": "2026-12-20T13:09:33.745Z",
    "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
+   "skipped": "10MB가 넘어 연결 도구로 내려받지 못함"
   },
   {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
@@ -110,7 +110,7 @@
    "modifiedTime": "2026-12-20T13:09:30.714Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
+   "skipped": "10MB가 넘어 연결 도구로 내려받지 못함"
   }
  ]
 }
