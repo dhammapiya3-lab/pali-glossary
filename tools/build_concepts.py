@@ -161,7 +161,6 @@ FIX={
  'mārana':'maraṇa',
  'Migāramatu':'Migāramātu',
  'micchāpatipadā':'micchāpaṭipadā',
- 'muttamutta':'muttāmutta',
  'musāvāda veramaṇī':'musāvādā veramaṇī',
  'yathābhūtaṁ sammāppaññā':'yathābhūtaṃ sammappaññāya',
  'yathābhūta sammāppaññā':'yathābhūtaṃ sammappaññāya',
@@ -397,6 +396,7 @@ ALTG={
 "gāhagāha": ["gāhagāhaka"],
 "gāhamutta": ["gāhamuttaka"],
 "muttagāha": ["muttagāhaka"],
+"muttamutta": ["muttamuttaka"],   # 2026-12-25 사용자 결정: 무기 이름 muttāmutta로 고치지 않고 표제어 그대로
 "dukkhanirodhaariyasaccāni": ["dukkhanirodhaṃ ariyasaccaṃ"],
 "dukkhasamudayaariyasaccāni": ["dukkhasamudayaṃ ariyasaccaṃ"],
 "natthivāda": ["natthikavāda"],
