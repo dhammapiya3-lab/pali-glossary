@@ -470,6 +470,57 @@ for e in new.values():                                   # 본문 링크도 바�
     e['md']=re.sub(r'\]\(#p\d+_','](#',e['md'])   # 통합본의 #p3_낱말 꼴 링크 → #낱말
     for o,f in FIX.items():
         if '](#'+o+')' in e['md']: e['md']=e['md'].replace('](#'+o+')','](#'+f+')')
+# 2026-12-25(사용자 요청): 본문의 「→ (색인의 틀린 철자) 항목」을 사이트에 실린 바른 표제어로 맞춘다.
+#  - 다른 항목을 가리키면 고친 표제어로, 합쳐져서 자기 자신을 가리키게 되면 「아래 옮긴 내용」/「위 내용」으로.
+_OLD=sorted((k for k in FIX if k not in new and FIX[k] in new),key=len,reverse=True)
+_ORE=re.compile(r"(?<![\w\-’'])("+'|'.join(map(re.escape,_OLD))+r")(?![\w\-’'])")
+_MOVED='#### 같은 낱말의 다른 항목에서 옮긴 내용'
+_LEAD=re.compile(r"(?:^\s*[\"“'‘*]*|[,·/—]\s*[\"“'‘*]*|(?:와|과|및|것은)\s+[\"“'‘*]*)$")
+def fixrefs(term,md):
+    cut=md.find(_MOVED); out=[]; pos=0; n=0
+    def one(line,below):
+        nonlocal n
+        def self_(m):
+            nonlocal n
+            if FIX[m.group(1)]!=term: return m.group(0)
+            n+=1; return '→ 아래 「같은 낱말의 다른 항목에서 옮긴 내용」' if below else '→ 위 내용'
+        if cut>=0: line=re.sub(r"→\s*("+'|'.join(map(re.escape,_OLD))+r") 항목",self_,line)
+        def seg(m):
+            nonlocal n
+            g=m.group(1)
+            def rep(q):
+                nonlocal n
+                if not _LEAD.search(g[:q.start()]) or FIX[q.group(1)]==term: return q.group(0)
+                n+=1; return FIX[q.group(1)]
+            g2=_ORE.sub(rep,g)
+            if g2!=g:                                    # 같은 이름이 잇달아 나오면 하나만
+                parts=re.split(r'(\s*[,·]\s*)',g2); keep=[parts[0]]
+                for k in range(1,len(parts),2):
+                    if parts[k+1].strip() and parts[k+1].strip()==keep[-1].strip(): continue
+                    keep+=[parts[k],parts[k+1]]
+                g2=''.join(keep)
+            return '→'+g2+m.group(2)
+        line=re.sub(r'→([^→\n]{0,220}?)(항목)',seg,line)
+        def lone(m):                                     # 「항목」 없이 화살표 바로 뒤에 온 것
+            nonlocal n
+            if FIX[m.group(2)]==term: return m.group(0)
+            n+=1; return m.group(1)+FIX[m.group(2)]
+        return re.sub(r"(→\s*)("+'|'.join(map(re.escape,_OLD))+r")(?![\w\-’'])",lone,line)
+    for l in md.split('\n'):
+        out.append(one(l,cut>=0 and pos<cut)); pos+=len(l)+1
+    return '\n'.join(out),n
+_nref=0
+for e in new.values():
+    e['md'],_k=fixrefs(e['t'],e['md']); _nref+=_k
+print('옛 철자를 가리키던 「→ 항목」 바로잡음',_nref,'곳')
+# 표제어를 고쳐 실은 탓에 본문의 「표제어는 …」 설명이 어긋나는 곳(원본 문서는 그대로, 사이트 글만)
+SITETXT=[
+ ('saupādisesa nibbāna','표제어는 upādisesa(남은 것) + nibbāna이다.','출판사(불방일) 색인의 표제어는 upādisesa nibbāna(upādisesa(남은 것) + nibbāna)이나, 이 사이트에서는 문헌 철자 saupādisesa nibbāna로 고쳐 실었다.'),
+ ('upasampadā',"upasampadā는 이미 정의한 항목의 낱말과 같다. 그 항목의 표제어 'aupasampadā'는 upasampadā의 표기 오류로 보고 upasampadā로 정의되어 있다.","upasampadā의 온전한 정의는 아래 「같은 낱말의 다른 항목에서 옮긴 내용」에 있다(고요한소리 색인의 표제어 'aupasampadā'를 upasampadā의 표기 오류로 보고 이 항목에 합쳤다)."),
+]
+for t,o,f in SITETXT:
+    if t in new and o in new[t]['md']: new[t]['md']=new[t]['md'].replace(o,f,1)
+    else: print('!! SITETXT 못 찾음:',t)
 entries=new
 for m in skipped: srcinfo.append({'id':m.get('id'),'name':m.get('name'),'modifiedTime':m.get('modifiedTime'),'title':m.get('name'),'terms':0,'skipped':m.get('skip')})
 
