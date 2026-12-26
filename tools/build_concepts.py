@@ -316,7 +316,7 @@ for m in man:
     for p in re.split(r'^### ',md,flags=re.M)[1:]:
         head,_,body=p.partition('\n')
         body=re.split(r'^## ',body,flags=re.M)[0].strip()
-        term=head.strip()
+        term=re.sub(r'\\\[([^\[\]\\]*)\\\]',r'[\1]',head.strip())   # pandoc이 붙인 \[ \] 풀기 — 짝이 맞는 것만(예: yoga [cattāro~]; 짝 없는 ]는 FIX가 그 꼴로 고침, 2026-12-26)
         if not term: continue
         entries[term]={'t':term,'md':body,'src':title}; n+=1
     srcinfo.append({'id':m.get('id'),'name':m.get('name',os.path.basename(m['path'])),'modifiedTime':m.get('modifiedTime'),'title':title,'terms':n})

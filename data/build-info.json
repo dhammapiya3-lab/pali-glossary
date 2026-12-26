@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25",
- "terms": 8121,
- "raw_terms": 8215,
+ "updated": "2026-12-26",
+ "terms": 9121,
+ "raw_terms": 9215,
  "fixed": 236,
- "chunks": 27,
+ "chunks": 30,
  "sources": [
   {
    "id": "1mAHoQqA1dM2dSlhiEc6RxGsnjWkIjeS0",
@@ -55,20 +55,6 @@
    "terms": 1000
   },
   {
-   "id": "19cF7bqogE6WfL0l7w3EIzbo5u3P9SvgE",
-   "name": "빠알리_용어_개념정의_1000어_(4).docx",
-   "modifiedTime": "2026-12-23T21:55:51.064Z",
-   "title": "빠알리 용어 개념정의 1000어 (4) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
-   "terms": 1000
-  },
-  {
-   "id": "1T18kUKIIU5BUl1hWUz4ARR6f7RlVL9e2",
-   "name": "빠알리_용어_개념정의_1000어_(5).docx",
-   "modifiedTime": "2026-12-23T22:36:21.327Z",
-   "title": "빠알리 용어 개념정의 1000어 (5) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
-   "terms": 1000
-  },
-  {
    "id": "1QrrDv_twWv5uDmveWrdThKx9RELaNXss",
    "name": "빠알리_용어_개념정의_1000어__1_.docx",
    "modifiedTime": "2026-12-24T18:30:42.970Z",
@@ -87,6 +73,27 @@
    "name": "빠알리_용어_개념정의_1000어__3_.docx",
    "modifiedTime": "2026-12-24T18:30:47.225Z",
    "title": "빠알리 용어 개념정의 1000어 (3) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 1000
+  },
+  {
+   "id": "1OFtIyj4m0ZLhbIzKPM4oN09opYVSBb0A",
+   "name": "빠알리_용어_개념정의_1000어_(4).docx",
+   "modifiedTime": "2026-12-24T21:10:58.808Z",
+   "title": "빠알리 용어 개념정의 1000어 (4) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 1000
+  },
+  {
+   "id": "1_E_aubapCExYn158O0RPFCAT0oBxmK8z",
+   "name": "빠알리_용어_개념정의_1000어_(5).docx",
+   "modifiedTime": "2026-12-24T21:11:01.099Z",
+   "title": "빠알리 용어 개념정의 1000어 (5) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 1000
+  },
+  {
+   "id": "1DyRur2hdFtQl2exLhebzo0qkfy3CGYxf",
+   "name": "빠알리_용어_개념정의_1000어_(6).docx",
+   "modifiedTime": "2026-12-26T04:48:12.837Z",
+   "title": "빠알리 용어 개념정의 1000어 (6) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
    "terms": 1000
   },
   {
@@ -123,7 +130,7 @@
    "modifiedTime": "2026-12-24T18:52:14.216Z",
    "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 연결 도구로 내려받지 못함"
+   "skipped": "10MB 초과"
   },
   {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
@@ -131,7 +138,7 @@
    "modifiedTime": "2026-12-24T18:52:17.221Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 연결 도구로 내려받지 못함"
+   "skipped": "10MB 초과"
   }
  ]
 }
