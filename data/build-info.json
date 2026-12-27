@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-28",
- "terms": 12120,
- "raw_terms": 12215,
+ "terms": 13120,
+ "raw_terms": 13215,
  "fixed": 236,
- "chunks": 36,
+ "chunks": 39,
  "sources": [
   {
    "id": "1mAHoQqA1dM2dSlhiEc6RxGsnjWkIjeS0",
@@ -97,6 +97,13 @@
    "terms": 1000
   },
   {
+   "id": "16x0JwF8PswWEaKB1TN27vaL10XjisPXA",
+   "name": "빠알리_용어_개념정의_1000어_(9).docx",
+   "modifiedTime": "2026-12-27T18:52:45.142Z",
+   "title": "빠알리 용어 개념정의 1000어 (9) — 율장 용어 — 계목·갈마·결계·의무와 그 전문어",
+   "terms": 1000
+  },
+  {
    "id": "1QlJwxswaxNfCF6fmkVQmUEIva8b8CwBz",
    "name": "빠알리_용어_개념정의_1121어.docx",
    "modifiedTime": "2026-12-27T15:39:46.016Z",
@@ -130,7 +137,7 @@
    "modifiedTime": "2026-12-27T15:39:51.573Z",
    "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
+   "skipped": "10MB 넘음"
   },
   {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
@@ -138,7 +145,7 @@
    "modifiedTime": "2026-12-27T15:39:56.559Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
    "terms": 0,
-   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
+   "skipped": "10MB 넘음"
   }
  ]
 }
