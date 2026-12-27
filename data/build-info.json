@@ -8,7 +8,7 @@
   {
    "id": "1mAHoQqA1dM2dSlhiEc6RxGsnjWkIjeS0",
    "name": "빠알리_용어_개념정의_195어.docx",
-   "modifiedTime": "2026-12-26T08:10:12.679Z",
+   "modifiedTime": "2026-12-27T12:09:38.324Z",
    "title": "빠알리 용어 개념정의 — 네 출판사 공통 195어",
    "terms": 195
   },
@@ -29,7 +29,7 @@
   {
    "id": "1nh-KLLG6jQJ1gH6d5sG0XDuQjo4QWHZN",
    "name": "빠알리_용어_개념정의_583어.docx",
-   "modifiedTime": "2026-12-27T08:05:28.844Z",
+   "modifiedTime": "2026-12-27T12:09:38.702Z",
    "title": "빠알리 용어 개념정의 — 공통 583어 (네 출판사 공통 195어 + 세 출판사 공통 388어)",
    "terms": 583
   },
@@ -48,38 +48,10 @@
    "terms": 1000
   },
   {
-   "id": "1Tg80aY0UONZOt4WOx_ZPAPuxgiNe5sZF",
-   "name": "빠알리_용어_개념정의_1000어_(7).docx",
-   "modifiedTime": "2026-12-27T07:54:51.756Z",
-   "title": "빠알리 용어 개념정의 1000어 (7) — 초기불전연구원에만 실린 교리·수행 표현 367어와 고유명사 633어",
-   "terms": 1000
-  },
-  {
    "id": "1TFeSIXCpbL4XGwhiGzhvvqOIE22io-z3",
    "name": "빠알리_용어_개념정의_1000어_(1).docx",
    "modifiedTime": "2026-12-27T08:05:54.283Z",
    "title": "빠알리 용어 개념정의 1000어 (1) — 초기불전연구원에만 실린 교리 용어",
-   "terms": 1000
-  },
-  {
-   "id": "1jZtPhlZpywzYd0YZBebvKfjpJh8m0FjD",
-   "name": "빠알리_용어_개념정의_1000어_(2).docx",
-   "modifiedTime": "2026-12-27T08:05:55.946Z",
-   "title": "빠알리 용어 개념정의 1000어 (2) — 초기불전연구원에만 실린 고유명사 62어·교리 용어 938어",
-   "terms": 1000
-  },
-  {
-   "id": "18HgzfFonlk9RiioDdOzRWeMdljTEmXqZ",
-   "name": "빠알리_용어_개념정의_1000어_(8).docx",
-   "modifiedTime": "2026-12-27T10:47:02.369Z",
-   "title": "빠알리 용어 개념정의 1000어 (8) — 초기불전연구원에만 실린 고유명사 (1000어 (7) 다음 순서)",
-   "terms": 1000
-  },
-  {
-   "id": "1ZQyAmY_yTl6U64_T7WZThIjPMJx1w0BI",
-   "name": "빠알리_용어_개념정의_1000어_(5).docx",
-   "modifiedTime": "2026-12-27T10:49:03.445Z",
-   "title": "빠알리 용어 개념정의 1000어 (5) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
    "terms": 1000
   },
   {
@@ -90,37 +62,65 @@
    "terms": 1000
   },
   {
+   "id": "1ZQyAmY_yTl6U64_T7WZThIjPMJx1w0BI",
+   "name": "빠알리_용어_개념정의_1000어_(5).docx",
+   "modifiedTime": "2026-12-27T10:50:24.429Z",
+   "title": "빠알리 용어 개념정의 1000어 (5) — 초기불전연구원에만 실린 교리 용어 (6차 결집본 출현 빈도순)",
+   "terms": 1000
+  },
+  {
+   "id": "1jZtPhlZpywzYd0YZBebvKfjpJh8m0FjD",
+   "name": "빠알리_용어_개념정의_1000어_(2).docx",
+   "modifiedTime": "2026-12-27T11:39:50.874Z",
+   "title": "빠알리 용어 개념정의 1000어 (2) — 초기불전연구원에만 실린 고유명사 62어·교리 용어 938어",
+   "terms": 1000
+  },
+  {
+   "id": "18HgzfFonlk9RiioDdOzRWeMdljTEmXqZ",
+   "name": "빠알리_용어_개념정의_1000어_(8).docx",
+   "modifiedTime": "2026-12-27T11:39:53.659Z",
+   "title": "빠알리 용어 개념정의 1000어 (8) — 초기불전연구원에만 실린 고유명사 (1000어 (7) 다음 순서)",
+   "terms": 1000
+  },
+  {
+   "id": "1Tg80aY0UONZOt4WOx_ZPAPuxgiNe5sZF",
+   "name": "빠알리_용어_개념정의_1000어_(7).docx",
+   "modifiedTime": "2026-12-27T12:09:51.926Z",
+   "title": "빠알리 용어 개념정의 1000어 (7) — 초기불전연구원에만 실린 교리·수행 표현 367어와 고유명사 633어",
+   "terms": 1000
+  },
+  {
    "id": "1QlJwxswaxNfCF6fmkVQmUEIva8b8CwBz",
    "name": "빠알리_용어_개념정의_1121어.docx",
-   "modifiedTime": "2026-12-27T08:05:29.024Z",
+   "modifiedTime": "2026-12-27T11:39:40.498Z",
    "title": "빠알리 용어 개념정의 — 두 출판사 공통 1,121어",
    "terms": 1121
   },
   {
    "id": "1CE32tW5aIdtRl_Fi2X1KJuSGO0ENAzbb",
    "name": "빠알리_용어_개념정의_1511어.docx",
-   "modifiedTime": "2026-12-27T08:05:32.237Z",
+   "modifiedTime": "2026-12-27T12:09:38.819Z",
    "title": "빠알리 용어 개념정의 — 한 출판사에만 실린 1,511어",
    "terms": 1511
   },
   {
    "id": "1fKZ-wyOqLVS43Vcl47zFDfIhjOR01dAZ",
    "name": "빠알리_용어_개념정의_1704어.docx",
-   "modifiedTime": "2026-12-27T08:05:35.032Z",
+   "modifiedTime": "2026-12-27T12:09:39.379Z",
    "title": "빠알리 용어 개념정의 — 두 곳 이상 공통 1,704어",
    "terms": 1704
   },
   {
    "id": "16qtmtQaQ_y3u6AdC0cAW5rWlHh2QNhwd",
    "name": "빠알리_용어_개념정의_3215어.docx",
-   "modifiedTime": "2026-12-27T08:05:37.464Z",
+   "modifiedTime": "2026-12-27T12:09:41.838Z",
    "title": "빠알리 용어 개념정의 — 전체 3,215어",
    "terms": 3215
   },
   {
    "id": "1HPtyc29fSJegBN-jTpqwj5OGPUfl2tj7",
    "name": "빠알리_용어_개념정의_4215어.docx",
-   "modifiedTime": "2026-12-27T08:05:49.162Z",
+   "modifiedTime": "2026-12-27T12:09:45.417Z",
    "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
    "skipped": "10MB 넘음"
@@ -128,7 +128,7 @@
   {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
    "name": "빠알리_용어_개념정의_5215어.docx",
-   "modifiedTime": "2026-12-27T08:05:52.680Z",
+   "modifiedTime": "2026-12-27T12:09:53.799Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
    "terms": 0,
    "skipped": "10MB 넘음"
