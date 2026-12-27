@@ -330,6 +330,8 @@ $('#res').addEventListener('click',async e=>{
 });
 
 /* ---- AI 번역 (본 사이트 「빠알리 용어집 근거자료」와 같은 방식) ---- */
+// 쪽 범위의 물결표(예: 177~8쪽 … 109~10쪽)를 marked가 취소선으로 읽지 않게 취소선 기능을 끈다(본 사이트와 같음)
+if(window.marked)marked.use({tokenizer:{del(){return undefined}}});
 const mdr=s=>window.marked?marked.parse(s):'<pre style="white-space:pre-wrap">'+esc(s)+'</pre>';
 let SAMPLE=null;(async()=>{try{SAMPLE=await window.claude?.use?.('sample')}catch{}})();
 function trPrompt(u){
