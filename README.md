@@ -17,6 +17,7 @@
 
 ## 곁 사이트: 닛사야 다른 판 검색 (2026-12-14, 12-14 밤 이름 바꿈 — 옛 이름 「닛사야 입력본 검색」)
 - claude.ai: https://claude.ai/artifact/AGwQv9imi4KWG28GFCZjMG · 이 저장소 사본: [nsy-iapt-site/](nsy-iapt-site/) (GitHub Pages: https://dhammapiya3-lab.github.io/pali-glossary/nsy-iapt-site/)
+- 2026-12-28 더함: 『청정도론 대복주석서 닛사야』 1~4권(n-s168~171)도 로마자로 찾아짐 — 도구 `tools/mahatika_rom/`(다음 권 교정판을 넣은 뒤 다시 돌릴 것).
 - 나누는 기준: 원문·사전과 이 프로젝트가 만들거나 확인한 자료, wikipali 닛사야 글(본 사이트 「닛사야 텍스트 (wikipali)」)은 본 사이트에, 그 밖의 다른 판 닛사야 글은 본 사이트에 없는 것만 곁 사이트에. 같은 글은 한 곳에만. 본 사이트 원문 검색의 닛사야 결과 위 「다른 판 닛사야에서도 찾기 ↗」로 넘어감(검색어는 클립보드로).
 - 본 사이트가 claude.ai 한 판 한도(256MB)에 거의 차서 따로 둔 사이트. IAPT [Digital Nissaya](https://github.com/iapt-platform/digital-nissaya)(커밋 d2a90ca) 입력본(NsyUni·palimyanmarpitaka 기본본) 가운데 본 사이트 닛사야 텍스트에 없는 글 96,639문단.
 - **2026-12-24: 마하시 사야도 『청정도론 대복주석서 닛사야』 1권을 우리 교정판(인쇄본 스캔과 대조해 바로잡은 글, 990문단)으로 바꿈.** 검색에는 가장 좋은 판만 두고, 바꾸기 전 2001년 입력본은 [archive/](archive/)에 그대로 보관. 도구·방법 `tools/mahatika_ed1/`.
