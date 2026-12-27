@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "terms": 10120,
  "raw_terms": 10215,
  "fixed": 236,
@@ -15,21 +15,21 @@
   {
    "id": "1W8S3aH3T9RcCZiy8dqLIY4995uL-5nB5",
    "name": "빠알리_용어_개념정의_300어.docx",
-   "modifiedTime": "2026-12-14T05:23:15.427Z",
+   "modifiedTime": "2026-12-27T07:48:31.966Z",
    "title": "빠알리 용어 개념정의 — 초기불전연구원에만 실린 교리 용어 300어",
    "terms": 300
   },
   {
    "id": "1yF0JIdJI4vAaFXE6Fjeks1SHIpueNSGC",
    "name": "빠알리_용어_개념정의_388어.docx",
-   "modifiedTime": "2026-12-26T08:10:19.522Z",
+   "modifiedTime": "2026-12-27T07:56:47.760Z",
    "title": "빠알리 용어 개념정의 — 세 출판사 공통 388어",
    "terms": 388
   },
   {
    "id": "1nh-KLLG6jQJ1gH6d5sG0XDuQjo4QWHZN",
    "name": "빠알리_용어_개념정의_583어.docx",
-   "modifiedTime": "2026-12-26T08:10:15.069Z",
+   "modifiedTime": "2026-12-27T08:05:28.844Z",
    "title": "빠알리 용어 개념정의 — 공통 583어 (네 출판사 공통 195어 + 세 출판사 공통 388어)",
    "terms": 583
   },
@@ -55,13 +55,6 @@
    "terms": 1000
   },
   {
-   "id": "1jZtPhlZpywzYd0YZBebvKfjpJh8m0FjD",
-   "name": "빠알리_용어_개념정의_1000어_(2).docx",
-   "modifiedTime": "2026-12-26T08:17:25.076Z",
-   "title": "빠알리 용어 개념정의 1000어 (2) — 초기불전연구원에만 실린 고유명사 62어·교리 용어 938어",
-   "terms": 1000
-  },
-  {
    "id": "1qdIiMyDM0JqK4Acl1fmjqfqb6XRrioBE",
    "name": "빠알리_용어_개념정의_1000어_(3).docx",
    "modifiedTime": "2026-12-26T08:17:27.496Z",
@@ -69,51 +62,58 @@
    "terms": 1000
   },
   {
+   "id": "1Tg80aY0UONZOt4WOx_ZPAPuxgiNe5sZF",
+   "name": "빠알리_용어_개념정의_1000어_(7).docx",
+   "modifiedTime": "2026-12-27T07:54:51.756Z",
+   "title": "빠알리 용어 개념정의 1000어 (7) — 초기불전연구원에만 실린 교리·수행 표현 367어와 고유명사 633어",
+   "terms": 1000
+  },
+  {
    "id": "1TFeSIXCpbL4XGwhiGzhvvqOIE22io-z3",
    "name": "빠알리_용어_개념정의_1000어_(1).docx",
-   "modifiedTime": "2026-12-26T08:17:30.327Z",
+   "modifiedTime": "2026-12-27T08:05:54.283Z",
    "title": "빠알리 용어 개념정의 1000어 (1) — 초기불전연구원에만 실린 교리 용어",
    "terms": 1000
   },
   {
-   "id": "1veMwi5AfGGHJtVlQLvj3UBkEkv94swqk",
-   "name": "빠알리_용어_개념정의_1000어_(7).docx",
-   "modifiedTime": "2026-12-26T13:32:12.716Z",
-   "title": "빠알리 용어 개념정의 1000어 (7) — 초기불전연구원에만 실린 교리·수행 표현 367어와 고유명사 633어",
+   "id": "1jZtPhlZpywzYd0YZBebvKfjpJh8m0FjD",
+   "name": "빠알리_용어_개념정의_1000어_(2).docx",
+   "modifiedTime": "2026-12-27T08:05:55.946Z",
+   "title": "빠알리 용어 개념정의 1000어 (2) — 초기불전연구원에만 실린 고유명사 62어·교리 용어 938어",
    "terms": 1000
   },
   {
    "id": "1QlJwxswaxNfCF6fmkVQmUEIva8b8CwBz",
    "name": "빠알리_용어_개념정의_1121어.docx",
-   "modifiedTime": "2026-12-26T08:10:29.907Z",
+   "modifiedTime": "2026-12-27T08:05:29.024Z",
    "title": "빠알리 용어 개념정의 — 두 출판사 공통 1,121어",
    "terms": 1121
   },
   {
    "id": "1CE32tW5aIdtRl_Fi2X1KJuSGO0ENAzbb",
    "name": "빠알리_용어_개념정의_1511어.docx",
-   "modifiedTime": "2026-12-26T08:10:24.424Z",
+   "modifiedTime": "2026-12-27T08:05:32.237Z",
    "title": "빠알리 용어 개념정의 — 한 출판사에만 실린 1,511어",
    "terms": 1511
   },
   {
    "id": "1fKZ-wyOqLVS43Vcl47zFDfIhjOR01dAZ",
    "name": "빠알리_용어_개념정의_1704어.docx",
-   "modifiedTime": "2026-12-26T08:10:27.179Z",
+   "modifiedTime": "2026-12-27T08:05:35.032Z",
    "title": "빠알리 용어 개념정의 — 두 곳 이상 공통 1,704어",
    "terms": 1704
   },
   {
    "id": "16qtmtQaQ_y3u6AdC0cAW5rWlHh2QNhwd",
    "name": "빠알리_용어_개념정의_3215어.docx",
-   "modifiedTime": "2026-12-26T08:10:32.975Z",
+   "modifiedTime": "2026-12-27T08:05:37.464Z",
    "title": "빠알리 용어 개념정의 — 전체 3,215어",
    "terms": 3215
   },
   {
    "id": "1HPtyc29fSJegBN-jTpqwj5OGPUfl2tj7",
    "name": "빠알리_용어_개념정의_4215어.docx",
-   "modifiedTime": "2026-12-26T08:10:38.233Z",
+   "modifiedTime": "2026-12-27T08:05:49.162Z",
    "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
    "skipped": "10MB가 넘어 내려받지 못함"
@@ -121,7 +121,7 @@
   {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
    "name": "빠알리_용어_개념정의_5215어.docx",
-   "modifiedTime": "2026-12-26T08:10:41.522Z",
+   "modifiedTime": "2026-12-27T08:05:52.680Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
    "terms": 0,
    "skipped": "10MB가 넘어 내려받지 못함"
