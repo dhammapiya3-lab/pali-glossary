@@ -235,6 +235,8 @@ function hlNode(root){
 }
 // **굵게** 바로 뒤에 한글이 붙으면(예: **덕(guṇa)**의) marked가 굵은 글씨로 보지 않으므로 먼저 <strong>으로 바꾼다
 const boldFix=s=>String(s).replace(/\*\*(?=[^\s*])([^*\n]*[^\s*])\*\*/g,'<strong>$1</strong>');
+// 쪽 범위의 물결표(예: 177~8쪽 … 109~10쪽)를 marked가 취소선 기호로 읽어 물결표가 사라지고 가운데 줄이 그어지므로 취소선 기능을 끈다
+if(window.marked)marked.use({tokenizer:{del(){return undefined}}});
 const mdr=s=>window.marked?marked.parse(boldFix(s)):'<pre style="white-space:pre-wrap">'+esc(s)+'</pre>';
 function md(s){
   let h=hl(s);
