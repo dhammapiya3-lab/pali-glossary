@@ -518,6 +518,8 @@ print('옛 철자를 가리키던 「→ 항목」 바로잡음',_nref,'곳')
 SITETXT=[
  ('saupādisesa nibbāna','표제어는 upādisesa(남은 것) + nibbāna이다.','출판사(불방일) 색인의 표제어는 upādisesa nibbāna(upādisesa(남은 것) + nibbāna)이나, 이 사이트에서는 문헌 철자 saupādisesa nibbāna로 고쳐 실었다.'),
  ('upasampadā',"upasampadā는 이미 정의한 항목의 낱말과 같다. 그 항목의 표제어 'aupasampadā'는 upasampadā의 표기 오류로 보고 upasampadā로 정의되어 있다.","upasampadā의 온전한 정의는 아래 「같은 낱말의 다른 항목에서 옮긴 내용」에 있다(고요한소리 색인의 표제어 'aupasampadā'를 upasampadā의 표기 오류로 보고 이 항목에 합쳤다)."),
+ ('nippapañcaṃ','- Nippapam은 nippapañca의','- 이 표제어는 출판사 색인에 Nippapam으로 적혀 있고, 이 사이트에서는 문헌 철자 nippapañcaṃ으로 고쳐 실었다. Nippapam은 nippapañca의'),
+ ('vacīsaṅkhāro','- vācīsaṅkhāro는 vacī-saṅkhāra의','- 이 표제어는 출판사 색인에 vācīsaṅkhāro로 적혀 있고, 이 사이트에서는 문헌 철자 vacīsaṅkhāro로 고쳐 실었다. vācīsaṅkhāro는 vacī-saṅkhāra의'),
 ]
 for t,o,f in SITETXT:
     if t in new and o in new[t]['md']: new[t]['md']=new[t]['md'].replace(o,f,1)
