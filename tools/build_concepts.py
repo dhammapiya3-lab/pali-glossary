@@ -415,6 +415,7 @@ PUBFIX=[
 ]
 def _pubfix(md):
     out=[]
+    md=md.replace('(이 표제어의 철자는 출판사 색인에 적힌 그대로이다)','(출판사 색인의 철자로는 tavatiṁsa)')   # 2026-12-30: 사이트는 표제어를 tāvatiṃsa로 보이므로 설명도 맞춤
     for l in md.split('\n'):
         if l.startswith('**출판사 번역어**'):
             for x,y in PUBFIX: l=l.replace(x,y)
