@@ -1,9 +1,9 @@
 {
  "updated": "2027-01-02",
- "terms": 13120,
- "raw_terms": 13215,
+ "terms": 14120,
+ "raw_terms": 14215,
  "fixed": 236,
- "chunks": 39,
+ "chunks": 41,
  "sources": [
   {
    "id": "1mAHoQqA1dM2dSlhiEc6RxGsnjWkIjeS0",
@@ -104,9 +104,16 @@
    "terms": 1000
   },
   {
+   "id": "1dT89Ih8HfwdjgroBs_LxrZyY1SNUZ8Pc",
+   "name": "빠알리_용어_개념정의_1000어_(12).docx",
+   "modifiedTime": "2027-01-02T08:59:30.751Z",
+   "title": "빠알리 용어 개념정의 1000어 (12) — 율장의 나머지 용어",
+   "terms": 1000
+  },
+  {
    "id": "1_R14pOP5XIJT_KW-8DcDlK61rEGgRXXv",
    "name": "빠알리_용어_개념정의_1121어.docx",
-   "modifiedTime": "2027-01-02T04:17:11.568Z",
+   "modifiedTime": "2027-01-02T04:52:06.984Z",
    "title": "빠알리 용어 개념정의 — 두 출판사 공통 1,121어",
    "terms": 1121
   },
@@ -120,7 +127,7 @@
   {
    "id": "18x3Qysw6STYo_bdiSw-gY5LP5n62Tdlc",
    "name": "빠알리_용어_개념정의_1704어.docx",
-   "modifiedTime": "2027-01-02T04:17:15.944Z",
+   "modifiedTime": "2027-01-02T04:54:55.429Z",
    "title": "빠알리 용어 개념정의 — 두 곳 이상 공통 1,704어",
    "terms": 1704
   },
@@ -132,18 +139,18 @@
    "terms": 3215
   },
   {
-   "id": "1HPtyc29fSJegBN-jTpqwj5OGPUfl2tj7",
-   "name": "빠알리_용어_개념정의_4215어.docx",
-   "modifiedTime": "2027-01-02T04:17:19.771Z",
-   "title": "빠알리_용어_개념정의_4215어.docx",
-   "terms": 0,
-   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
-  },
-  {
    "id": "1uWN1GMOxAxxDJBknxJ91UF5r4jyfcGDW",
    "name": "빠알리_용어_개념정의_5215어.docx",
    "modifiedTime": "2027-01-02T04:17:27.643Z",
    "title": "빠알리_용어_개념정의_5215어.docx",
+   "terms": 0,
+   "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
+  },
+  {
+   "id": "1HPtyc29fSJegBN-jTpqwj5OGPUfl2tj7",
+   "name": "빠알리_용어_개념정의_4215어.docx",
+   "modifiedTime": "2027-01-02T04:17:19.771Z",
+   "title": "빠알리_용어_개념정의_4215어.docx",
    "terms": 0,
    "skipped": "10MB가 넘어 Drive 연결로 내려받을 수 없음"
   }
